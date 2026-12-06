@@ -25,6 +25,8 @@ const nextConfig = {
     optimizeCss: true,
     optimizeServerReact: true,
     agentUpgrade: "security",
+    // Two root layouts (app/(site) and app/(legacy)) need a global 404.
+    globalNotFound: true,
   },
   turbopack: {
     root: process.cwd(),
@@ -57,6 +59,11 @@ const nextConfig = {
   compress: true,
   async redirects() {
     return [
+      // The blog, education system and standalone process page are retired: old links land on the homepage.
+      { source: "/blog", destination: "/", permanent: true },
+      { source: "/blog/:slug*", destination: "/", permanent: true },
+      { source: "/management-solutions/education", destination: "/", permanent: true },
+      { source: "/process", destination: "/#process", permanent: true },
       {
         source: "/:path*",
         has: [

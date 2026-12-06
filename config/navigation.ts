@@ -14,12 +14,10 @@ export const NAVIGATION = [
       href: "#",
       subItems: [
         { name: "Clinic Management System", href: "/management-solutions/health" },
-        { name: "Coaching Management System", href: "/management-solutions/education" },
         { name: "Restaurant Management System", href: "/management-solutions/food-hospitality" }
       ]
     },
     { name: "Our Work", href: "/our-work" },
-    { name: "Blog", href: "/blog" },
     { name: "About", href: "/about" },
 ];
 
@@ -37,7 +35,6 @@ export const FOOTER_COLUMNS = [
       title: "Management Solutions",
       links: [
         { name: "Clinic Management System", href: "/management-solutions/health" },
-        { name: "Coaching Management System", href: "/management-solutions/education" },
         { name: "Restaurant Management System", href: "/management-solutions/food-hospitality" },
       ]
     },
@@ -46,7 +43,6 @@ export const FOOTER_COLUMNS = [
       links: [
         { name: "About BrandBase", href: "/about" },
         { name: "Our Work", href: "/our-work" },
-        { name: "Insights Blog", href: "/blog" },
         { name: "Contact", href: "/contact" },
       ]
     },

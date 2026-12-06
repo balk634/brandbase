@@ -1,21 +1,13 @@
 import { MetadataRoute } from "next";
 import { masterConfig } from "@/config/master";
 import { NAVIGATION, FOOTER_COLUMNS } from "@/config/navigation";
-import { blogPosts } from "@/lib/blogPosts";
 import { NON_INDEXABLE_ROUTES } from "@/lib/seoMetadata";
-
-function toSitemapImageUrl(rawUrl: string) {
-  return rawUrl.split("?")[0];
-}
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = masterConfig.metadata.baseUrl;
   const nonIndexablePathSet = new Set<string>(NON_INDEXABLE_ROUTES);
 
-  const datedPosts = blogPosts
-    .map((post) => Date.parse(post.date))
-    .filter((value) => Number.isFinite(value));
-  const siteLastModified = datedPosts.length ? new Date(Math.max(...datedPosts)) : new Date();
+  const siteLastModified = new Date();
 
   const staticPaths = new Set<string>();
   const addPath = (path: string) => {
@@ -26,8 +18,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   };
 
   addPath("/");
-  addPath("/blog");
-  addPath("/process");
   addPath("/pitchdecks");
   addPath("/our-work");
 
@@ -52,13 +42,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     };
   }).filter((route) => !nonIndexablePathSet.has(new URL(route.url).pathname));
 
-  const blogRoutes = blogPosts.map((post) => ({
-    url: `${baseUrl}/blog/${post.slug}`,
-    lastModified: new Date(post.date),
-    changeFrequency: "monthly" as const,
-    priority: 0.7,
-    images: post.heroImage ? [toSitemapImageUrl(post.heroImage)] : undefined,
-  }));
-
-  return [...staticRoutes, ...blogRoutes];
+  return staticRoutes;
 }
