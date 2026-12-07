@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { masterConfig } from '@/config/master';
 import { SITE_OG_IMAGES, legalMeta } from '@/data/pages';
+import { site } from '@/data/site';
 import { LegalPage } from '@/components/site/LegalPage';
 
 const m = legalMeta.privacyPolicy;
@@ -75,8 +76,6 @@ export default function PrivacyPolicyPage() {
       aside={tocAside}
       next={{ label: 'Read next', name: 'Terms of service', href: '/terms' }}
     >
-      <p className="prose__lead">Last updated: 6 December 2026</p>
-
       <p>
         BrandBase (&quot;we,&quot; &quot;our,&quot; or &quot;us&quot;) is committed to protecting your privacy. This Privacy Policy explains how we collect, use, and share your personal information when you visit our website or use our services. We comply with the General Data Protection Regulation (GDPR) for our European clients, the CCPA for our US clients, and the DPDP Act for our Indian clients.
       </p>
@@ -147,7 +146,7 @@ export default function PrivacyPolicyPage() {
       <p>
         <strong>Email:</strong>{' '}
         <a href={`mailto:${masterConfig.contact.email}`} className="link">{masterConfig.contact.email}</a><br />
-        <strong>Phone:</strong> {masterConfig.contact.phone}<br />
+        <strong>Phone:</strong> {site.phone}<br />
         <strong>Address:</strong> {formattedAddress}
       </p>
     </LegalPage>

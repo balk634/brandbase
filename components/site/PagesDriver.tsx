@@ -100,10 +100,10 @@ export function PagesDriver() {
               start: 'top 55%',
               end: 'bottom 70%',
               onUpdate: (self) => {
-                sprintFill.style.scale = `1 ${self.progress}`;
+                sprintFill.style.scale = `${self.progress} 1`;
               },
               onRefresh: (self) => {
-                sprintFill.style.scale = `1 ${self.progress}`;
+                sprintFill.style.scale = `${self.progress} 1`;
               },
             });
             offs.push(() => {

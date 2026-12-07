@@ -682,7 +682,7 @@ export const ecommerce: SystemPage = {
   meta: {
     title: 'eCommerce development: Shopify and custom online stores | BrandBase',
     description:
-      'Custom online stores on Shopify, WooCommerce or Next.js with Stripe or PayPal checkout, live inventory sync and shipping labels. Built in Mumbai by BrandBase.',
+      'Custom online stores on Shopify, WooCommerce or Next.js with UPI and card checkout, live inventory sync and shipping labels. Built in Mumbai by BrandBase.',
   },
   hero: {
     where: 'eCommerce',
@@ -694,7 +694,7 @@ export const ecommerce: SystemPage = {
     record: { kind: 'Stock', row: ['Medium', 'In stock', 'Reserved'] },
     token: { label: 'Built for', value: 'SHOP' },
     variant: 'pipeline',
-    stages: ['Google Shopping', 'Cart + coupon', 'Stripe or PayPal', 'Shipped'],
+    stages: ['Google Shopping', 'Cart + coupon', 'UPI or card', 'Shipped'],
     ctas: [
       { label: 'Book a call', href: '/contact', arrow: '→' },
       { label: 'Follow one order', href: '#day', arrow: '↓' },
@@ -725,9 +725,9 @@ export const ecommerce: SystemPage = {
       {
         time: '15:06',
         clock: '15:06',
-        title: 'She pays cleanly through Stripe or PayPal.',
-        heard: { text: 'Order 882 confirmed. We’re packing your two bags now.', by: 'Sent to the buyer, email' },
-        record: { kind: 'Payment', row: ['Order 882', 'Stripe paid', 'Confirmed'] },
+        title: 'She pays by UPI in two taps.',
+        heard: { text: 'Order 882 confirmed. We’re packing your two packs now.', by: 'Sent to the buyer, WhatsApp' },
+        record: { kind: 'Payment', row: ['Order 882', 'UPI paid', 'Confirmed'] },
       },
       {
         time: '15:07',
@@ -762,7 +762,7 @@ export const ecommerce: SystemPage = {
         label: 'Shopify',
         fit: 'Best for fast launches',
         note: 'Clean custom themes paired with Shopify inventory, coupons, automated shipping labels and gateway checkout.',
-        highlights: ['10 to 500+ SKUs', 'Stripe and PayPal ready', 'Fast order admin'],
+        highlights: ['10 to 500+ SKUs', 'UPI and cards ready', 'Fast order admin'],
       },
       {
         id: 'woo',
@@ -781,7 +781,7 @@ export const ecommerce: SystemPage = {
     ],
     items: [
       { name: 'Storefront and logo', line: 'Complete logo, brand rules and custom storefront screens built for mobile shoppers.', inside: ['Brand guidelines', 'Custom store UI'] },
-      { name: 'Payment and coupons', line: 'Stripe, PayPal or your preferred gateway wired in, plus discount codes and seasonal offers.', inside: ['Stripe and PayPal', 'Discount rules'] },
+      { name: 'Payment and coupons', line: 'UPI, cards and wallets through Razorpay, Stripe or the gateway you already use, plus discount codes and seasonal offers.', inside: ['UPI and cards', 'Discount rules'] },
       { name: 'Inventory and shipping', line: 'Real-time stock sync across channels with automated shipping rates and label printing.', inside: ['Live stock sync', 'Shipping labels'] },
       { name: 'Product CMS', line: 'Add products, categories and journal posts yourself without touching code.', inside: ['Shopify or headless', 'Category CMS'] },
       { name: 'Search and tracking', line: 'Google Shopping SEO, AI search schema, conversion tracking and monthly reports.', inside: ['Shopping SEO', 'Monthly reports'] },
@@ -798,8 +798,8 @@ export const ecommerce: SystemPage = {
       title: 'Fitted to your catalogue',
       items: [
         { name: 'D2C brands', line: 'Headless Next.js storefronts' },
-        { name: 'Food and cafés', line: 'Fresh packs and local dispatch' },
-        { name: 'Retail shops', line: 'Synced stock across 500+ SKUs' },
+        { name: 'Food brands', line: 'Fresh packs and local dispatch' },
+        { name: 'Retail shops', line: 'One stock count for shop and site' },
         { name: 'Digital goods', line: 'Instant checkout and delivery' },
       ],
     },
@@ -809,7 +809,7 @@ export const ecommerce: SystemPage = {
     yesTitle: 'Built for',
     yes: [
       'Brands launching their first store or leaving a marketplace',
-      'Retailers selling physical or digital goods up to 500+ SKUs',
+      'Retailers with ten products or ten thousand, physical or digital',
       'Founders who want full ownership and control over their store',
       'Teams wanting a mobile checkout without theme clutter',
     ],
@@ -841,7 +841,7 @@ export const ecommerce: SystemPage = {
       { q: 'Which eCommerce platforms do you build on?', a: 'We build on Shopify, WooCommerce, or custom Next.js storefronts backed by headless engines like Shopify, Saleor or Medusa.' },
       { q: 'How many products can the store handle?', a: 'From 10 products up to 10,000+ SKUs, with fast catalogue pages and live inventory sync.' },
       { q: 'Can we manage products and orders ourselves?', a: 'Yes. We set up a product CMS where your team can add items, adjust prices and handle orders without writing code.' },
-      { q: 'Do you set up payment gateways and testing?', a: 'Yes. We integrate Stripe, PayPal or your preferred gateway and run full test orders before launch.' },
+      { q: 'Do you set up payment gateways and testing?', a: 'Yes. We connect Razorpay, Stripe, PayPal or the gateway you already use, then run full test orders before launch.' },
     ],
   },
   next: { label: 'Next counter', name: 'Brand management', href: '/growth-solutions/brand-management' },
@@ -863,7 +863,7 @@ export const brand: SystemPage = {
     intro:
       'We build your visual kit in Figma, turn raw phone clips into edited reels, publish pre-approved monthly calendars and route customer DMs to your desk.',
     slip: { said: 'Are you open for brunch this Sunday?', kind: 'Follower', via: 'Instagram DM, 11:20' },
-    record: { kind: 'DM routed', row: ['Brunch ask', 'Replied', 'Desk linked'] },
+    record: { kind: 'DM routed', row: ['Brunch', 'Replied', 'Desk linked'] },
     token: { label: 'Cycle', value: '30 d' },
     variant: 'calendar',
     ledger: [
@@ -1165,7 +1165,7 @@ export const pricingPage = {
     crumb: [{ label: 'Home', href: '/' }, { label: 'Pricing' }],
     title: 'Custom systems start at ₹15,000.',
     intro:
-      'There are no published tier packages here on purpose. Every system is scoped around how your business actually works, then given a fixed price before anything starts.',
+      'No packages to pick from. We scope each system around how your business works, then give you a fixed price before any work starts.',
     slip: { said: 'What will this cost me?', kind: 'Visitor', via: 'Phone, 12:30' },
     record: { kind: 'Quote', row: ['Fixed price', 'No fee', 'Agreed'] },
     token: { label: 'Exact quote', value: '24 h' },

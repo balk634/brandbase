@@ -51,7 +51,7 @@ export function SectionsDriver() {
         $$('[data-chapter]').forEach((ch) => {
           gsap.from($$('[data-ch-part]', ch), {
             y: 44, autoAlpha: 0, duration: 1.1, ease: ease.out, stagger: 0.07,
-            scrollTrigger: { trigger: ch, start: desk ? 'top 45%' : 'top 82%', once: true },
+            scrollTrigger: { trigger: ch, start: desk ? 'top 70%' : 'top 82%', once: true },
           });
         });
 
@@ -108,8 +108,8 @@ export function SectionsDriver() {
         const offers = $('[data-offers]');
         if (offers) {
           gsap.from(offers.children, {
-            y: 70, autoAlpha: 0, duration: 1.2, ease: ease.out, stagger: 0.09,
-            scrollTrigger: { trigger: offers, start: 'top 82%', once: true },
+            y: 48, autoAlpha: 0, duration: 1, ease: ease.out, stagger: 0.08,
+            scrollTrigger: { trigger: offers, start: 'top 95%', once: true },
           });
         }
 

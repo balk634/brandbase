@@ -97,7 +97,7 @@ export function PricingBoard({
 
       <div className="rates__always" data-reveal="up">
         <p className="rates__always-title label">{alwaysTitle}</p>
-        <ul className="chapter__modules rates__always-list">
+        <ul className="rates__always-list">
           {always.map((item) => (
             <li key={item}>{item}</li>
           ))}

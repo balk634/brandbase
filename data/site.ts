@@ -22,6 +22,8 @@ export type System = {
   id: string;
   name: string;
   forWho: string;
+  what: string; // what it is, in one breath
+  solves: string; // the problem it takes off your hands
   heardBy: string;
   message: string; // what the customer receives (spoken)
   modules: string[]; // what the staff run (recorded)
@@ -141,14 +143,16 @@ export const behind = {
 };
 
 export const systems = {
-  title: 'Two counters we know by heart. And yours.',
+  title: 'Whatever your counter, we build the system behind it.',
   intro:
-    'Clinics and restaurants start from a system that already runs, fitted to how you work. Anything else we build from a blank page, around you. Either way, the code and the data are yours.',
+    'Every business runs its own way, so we build around yours. Clinics and restaurants start from two products of our own. For anything else, we map how your day runs and build for that. Either way, the code and the data are yours.',
   items: [
     {
       id: 'clinic',
       name: 'Clinics',
       forWho: 'For doctors, dentists and the people at their front desk.',
+      what: 'MedBase, our own clinic system. Appointments, the live queue, patient records, bills and recalls on one screen at the front desk.',
+      solves: 'No more paper registers, lost case files or patients asking how long. Recalls go out on WhatsApp by themselves, so fewer people forget to come back.',
       heardBy: 'Sent to the patient',
       message: 'Your token is 14. Dr. Kulkarni will see you in about twenty minutes.',
       modules: ['Patient records', 'Intake forms', 'Live queue board', 'WhatsApp recalls', 'Billing with GST'],
@@ -166,6 +170,8 @@ export const systems = {
       id: 'restaurant',
       name: 'Restaurants and cafés',
       forWho: 'For kitchens that get busy at eight and tables that turn twice.',
+      what: 'Table Base, our own restaurant system. Orders, the kitchen screen, reservations, the QR menu and stock in one place.',
+      solves: 'Orders stop getting lost between the floor and the kitchen. Guests get their booking on WhatsApp, and you see what’s running low before service, not during it.',
       heardBy: 'Sent to the diner',
       message: 'Your table for four is held until 8:45 pm. Reply 1 if you’re running late.',
       modules: ['Kitchen order screen', 'Table reservations', 'QR menu', 'Stock alerts', 'Staff roles'],
@@ -182,7 +188,9 @@ export const systems = {
     {
       id: 'custom',
       name: 'Custom systems',
-      forWho: 'For the business no template was made for. We start with how your day runs, then build that.',
+      forWho: 'For any business, any workflow. Approvals, dispatch, inventory, admissions: if your team runs it, we can build it.',
+      what: 'Built from a blank page around how your team already works. DealPulse, shown here, is a deal tracker we made this way.',
+      solves: 'Work that lives in spreadsheets, WhatsApp groups and one person’s memory moves into one place. Everyone sees what’s next, what’s stuck and who has it.',
       heardBy: 'What the team sees first thing',
       message: 'Three things are missing before gate 3. Everything else on the deal is on track.',
       modules: ['Your workflow, step by step', 'Roles and approvals', 'Files and sign-offs in one place', 'WhatsApp and email alerts', 'Razorpay or Paytm payments'],
@@ -249,7 +257,7 @@ export const compare = {
 export const process = {
   title: 'How it goes.',
   steps: [
-    { name: 'Talk', line: 'Thirty minutes on how your counter runs today. Who answers, what gets written down, where it gets lost.' },
+    { name: 'Talk', line: 'Fifteen minutes on how your counter runs today. Who answers, what gets written down, where it gets lost.' },
     { name: 'Plan', line: 'A written scope and a fixed price, agreed before anything gets built.' },
     { name: 'Build', line: 'Built in milestones. You see each one working before we start the next.' },
     { name: 'Launch', line: 'Your staff start on day one, with their roles already set.' },
@@ -296,7 +304,7 @@ export const faq = {
 
 export const shutter = {
   line: 'The shutter’s down. The calendar isn’t.',
-  sub: 'Thirty minutes, on a call or on WhatsApp. Tell us how your counter runs today and we’ll tell you what we’d build.',
+  sub: 'Fifteen minutes, on a call or on WhatsApp. Tell us how your counter runs today and we’ll tell you what we’d build.',
   whatsapp: 'WhatsApp us',
   colophon: 'Set in Chubbo, Switzer and JetBrains Mono. Built in Mumbai.',
 };

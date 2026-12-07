@@ -121,8 +121,7 @@
   .day__ticks i { width: 1.75rem; height: 3px; background: var(--c-line-back); transition: background-color 0.4s var(--e-out); }
   .day__ticks i[data-on] { background: var(--c-copy); }
   .motion .day__list { grid-column: 6 / span 7; }
-  .motion .moment { min-height: 62svh; align-content: center; opacity: 0.35; }
-  .motion .moment[data-on] { opacity: 1; }
+  .motion .moment { min-height: 62svh; align-content: center; }
   .motion .moment__time { font-size: 0.8125rem; }
 }
 
@@ -177,10 +176,12 @@
   border-bottom: 1px solid var(--c-line-counter);
   font-size: var(--t-m); line-height: 1.3;
 }
-.fit__yes li { display: flex; gap: 1rem; align-items: baseline; }
+/* Built for: each row takes a token, like the queue at the counter */
+.fit__yes { counter-reset: token; }
+.fit__yes li { display: flex; gap: 1rem; align-items: baseline; counter-increment: token; }
 .fit__yes li::before {
-  content: ''; flex-shrink: 0; width: 0.6em; height: 0.32em; translate: 0 -0.2em;
-  border-left: 2px solid var(--c-copy); border-bottom: 2px solid var(--c-copy); rotate: -45deg;
+  content: counter(token, decimal-leading-zero); flex-shrink: 0; min-width: 1.6rem;
+  font-family: var(--f-recorded); font-size: 0.8125rem; color: var(--c-copy);
 }
 .fit__no li { color: rgb(255 255 255 / 0.62); font-style: italic; }
 
@@ -477,8 +478,9 @@
 .quote-copy__price { font-family: var(--f-spoken); font-size: clamp(1.5rem, 1.1rem + 1vw, 2.25rem); font-weight: 600; color: var(--c-carbon); line-height: 1.1; font-variant-numeric: tabular-nums lining-nums; }
 .quote-copy__note { color: var(--c-ink); font-size: 1rem; line-height: 1.45; }
 .quote-copy__list { display: grid; gap: 0.35rem; font-size: 0.8125rem; color: var(--c-ink); border-top: 1px solid rgb(14 15 43 / 0.16); padding-top: 0.75rem; }
-.quote-copy__list li { display: flex; align-items: baseline; gap: 0.65em; }
-.quote-copy__list li::before { content: ''; width: 0.5em; height: 0.28em; flex-shrink: 0; translate: 0 -0.15em; border-left: 1.5px solid var(--c-carbon); border-bottom: 1.5px solid var(--c-carbon); rotate: -45deg; }
+.quote-copy__list { display: block; line-height: 1.75; }
+.quote-copy__list li { display: inline; }
+.quote-copy__list li:not(:last-child)::after { content: '\00a0/ '; color: var(--c-carbon); }
 .quote-copy__meta { border-top: 1px solid rgb(14 15 43 / 0.16); padding-top: 0.65rem; }
 .rates__action { display: flex; }
 
@@ -488,7 +490,13 @@
   display: grid; gap: 1.25rem;
 }
 .rates__always-title { color: var(--c-copy); }
-.rates__always-list { margin-top: 0; display: grid; gap: 0.65rem var(--gutter); }
+.rates__always-list { margin-top: 0; display: grid; column-gap: var(--gutter); counter-reset: line; }
+.rates__always-list li {
+  display: grid; grid-template-columns: 2rem 1fr; align-items: baseline; counter-increment: line;
+  padding-block: 1rem; border-bottom: 1px solid var(--c-line-counter);
+  font-size: var(--t-m); line-height: 1.35; color: var(--c-back-ink);
+}
+.rates__always-list li::before { content: counter(line, decimal-leading-zero); font-family: var(--f-recorded); font-size: 0.8125rem; color: var(--c-copy); }
 @media (min-width: 768px) { .rates__always-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 /* ---------- PROSE & CONTEXTUAL LEGAL DOCUMENTS ---------- */
@@ -513,10 +521,8 @@
 .prose__body ul { display: grid; gap: 0.55rem; margin-block: 1rem; }
 .prose__body li { position: relative; padding-left: 1.45em; }
 .prose__body li::before {
-  content: ''; position: absolute; left: 0; top: 0.55em;
-  width: 0.6em; height: 0.32em;
-  border-left: 2px solid var(--c-back); border-bottom: 2px solid var(--c-back);
-  rotate: -45deg;
+  content: ''; position: absolute; left: 0.1em; top: 0.58em;
+  width: 0.45em; height: 0.45em; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--c-back);
 }
 
 .legal-card.slip { position: relative; padding: 1.5rem 1.35rem; gap: 1rem; }
@@ -655,8 +661,7 @@
   .pass__rows li[data-on] { border-left-color: var(--c-copy); color: var(--c-back-ink); }
   .pass__rows li[data-on] .pass__state { color: var(--c-copy); }
   .day--pass .day__list { grid-column: 6 / span 7; }
-  .motion .day--pass .moment { min-height: 46svh; align-content: center; opacity: 0.42; }
-  .motion .day--pass .moment[data-on] { opacity: 1; }
+  .motion .day--pass .moment { min-height: 46svh; align-content: center; }
 }
 @media (min-width: 768px) {
   .day--pass .moment__pair { grid-template-columns: minmax(0, 1.15fr) auto minmax(0, 1fr); align-items: stretch; gap: 0.85rem; max-width: none; }
@@ -666,8 +671,8 @@
 }
 
 /* 2. Static sites sprint stopwatch & scrubbed thread */
-.sprint__track { width: 3px; height: 9rem; background: var(--c-line-back); position: relative; overflow: clip; }
-.sprint__fill { position: absolute; inset: 0; background: var(--c-copy); transform-origin: top; scale: 1 0; }
+.sprint__track { justify-self: stretch; height: 3px; background: var(--c-line-back); position: relative; overflow: clip; }
+.sprint__fill { position: absolute; inset: 0; background: var(--c-copy); transform-origin: left; scale: 0 1; }
 @media (min-width: 1024px) {
   .motion .day--sprint .moment { min-height: 42svh; }
 }
@@ -785,8 +790,9 @@
 .switcher__tag { color: var(--c-back); }
 .switcher__lead { font-size: var(--t-m); line-height: 1.38; color: var(--c-ink); }
 .switcher__points { display: grid; gap: 0.45rem; font-size: 0.875rem; color: var(--c-muted); border-top: 1px solid var(--c-line); padding-top: 0.9rem; }
-.switcher__points li { display: flex; align-items: baseline; gap: 0.65em; }
-.switcher__points li::before { content: ''; width: 0.5em; height: 0.28em; flex-shrink: 0; translate: 0 -0.15em; border-left: 1.5px solid var(--c-back); border-bottom: 1.5px solid var(--c-back); rotate: -45deg; }
+.switcher__points { display: block; line-height: 1.75; }
+.switcher__points li { display: inline; }
+.switcher__points li:not(:last-child)::after { content: '\00a0/ '; color: var(--c-back); }
 
 .cadence.slip { grid-column: 1 / -1; position: relative; padding: clamp(1.35rem, 1rem + 1.5vw, 2rem); gap: 1rem; }
 .cadence__title { color: var(--c-back); }
@@ -856,4 +862,37 @@
     margin-bottom: 1.5rem; color: var(--c-copy);
   }
   .steps__brackets span { padding-bottom: 0.65rem; border-bottom: 1px solid var(--c-line-back); }
+}
+
+/* Polish: in the narrow split column the speciality names stay on one line so rows align */
+.fitted--compact .fitted__name { font-size: clamp(1.5rem, 1.05rem + 1vw, 2.125rem); }
+.fitted__list li { align-content: start; }
+/* Polish: below the split breakpoint the module ledger takes the full width */
+@media (max-width: 1023px) { .inside__split .mods--ledger { grid-column: 1 / -1; } }
+@media (min-width: 1024px) { .inside__showcase .inside__aside { align-self: center; } }
+
+/* Polish: the phone hero rule lays .slip out in a row; panels that reuse the chit stay stacked */
+@media (max-width: 767px) {
+  .switcher__panel.slip, .legal-card.slip, .doc-toc.slip, .cadence.slip {
+    flex-direction: column; align-items: stretch; padding: 1.25rem 1.1rem;
+  }
+}
+
+/* The moment in view is marked by its time, never by fading the others: every moment stays readable */
+.moment__time { transition: color 0.35s var(--e-out); }
+.moment[data-on] .moment__time, .moment[data-on] .moment__time span { color: var(--c-copy); }
+
+/* Polish: when the section after the hero is also blue, the hero's lower padding already separates them */
+.ph + [data-tone='back'] { padding-top: var(--s-block); }
+.ph + [data-tone='back'].day, .ph + [data-tone='back'].process { box-shadow: inset 0 1px 0 var(--c-line-back); }
+
+/* Polish: on shorter screens the pinned conveyor drops its intro and tightens, so every card shows its record */
+@media (min-width: 1024px) and (max-height: 900px) {
+  .pipe--pinned .day__intro { display: none; }
+  .pipe--pinned .day__title { grid-column: 1 / span 8; font-size: clamp(1.9rem, 0.8rem + 2.4vw, 2.75rem); }
+  .pipe--pinned .pipe__meta { grid-column: 9 / span 4; align-self: end; justify-items: end; }
+  .pipe--pinned .pipe__title { font-size: clamp(1.25rem, 0.95rem + 0.8vw, 1.6rem); }
+  .pipe--pinned .pipe__item { gap: 0.55rem; padding: 1rem 1.1rem; }
+  .pipe--pinned .moment__heard { padding-block: 0.7rem; }
+  .pipe--pinned .moment__heard blockquote { font-size: 1rem; }
 }

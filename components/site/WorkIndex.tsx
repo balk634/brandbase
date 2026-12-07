@@ -3,6 +3,7 @@ import Image from 'next/image';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { gsap } from 'gsap';
 import { Flip } from 'gsap/Flip';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { work } from '@/data/site';
 import { workPage } from '@/data/pages';
 
@@ -26,6 +27,26 @@ export function WorkIndex() {
   useEffect(() => {
     gsap.registerPlugin(Flip);
   }, []);
+
+  // Desktop: the window follows the row passing the middle of the screen, so a reader who only
+  // scrolls still sees every shop. The pointer and keyboard focus still take over when used.
+  useEffect(() => {
+    const root = listRef.current;
+    if (!root) return;
+    gsap.registerPlugin(ScrollTrigger);
+    const mm = gsap.matchMedia();
+    mm.add('(min-width: 1024px)', () => {
+      const rows = [...root.querySelectorAll<HTMLElement>('.shop')];
+      const triggers = rows.map((row, i) =>
+        ScrollTrigger.create({
+          trigger: row, start: 'top 55%', end: 'bottom 55%',
+          onToggle: (self) => { if (self.isActive) setOn(i); },
+        }),
+      );
+      return () => triggers.forEach((t) => t.kill());
+    });
+    return () => mm.revert();
+  }, [list]);
 
   useEffect(() => {
     const state = flipStateRef.current;

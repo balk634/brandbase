@@ -44,6 +44,16 @@ export function Systems() {
               <p className="chapter__index recorded" data-ch-part><b>{two(i + 1)}</b> of {two(systems.items.length)}</p>
               <h3 className="chapter__name" id={`system-${s.id}-name`} data-ch-part>{s.name}</h3>
               <p className="chapter__for" data-ch-part>{s.forWho}</p>
+              <dl className="chapter__brief" data-ch-part>
+                <div>
+                  <dt className="recorded">What it is</dt>
+                  <dd>{s.what}</dd>
+                </div>
+                <div>
+                  <dt className="recorded">What it fixes</dt>
+                  <dd>{s.solves}</dd>
+                </div>
+              </dl>
               <figure className="chapter__message" data-ch-part>
                 <blockquote><p>{s.message}</p></blockquote>
                 <figcaption className="recorded">{s.heardBy}</figcaption>
@@ -93,7 +103,7 @@ export function Screen({ s, sizes, state, stage }: { s: { screen: (typeof system
           width={s.screen.width}
           height={s.screen.height}
           sizes={sizes}
-          loading="lazy"
+          loading={stage && state === 'active' ? 'eager' : 'lazy'}
         />
       </div>
       {stage ? (

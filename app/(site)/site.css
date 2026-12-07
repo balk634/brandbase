@@ -43,7 +43,7 @@
   --gutter: clamp(1.25rem, 0.35rem + 3.4vw, 4.5rem);
   --max: 108rem;
   --edge: max(var(--gutter), (100vw - var(--max)) / 2);
-  --s-section: clamp(7rem, 3.5rem + 11vw, 15rem);
+  --s-section: clamp(4.5rem, min(2.5rem + 7vw, 18svh), 11rem);
   --s-block: clamp(3.5rem, 2rem + 5vw, 7.5rem);
   --s-gap: clamp(1.5rem, 1rem + 1.5vw, 2.5rem);
   --hdr-h: 4.5rem;
@@ -716,13 +716,21 @@ html:not(.motion) .counter__pause { display: none; }
 .chapter__message blockquote { font-size: var(--t-m); line-height: 1.3; letter-spacing: -0.01em; }
 .chapter__message figcaption { margin-top: 0.65rem; color: var(--c-muted); font-size: 0.8125rem; }
 /* What the staff run: ticked off in carbon pink */
-.chapter__modules { display: grid; gap: 0.55rem; margin-top: 0.5rem; }
-.chapter__modules li { display: flex; align-items: baseline; gap: 0.85em; }
-.chapter__modules li::before {
-  content: ''; flex-shrink: 0; width: 0.6em; height: 0.32em; translate: 0 -0.2em;
-  border-left: 2px solid var(--c-copy); border-bottom: 2px solid var(--c-copy); rotate: -45deg;
-}
+/* What the staff run: written the way the screens are captioned, one line with slashes */
+.chapter__modules { max-width: 31rem; font-size: 0.875rem; line-height: 1.85; color: var(--c-back-ink); }
+.chapter__modules li { display: inline; }
+.chapter__modules li:not(:last-child)::after { content: '\00a0/ '; color: var(--c-copy); }
 .chapter__link { margin-top: 0.75rem; }
+/* What it is, and what it takes off your hands: two short ruled rows */
+.chapter__brief { display: grid; max-width: 31rem; width: 100%; border-block: 1px solid var(--c-line-back); }
+.chapter__brief div { display: grid; gap: 0.3rem; padding-block: 0.9rem; }
+.chapter__brief div + div { border-top: 1px solid var(--c-line-back); }
+.chapter__brief dt { font-size: 0.75rem; color: var(--c-back-muted); }
+.chapter__brief dd { font-size: 1.0625rem; line-height: 1.5; color: var(--c-back-ink); }
+/* A ledger: the note hangs in the margin, the entry runs beside it */
+@media (min-width: 768px) {
+  .chapter__brief div { grid-template-columns: 6.5rem minmax(0, 1fr); column-gap: 1.25rem; align-items: baseline; }
+}
 
 /* Screens: recorded things are square */
 .screen { position: relative; width: 100%; }
@@ -759,7 +767,8 @@ html:not(.motion) .counter__pause { display: none; }
 
 @media (min-width: 1024px) {
   .motion .systems__chapters { grid-column: 1 / span 5; gap: 0; padding-right: var(--gutter); }
-  .motion .chapter { min-height: 100svh; align-content: center; padding-block: 5rem; }
+  /* Each chapter starts level with the sticky stage and runs at least as tall as the view, so the stage never sits beside an empty column */
+  .motion .chapter { min-height: calc(100svh - var(--hdr-h)); align-content: start; padding-block: 0 clamp(4rem, 14svh, 9rem); }
   .motion .chapter .screen { display: none; }
   .motion .systems__stage {
     display: block;
@@ -801,7 +810,7 @@ html:not(.motion) .counter__pause { display: none; }
 /* ==========================================================================
    FRONT: the side customers see, four shop signs
    ========================================================================== */
-.front { background: var(--c-front); color: var(--c-ink); padding-block: var(--s-section) var(--s-block); }
+.front { background: var(--c-front); color: var(--c-ink); padding-block: var(--s-section) 0; }
 .front__head { row-gap: var(--s-gap); align-items: end; }
 .front__title { grid-column: 1 / -1; max-width: 13ch; }
 .front__intro { grid-column: 1 / -1; max-width: 36ch; font-size: var(--t-m); line-height: 1.38; color: var(--c-muted); }
@@ -809,7 +818,7 @@ html:not(.motion) .counter__pause { display: none; }
   .front__title { grid-column: 1 / span 8; }
   .front__intro { grid-column: 9 / span 4; }
 }
-.offers { margin-top: var(--s-block); display: grid; gap: clamp(0.75rem, 0.5rem + 1vw, 1.5rem); }
+.offers { margin-top: clamp(2.5rem, 1.5rem + 3vw, 4.5rem); display: grid; gap: clamp(0.75rem, 0.5rem + 1vw, 1.5rem); }
 @media (min-width: 768px) { .offers { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .offer a {
   position: relative; isolation: isolate;
@@ -855,7 +864,7 @@ html:not(.motion) .counter__pause { display: none; }
    WORK: the shopfront reel
    Native horizontal scroller everywhere; pinned and scroll-driven on a desktop with motion.
    ========================================================================== */
-.work-sec { background: var(--c-front); color: var(--c-ink); padding-block: var(--s-block) var(--s-section); }
+.work-sec { background: var(--c-front); color: var(--c-ink); padding-block: var(--s-section); }
 .reel__head { display: grid; row-gap: var(--s-gap); align-items: end; }
 @media (min-width: 900px) { .reel__head { grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); column-gap: var(--gutter); } }
 .reel__title { font-size: clamp(2.5rem, 1.3rem + 3.6vw, 5rem); max-width: 13ch; }
@@ -900,6 +909,8 @@ html:not(.motion) .counter__pause { display: none; }
 .card:focus-visible .card__meta { translate: 0.5rem 0; }
 .reel__foot { display: none; }
 .reel--pinned { height: 100svh; display: flex; flex-direction: column; justify-content: center; padding-top: var(--hdr-h); }
+/* Pinned, the section's own top padding would stack on the centring: let the pin do the spacing */
+.work-sec:has(.reel--pinned) { padding-top: clamp(2rem, 4svh, 3.5rem); }
 .reel--pinned .reel__viewport { overflow: clip; scroll-snap-type: none; }
 /* Pinned, the screenshots are a touch wider than their frames so they can drift inside them */
 .reel--pinned .card__frame img { width: 108%; margin-left: -4%; }

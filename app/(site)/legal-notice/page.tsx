@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { masterConfig } from '@/config/master';
 import { SITE_OG_IMAGES, legalMeta } from '@/data/pages';
+import { site } from '@/data/site';
 import { LegalPage } from '@/components/site/LegalPage';
 
 const m = legalMeta.legalNotice;
@@ -46,7 +47,7 @@ export default function LegalNoticePage() {
           <dt className="label">Phone</dt>
           <dd>
             <a className="link recorded" href={`tel:${masterConfig.contact.phone.replace(/\s+/g, '')}`}>
-              {masterConfig.contact.phone}
+              {site.phone}
             </a>
           </dd>
         </div>

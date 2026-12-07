@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { masterConfig } from '@/config/master';
 import { SITE_OG_IMAGES, legalMeta } from '@/data/pages';
+import { site } from '@/data/site';
 import { LegalPage } from '@/components/site/LegalPage';
 
 const m = legalMeta.terms;
@@ -142,7 +143,7 @@ export default function TermsPage() {
       <p>
         <strong>Email:</strong>{' '}
         <a href={`mailto:${masterConfig.contact.email}`} className="link">{masterConfig.contact.email}</a><br />
-        <strong>Phone:</strong> {masterConfig.contact.phone}<br />
+        <strong>Phone:</strong> {site.phone}<br />
         <strong>Address:</strong> {formattedAddress}
       </p>
     </LegalPage>
