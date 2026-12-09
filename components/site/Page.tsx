@@ -69,7 +69,7 @@ export function PageHero({ hero, id }: { hero: PageHeroData; id?: string }) {
           {ctas.length ? (
             <div className="ph__ctas" data-reveal="up" data-intro data-delay="0.25">
               {ctas.map((c, i) => (
-                <Button key={c.href} href={c.href} variant={i === 0 ? 'copy' : 'ghost'} onBack={i > 0} arrow={c.arrow}>{c.label}</Button>
+                <Button key={c.href} href={c.href} variant={i === 0 ? 'copy' : 'ghost'} onBack={i > 0} arrow={c.arrow} newTab={/^https?:/.test(c.href)}>{c.label}</Button>
               ))}
             </div>
           ) : null}

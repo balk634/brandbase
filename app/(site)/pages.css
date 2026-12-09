@@ -896,3 +896,55 @@
   .pipe--pinned .moment__heard { padding-block: 0.7rem; }
   .pipe--pinned .moment__heard blockquote { font-size: 1rem; }
 }
+
+/* ---------- Demo: the product's own screens, and the way into the live demo ---------- */
+.demo { background: var(--c-back); color: var(--c-back-ink); padding-block: var(--s-section); }
+.demo__head { row-gap: var(--s-gap); align-items: end; }
+.demo__title { grid-column: 1 / -1; }
+.demo__go { grid-column: 1 / -1; display: grid; justify-items: start; gap: 1.1rem; max-width: 30rem; }
+.demo__intro { font-size: var(--t-m); line-height: 1.38; color: var(--c-back-muted); }
+.demo__host { font-size: 0.8125rem; color: var(--c-back-muted); }
+.demo__host::before { content: ''; display: inline-block; width: 0.45rem; height: 0.45rem; margin-right: 0.55rem; border-radius: 50%; background: var(--c-copy); vertical-align: 0.06em; }
+.demo__body { margin-top: var(--s-block); row-gap: 1.25rem; align-items: start; }
+.demo__tabs { grid-column: 1 / -1; display: flex; gap: 0.25rem; overflow-x: auto; scrollbar-width: none; margin-inline: calc(var(--gutter) * -0.5); padding-inline: calc(var(--gutter) * 0.5); }
+.demo__tab {
+  flex: none; display: flex; align-items: baseline; gap: 0.6rem;
+  min-height: 2.75rem; padding: 0.6rem 0.9rem;
+  color: var(--c-back-muted); text-align: left;
+  border-bottom: 2px solid var(--c-line-back);
+  transition: color 0.3s var(--e-out), border-color 0.3s var(--e-out);
+}
+.demo__tab-no { font-size: 0.75rem; color: inherit; transition: color 0.3s var(--e-out); }
+.demo__tab-name { font-size: 1.0625rem; }
+.demo__tab[aria-selected='true'] { color: var(--c-back-ink); border-color: var(--c-copy); }
+.demo__tab[aria-selected='true'] .demo__tab-no { color: var(--c-copy); }
+@media (hover: hover) { .demo__tab:hover { color: var(--c-back-ink); } }
+.demo__tab:focus-visible { outline: 2px solid var(--c-copy); outline-offset: 2px; }
+.demo__screen { grid-column: 1 / -1; margin: 0; }
+.demo__frame { position: relative; display: grid; overflow: clip; aspect-ratio: var(--ratio, 16 / 9); background: var(--c-back-deep); box-shadow: 0 0 0 1px var(--c-line-back), 0 50px 90px -50px rgb(14 15 43 / 0.7); }
+.demo__shot { grid-area: 1 / 1; overflow: clip; clip-path: inset(100% 0 0 0); transition: clip-path 0.7s var(--e-out); }
+.demo__shot[data-state='on'] { clip-path: inset(0); z-index: 1; }
+.demo__shot[data-state='past'] { clip-path: inset(0 0 100% 0); }
+.demo__shot img { width: 101.6%; max-width: none; height: 100%; object-fit: cover; object-position: left top; }
+.demo__empty {
+  height: 100%; display: grid; place-content: center; justify-items: center; gap: 0.5rem; text-align: center;
+  color: var(--c-back-muted);
+  background:
+    repeating-linear-gradient(0deg, transparent 0 calc(12.5% - 1px), var(--c-line-back) calc(12.5% - 1px) 12.5%),
+    repeating-linear-gradient(90deg, transparent 0 calc(8.333% - 1px), var(--c-line-back) calc(8.333% - 1px) 8.333%);
+}
+.demo__empty .recorded { font-size: 0.8125rem; color: var(--c-copy); }
+.demo__empty-note { font-size: var(--t-m); color: var(--c-back-ink); }
+@media (prefers-reduced-motion: reduce) { .demo__shot { transition: none; } }
+@media (min-width: 1024px) {
+  .demo__title { grid-column: 1 / span 7; }
+  .demo__go { grid-column: 9 / span 4; }
+  .demo__tabs { grid-column: 1 / span 3; flex-direction: column; gap: 0; margin: 0; padding: 0; overflow: visible; border-top: 1px solid var(--c-line-back); }
+  .demo__tab { width: 100%; padding: 1rem 0; border-bottom: 1px solid var(--c-line-back); position: relative; }
+  .demo__tab::before { content: ''; position: absolute; left: 0; bottom: -1px; width: 100%; height: 2px; background: var(--c-copy); transform-origin: left; scale: 0 1; transition: scale 0.45s var(--e-out); }
+  .demo__tab[aria-selected='true']::before { scale: 1 1; }
+  .demo__tab[aria-selected='true'] { border-color: var(--c-line-back); }
+  .demo__screen { grid-column: 4 / -1; }
+}
+/* On Our work the DealPulse tabs continue the back-office field straight after the list. */
+.offices + .demo { padding-top: 0; }

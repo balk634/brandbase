@@ -63,6 +63,7 @@ export function Systems() {
               </ul>
               <div className="chapter__link" data-ch-part>
                 <Button href={s.href} variant="ghost" onBack small>{s.linkLabel}</Button>
+                {s.demo ? <Button href={s.demo} variant="ghost" onBack small arrow="↗" newTab>View demo</Button> : null}
               </div>
               <Screen s={s} sizes="(min-width: 768px) 80vw, 100vw" />
             </article>

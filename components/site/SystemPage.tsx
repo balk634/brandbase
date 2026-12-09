@@ -1,6 +1,7 @@
 import type { SystemPage as Data } from '@/data/pages';
 import { Faq, JsonLdScript, NextCounter, PageHero, Steps, faqSchema } from './Page';
 import { Screen } from './Sections';
+import { DemoScreens } from './DemoScreens';
 import { SectionsDriver } from './SectionsDriver';
 import { PagesDriver } from './PagesDriver';
 import { EcommercePlatforms, StaticPlanTabs } from './SystemVariations';
@@ -19,6 +20,7 @@ export function SystemPage({ data }: { data: Data }) {
       <PageHero hero={data.hero} />
       <Day day={data.day} />
       <Inside modules={data.modules} />
+      {data.demo ? <DemoScreens demo={data.demo} /> : null}
       <Fit fit={data.fit} />
       <section className="process wrap" id="how" data-tone="back" data-where="How it goes" aria-labelledby="how-title">
         <div className="grid how__head">

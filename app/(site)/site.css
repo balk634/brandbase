@@ -720,7 +720,7 @@ html:not(.motion) .counter__pause { display: none; }
 .chapter__modules { max-width: 31rem; font-size: 0.875rem; line-height: 1.85; color: var(--c-back-ink); }
 .chapter__modules li { display: inline; }
 .chapter__modules li:not(:last-child)::after { content: '\00a0/ '; color: var(--c-copy); }
-.chapter__link { margin-top: 0.75rem; }
+.chapter__link { margin-top: 0.75rem; display: flex; flex-wrap: wrap; gap: 0.6rem; }
 /* What it is, and what it takes off your hands: two short ruled rows */
 .chapter__brief { display: grid; max-width: 31rem; width: 100%; border-block: 1px solid var(--c-line-back); }
 .chapter__brief div { display: grid; gap: 0.3rem; padding-block: 0.9rem; }

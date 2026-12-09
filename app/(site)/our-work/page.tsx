@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { DemoScreens } from '@/components/site/DemoScreens';
 import Link from 'next/link';
 import { SITE_OG_IMAGES, workPage } from '@/data/pages';
 import { NextCounter, PageHero } from '@/components/site/Page';
@@ -34,6 +35,7 @@ export default function WorkPage() {
           ))}
         </ul>
       </section>
+      <DemoScreens demo={workPage.custom} />
       <NextCounter label="See typical ranges" name="Pricing" href="/pricing" />
       <SectionsDriver />
       <PagesDriver />

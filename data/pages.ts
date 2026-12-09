@@ -18,7 +18,7 @@ export type PageHero = {
   slip: { said: string; kind: string; via: string }; // what someone says, front of house
   record: { kind: string; row: [string, string, string] }; // the carbon copy, back office
   token: { label: string; value: string }; // the right end of the countertop
-  ctas?: { label: string; href: string; arrow?: '→' | '↗' | '↓' }[];
+  ctas?: { label: string; href: string; arrow?: '→' | '↗' | '↓' }[]; // an http(s) href opens in a new tab
   variant?: 'default' | 'flipped' | 'wide' | 'ledger' | 'pipeline' | 'calendar' | 'compact' | 'document';
   ledger?: { k: string; v: string }[];
   stages?: string[];
@@ -59,6 +59,15 @@ export type SystemPage = {
     screen: Screen;
     fitted: { title: string; items: { name: string; line: string }[] };
   };
+  /** A look at the running product, with a link to its live demo. Placeholder screens show an empty frame until the file is added. */
+  demo?: {
+    title: string;
+    intro: string;
+    href: string;
+    cta?: string; // button label, "View demo" by default; external hrefs open in a new tab
+    host: string;
+    screens: (Screen & { name: string; placeholder?: boolean })[];
+  };
   fit: { title: string; yesTitle: string; yes: string[]; noTitle: string; no: string[] };
   steps: {
     title: string;
@@ -79,120 +88,143 @@ const restaurantSystem = systems.items.find((s) => s.id === 'restaurant')!;
 export const clinic: SystemPage = {
   path: '/management-solutions/health',
   meta: {
-    title: 'Clinic management system: records, queue and billing | BrandBase',
+    title: 'MedBase clinic management system: queue, records, billing and WhatsApp | BrandBase',
     description:
-      'Patient records, a live queue, GST bills and WhatsApp recalls in one system fitted to your clinic. Built in Mumbai by BrandBase. No fee per doctor or login.',
+      'MedBase runs a general, dental or skin clinic from one place: live queue, visit records, bills, medicine stock, WhatsApp messages and a patient app. Built in Mumbai by BrandBase.',
   },
   hero: {
     where: 'Clinic system',
     crumb: [{ label: 'Home', href: '/' }, { label: 'Back office' }, { label: 'Clinic system' }],
     title: 'The front desk, without the register.',
     intro:
-      'Patient records, a live queue, bills and recalls on WhatsApp, in one system fitted to how your clinic already works. Your desk keeps its routine. It just stops writing everything twice.',
+      'MedBase runs the clinic from one place: the live queue, visit records, bills, medicine stock and WhatsApp messages. Made for general, dental and skin clinics, and fitted to how yours already works.',
     slip: { said: 'Is the doctor in today?', kind: 'Patient', via: 'WhatsApp, 09:41' },
-    record: { kind: 'Queue', row: ['Token 014', '09:41', 'Waiting'] },
+    record: { kind: 'Live queue', row: ['Visit 014', '09:41', 'Waiting'] },
     token: { label: 'Now serving', value: '014' },
     ctas: [
       { label: 'Book a call', href: '/contact', arrow: '→' },
+      { label: 'View demo', href: 'https://clinic.brandbase.in', arrow: '↗' },
       { label: 'Follow one visit', href: '#day', arrow: '↓' },
     ],
   },
   day: {
     title: 'One patient, one morning. Nothing written twice.',
     intro:
-      'Follow a single visit through the clinic. Above the line is what the patient hears. Below it is what the system keeps, without anyone copying it across.',
+      'Follow a single visit through the clinic. Above the line is what the patient hears. Below it is what MedBase keeps, without anyone copying it across.',
     clockLabel: 'Clinic time',
     moments: [
       {
         time: '09:41',
         clock: '09:41',
-        title: 'She books from your website.',
-        heard: { text: 'You’re booked with Dr. Kulkarni tomorrow at 10:30. Reply 2 to change the time.', by: 'Sent to the patient, WhatsApp' },
+        title: 'She books online. The slot already knows the doctor’s leave.',
+        heard: { text: 'You’re booked with Dr. Kulkarni tomorrow at 10:30. Need another time? Change it from your patient link.', by: 'Sent to the patient, WhatsApp' },
         record: { kind: 'Appointments', row: ['Appt 0193', 'Wed 10:30', 'Confirmed'] },
       },
       {
         time: '10:24',
         clock: '10:24',
-        title: 'She walks in. Nobody searches a register.',
-        heard: { text: 'Your token is 14. There are two patients ahead of you.', by: 'Sent to the patient, WhatsApp' },
-        record: { kind: 'Queue', row: ['Token 014', 'Waiting', '2 ahead'] },
+        title: 'She checks in. Every screen in the clinic sees her.',
+        heard: { text: 'You’re checked in. Two patients are ahead of you.', by: 'Told at the desk, from the live board' },
+        record: { kind: 'Live queue', row: ['Visit 014', 'Waiting', '2 ahead'] },
       },
       {
         time: '10:52',
         clock: '10:52',
-        title: 'The doctor has her history before she sits down.',
+        title: 'The doctor has every past visit before she sits down.',
         heard: { text: 'Your prescription from today’s visit is attached. Take it with you to the chemist.', by: 'Sent to the patient, WhatsApp' },
-        record: { kind: 'Visit', row: ['Rx 3 items', 'Notes saved', 'Recall 6 mo'] },
+        record: { kind: 'Visit', row: ['Rx 3 items', 'Vitals saved', 'Recall 6 mo'] },
       },
       {
         time: '11:05',
         clock: '11:05',
-        title: 'She pays. The bill is already on her phone.',
-        heard: { text: 'Thank you for visiting. Your invoice INV-2214 is attached.', by: 'Sent to the patient, WhatsApp' },
-        record: { kind: 'Billing', row: ['Inv 2214', 'GST invoice', 'Paid'] },
+        title: 'The bill is waiting at the desk. Nobody types it again.',
+        heard: { text: 'Payment received, thank you. Your receipt is attached.', by: 'Sent to the patient, WhatsApp' },
+        record: { kind: 'Billing', row: ['Bill 2214', 'UPI and cash', 'Paid'] },
       },
       {
-        time: '11:05',
+        time: '11:06',
         clock: '11:06',
-        title: 'The shelf count moves on its own.',
-        heard: { text: 'Amoxicillin 500 is down to 12 strips. Reorder from the usual supplier?', by: 'Sent to the desk' },
-        record: { kind: 'Stock', row: ['Amox 500', '−2 strips', '12 left'] },
+        title: 'The medicine comes off the oldest batch first.',
+        heard: { text: 'Amoxicillin 500 is down to 12 strips. Batch B12 expires next month.', by: 'Shown in pharmacy stock' },
+        record: { kind: 'Pharmacy', row: ['Amox 500', '−2 strips', 'Batch B12'] },
+      },
+      {
+        time: 'That evening',
+        clock: '18:30',
+        title: 'She rates the visit. Happy patients are sent to Google.',
+        heard: { text: 'Glad today went well. Would you share it in a Google review?', by: 'Asked after a five star rating' },
+        record: { kind: 'Feedback', row: ['5 stars', 'To Google', 'Done'] },
       },
       {
         time: 'Six months on',
         clock: '+6 mo',
-        title: 'She’s due. The system remembers, so the desk doesn’t have to.',
-        heard: { text: 'It’s been six months since your last check-up. Reply 1 to book a slot this week.', by: 'Sent to the patient, WhatsApp' },
+        title: 'She’s due. MedBase remembers, so the desk doesn’t have to.',
+        heard: { text: 'It’s been six months since your last check-up. Book a slot from your patient link.', by: 'Sent to the patient, WhatsApp' },
         record: { kind: 'Recall', row: ['Check-up', 'Due today', 'Sent'] },
       },
     ],
   },
   modules: {
     title: 'What’s inside.',
-    intro: 'Six parts on one database. Start with the ones you need and add the rest when the clinic is ready.',
+    intro: 'Nine parts on one database. Start with the ones you need and switch on the rest when the clinic is ready.',
     items: [
-      { name: 'Patient records', line: 'Every visit, diagnosis and prescription on one page. Search by name or phone number.', inside: ['Visit history', 'Report and X-ray uploads'] },
-      { name: 'Live queue', line: 'The desk, the doctor and the waiting room see the same list, from arrival to billing.', inside: ['Tokens', 'Waiting, in, billing'] },
-      { name: 'WhatsApp recalls', line: 'Set a recall once during the visit. The reminder goes out on the day, on its own.', inside: ['Check-up reminders', 'Rules per treatment'] },
-      { name: 'Billing with GST', line: 'Invoices made at checkout and sent straight to the patient’s WhatsApp.', inside: ['GST invoices', 'Receipts on WhatsApp'] },
-      { name: 'Stock', line: 'Medicines and consumables come off the shelf count with every prescription.', inside: ['Automatic deduction', 'Low stock alerts'] },
-      { name: 'Patient portal', line: 'Patients log in for their prescriptions and reports, and book slots from the doctor’s real calendar.', inside: ['Secure logins', 'Self booking'] },
+      { name: 'Live queue', line: 'Waiting, with the doctor, at billing, done. Every screen in the clinic updates on its own.', inside: ['Live waiting board', 'Status per patient'] },
+      { name: 'Appointments', line: 'Patients book online or at the desk. Each doctor’s hours, weekly offs and leave are checked first.', inside: ['No double bookings', 'Follow-up list'] },
+      { name: 'Visit records', line: 'Past visits, diagnoses, prescriptions and procedures in one timeline, with vitals and signed consent.', inside: ['Digital prescriptions', 'Consent signatures'] },
+      { name: 'Billing and accounts', line: 'The bill is ready when the consult ends. Cash, UPI, card, split or part payments, and an end of day tally.', inside: ['Razorpay online', 'Dues never lost'] },
+      { name: 'Pharmacy stock', line: 'Every batch and expiry date tracked. Prescribed medicines come off the oldest batch first.', inside: ['Batch and expiry', 'Automatic deduction'] },
+      { name: 'WhatsApp and reviews', line: 'Confirmations, receipts, prescriptions, recalls and birthday offers go out on their own. Unhappy feedback reaches you before Google.', inside: ['Automatic messages', 'Review routing'] },
+      { name: 'Patient app', line: 'Patients open it from a link or the QR on their receipt to see visits, pay dues and book.', inside: ['No password', 'English, Hindi, Marathi'] },
+      { name: 'Staff and payroll', line: 'Selfie and location check-in, leave that blocks the doctor’s slots, and salaries worked out each month.', inside: ['Doctor is in badge', 'Monthly payroll'] },
+      { name: 'Branches and permissions', line: 'Every branch under one account. You decide who can void a bill, export data or edit notes.', inside: ['Audit trail', 'Your accent colour'] },
     ],
     screen: clinicSystem.screen,
     fitted: {
       title: 'Fitted to your speciality',
       items: [
-        { name: 'Dental', line: 'Tooth charts' },
-        { name: 'Skin', line: 'Photos per visit' },
-        { name: 'Ortho', line: 'X-ray uploads' },
-        { name: 'General', line: 'History at a glance' },
+        { name: 'Dental', line: '32 tooth chart and lab tracking' },
+        { name: 'Skin', line: 'Treatment plans in phases' },
+        { name: 'General', line: 'Recalls and follow-ups' },
+        { name: 'Groups', line: 'Every branch, one login' },
       ],
     },
+  },
+  demo: {
+    title: 'Open it and look around.',
+    intro: 'A sample clinic, set up the way yours would be. Move a patient through the queue, open a record, raise a bill.',
+    href: 'https://clinic.brandbase.in',
+    host: 'clinic.brandbase.in',
+    screens: [
+      { ...clinicSystem.screen, name: 'Live queue' },
+      { src: '/medbase/patient-records.png', alt: 'MedBase patient record with past visits and prescriptions', width: 1381, height: 762, caption: 'MedBase / Visit records', name: 'Visit records', placeholder: true },
+      { src: '/medbase/billing.png', alt: 'MedBase billing desk with payments and dues', width: 1381, height: 762, caption: 'MedBase / Billing', name: 'Billing', placeholder: true },
+      { src: '/medbase/pharmacy.png', alt: 'MedBase pharmacy stock with batches and expiry dates', width: 1381, height: 762, caption: 'MedBase / Pharmacy stock', name: 'Pharmacy stock', placeholder: true },
+    ],
   },
   fit: {
     title: 'Who it’s for.',
     yesTitle: 'Built for',
     yes: [
       'Solo doctors and multi-doctor practices',
-      'Dental, skin, ortho and general clinics',
-      'Clinics still running on a paper register or Excel',
-      'Desks that answer patients on WhatsApp all day',
+      'General, dental and skin clinics, one branch or several',
+      'Desks still running on a paper register, Excel and manual WhatsApp',
+      'Owners who want to see the day’s collections without asking',
     ],
     noTitle: 'Not built for',
-    no: ['Hospital chains with many branches', 'Anyone shopping for email marketing software'],
+    no: ['Hospitals with wards, admissions and operating theatres', 'Anyone shopping for email marketing software'],
   },
   steps: {
     title: 'From register to system.',
     facts: [
       { k: 'We reply', v: 'Within 24 hours' },
       { k: 'Build time', v: '14 to 28 days' },
-      { k: 'Speciality charts', v: 'Included' },
+      { k: 'Specialities', v: 'General, dental, skin' },
       { k: 'Staff training', v: 'One to one' },
     ],
     items: [
-      { name: 'Map', line: 'We sit with your desk and your doctor and write down how a visit really moves: intake, consult, bill, prescription.' },
-      { name: 'Fit', line: 'We set up the core system with your charts, fees and staff roles.' },
-      { name: 'Connect', line: 'Your website’s booking form and WhatsApp messages are wired in, recalls included.' },
+      { name: 'Map', line: 'We sit with your desk and your doctor and write down how a visit really moves: check-in, consult, bill, medicine.' },
+      { name: 'Fit', line: 'We set up MedBase with your fees, charts, staff roles and permissions, in your clinic’s colour.' },
+      { name: 'Connect', line: 'Your website booking, WhatsApp messages, Razorpay and your Google review link are wired in.' },
       { name: 'Hand over', line: 'We bring your old patient list across, train your staff, and watch a live morning with you.' },
     ],
   },
@@ -200,10 +232,11 @@ export const clinic: SystemPage = {
     title: 'Clinic questions.',
     note: 'Something else? Call us and ask the people who’ll build it.',
     items: [
-      { q: 'Can you move our patient list over from Excel?', a: 'Yes. Send us the sheet. We clean it up and bring your patients and their past visits into the new system before you go live.' },
-      { q: 'How does a WhatsApp recall get sent?', a: 'The doctor picks a recall during the visit, say a six-month check-up. The system holds it and sends the reminder on the day. Nobody has to remember.' },
+      { q: 'Can I try it before we talk?', a: 'Yes. Open the demo at clinic.brandbase.in and move a few patients through a sample clinic. Then call us with what yours does differently.' },
+      { q: 'Can you move our patient list over from Excel?', a: 'Yes. Send us the sheet. We clean it up and bring your patients and their past visits into MedBase before you go live.' },
+      { q: 'Can patients use it themselves?', a: 'Yes. Each patient gets a link or a QR on their receipt. They see their visits and prescriptions, pay dues and book or move appointments, in English, Hindi or Marathi. No password to remember.' },
       { q: 'Do you charge per doctor or per login?', a: 'No. You pay for the build, then a flat fee for hosting and WhatsApp messages. Add a doctor and the bill stays the same.' },
-      { q: 'Is patient data safe?', a: 'Your records sit in their own encrypted database, backed up every day. Each staff member only sees what their role allows.' },
+      { q: 'Is patient data safe?', a: 'Your records sit in their own encrypted database, backed up every day. Each staff member sees only what you allow, and every change is logged with who made it.' },
     ],
   },
   next: { label: 'Next counter', name: 'Restaurants and cafés', href: '/management-solutions/food-hospitality' },
@@ -214,113 +247,133 @@ export const clinic: SystemPage = {
 export const restaurant: SystemPage = {
   path: '/management-solutions/food-hospitality',
   meta: {
-    title: 'Restaurant system: orders, kitchen screen and tables | BrandBase',
+    title: 'Foodbase restaurant system: bookings, online orders, kitchen screen and POS | BrandBase',
     description:
-      'Live orders, kitchen display, QR menu updates, table reservations and stock alerts in one system for restaurants and cafés. Built in Mumbai by BrandBase.',
+      'Foodbase runs table bookings, commission-free delivery and pickup orders, a kitchen screen, dine-in billing and sales reports from one place. Built in Mumbai by BrandBase.',
   },
   hero: {
     where: 'Restaurant system',
     crumb: [{ label: 'Home', href: '/' }, { label: 'Back office' }, { label: 'Restaurant system' }],
     title: 'The kitchen, without the paper slips.',
     intro:
-      'Live orders, kitchen display screens, QR menus, ingredient stock and table reservations in one system fitted to your restaurant. Your floor and pass read from the same board.',
-    slip: { said: 'Is there a table for four at 8?', kind: 'Guest', via: 'WhatsApp, 19:12' },
-    record: { kind: 'Reservations', row: ['Table 6', 'Sat 20:00', 'Held'] },
+      'Foodbase puts table bookings, your own delivery and pickup orders, the kitchen screen and dine-in billing in one place. No commission on orders, and the floor and the pass read from the same board.',
+    slip: { said: 'Is there a table for four at 8?', kind: 'Guest', via: 'Booking form, 19:12' },
+    record: { kind: 'Reservations', row: ['Table 6', 'Sat 20:00', 'Confirmed'] },
     token: { label: 'Now serving', value: 'T6' },
     variant: 'flipped',
     ctas: [
       { label: 'Book a call', href: '/contact', arrow: '→' },
-      { label: 'Follow one table', href: '#day', arrow: '↓' },
+      { label: 'View demo', href: 'https://table.brandbase.in', arrow: '↗' },
+      { label: 'Follow one night', href: '#day', arrow: '↓' },
     ],
   },
   day: {
-    title: 'One table of four, one Saturday night.',
+    title: 'One Saturday night at the pass.',
     intro:
-      'Follow a single table from booking to bill. Above the line is what the guest or floor sees. Below it is what the system keeps, without anyone shouting across the pass.',
+      'Follow a booked table and a delivery order through one service. Above the line is what the guest or the floor sees. Below it is what Foodbase keeps, without anyone shouting across the pass.',
     clockLabel: 'Service pass',
-    where: 'One table',
+    where: 'One night',
     variant: 'pass',
     moments: [
       {
         time: '19:12',
         clock: '19:12',
-        title: 'They reserve a table for four on WhatsApp.',
-        heard: { text: 'Your table for four is held until 8:45 pm. Reply 1 if you’re running late.', by: 'Sent to the guest, WhatsApp' },
-        record: { kind: 'Reservations', row: ['Table 6', 'Sat 20:00', 'Held'] },
+        title: 'A table for four, booked from your website.',
+        heard: { text: 'Your table for four is confirmed for Saturday at 8:00 pm. Need to change it? Use the link in this email.', by: 'Sent to the guest, email' },
+        record: { kind: 'Reservations', row: ['Table 6', 'Sat 20:00', 'Confirmed'] },
       },
       {
-        time: '20:04',
-        clock: '20:04',
-        title: 'They walk in. The host already has Table 6 ready.',
-        heard: { text: 'Welcome in. You’re seated at Table 6, and tonight’s menu is on the table QR.', by: 'Sent to the guest, WhatsApp' },
-        record: { kind: 'Floor', row: ['Table 6', '4 seated', '20:04'] },
+        time: '19:12',
+        clock: '19:13',
+        title: 'You hear about it before the guest closes the tab.',
+        heard: { text: 'New booking: Table 6, four guests, Saturday 8:00 pm.', by: 'Sent to the owner, Telegram' },
+        record: { kind: 'Alerts', row: ['Booking', 'Telegram', 'Sent'] },
       },
       {
         time: '20:18',
         clock: '20:18',
-        title: 'They order from the QR menu. The KOT hits the kitchen screen.',
-        heard: { text: 'Order 318 is in for Table 6. Four items are now with the kitchen.', by: 'Shown on the guest’s phone' },
-        record: { kind: 'Kitchen KOT', row: ['KOT 318', 'Table 6', 'In kitchen'] },
+        title: 'Their order goes onto the kitchen screen, dish by dish.',
+        heard: { text: 'Table 6: two dan dan noodles, one gyoza, one crispy chicken. Extra chilli on the side.', by: 'Shown on the kitchen display' },
+        record: { kind: 'Kitchen', row: ['Ticket 6589', '4 items', 'Cooking'] },
       },
       {
-        time: '20:22',
-        clock: '20:22',
-        title: 'The chef marks paneer sold out. Every menu updates.',
-        heard: { text: 'Paneer tikka is sold out for tonight. Hidden from the QR menu and table screen.', by: 'Shown on the floor and QR menu' },
-        record: { kind: 'Menu sync', row: ['Paneer', 'Sold out', 'QR synced'] },
+        time: '20:26',
+        clock: '20:26',
+        title: 'A delivery order comes in. The address is checked first.',
+        heard: { text: 'Order 9412 is confirmed. Follow it here while it’s cooked and sent out.', by: 'Sent to the customer, email' },
+        record: { kind: 'Delivery', row: ['Order 9412', '4.2 km', 'In range'] },
+      },
+      {
+        time: '20:40',
+        clock: '20:40',
+        title: 'The last gyoza of the day sells. It leaves the menu by itself.',
+        heard: { text: 'Shiitake gyoza is sold out for today.', by: 'Shown on the online menu' },
+        record: { kind: 'Stock', row: ['Gyoza', 'Limit 40', 'Sold out'] },
       },
       {
         time: '21:35',
         clock: '21:35',
-        title: 'They pay at the table. The GST bill lands on WhatsApp.',
-        heard: { text: 'Thanks for dining with us tonight. Your GST invoice INV-409 is attached.', by: 'Sent to the guest, WhatsApp' },
-        record: { kind: 'Billing', row: ['Inv 409', 'GST bill', 'Paid'] },
+        title: 'They settle at the counter. Table 6 is free again.',
+        heard: { text: 'Table 6 settled by UPI. Ready for the next guests.', by: 'Shown on POS and tables' },
+        record: { kind: 'Billing', row: ['Table 6', 'Paid', 'Free'] },
       },
       {
-        time: 'One week on',
-        clock: '+7 d',
-        title: 'Next weekend, the reservation reminder goes out on its own.',
-        heard: { text: 'Planning dinner this Saturday? Reply 1 to hold Table 6 for four at 8:00 pm.', by: 'Sent to the guest, WhatsApp' },
-        record: { kind: 'Follow-up', row: ['Table 6', 'Sat 20:00', 'Offered'] },
+        time: 'Monday morning',
+        clock: 'Mon',
+        title: 'The weekend is already counted.',
+        heard: { text: 'Saturday: orders, bookings, top dishes and repeat guests, ready to download.', by: 'Shown in sales reports' },
+        record: { kind: 'Reports', row: ['Saturday', 'Revenue', 'CSV ready'] },
       },
     ],
   },
   modules: {
     title: 'What’s inside.',
-    intro: 'Six parts on one database. Built to run on any standard tablet, phone or screen your floor already uses.',
+    intro: 'Six parts on one database. It runs on any tablet, laptop or phone your floor already uses.',
     variant: 'split',
     items: [
-      { name: 'Live order dashboard', line: 'View dine-in, takeaway and phone orders in one place from prep to dispatch.', inside: ['All order types', 'Prep and dispatch'] },
-      { name: 'Kitchen display', line: 'Orders go straight onto a kitchen tablet so paper tickets stay off the pass.', inside: ['Any standard tablet', 'Station routing'] },
-      { name: 'Dynamic QR menu', line: 'Change a price or mark an item sold out in one tap, synced straight to QR stands.', inside: ['One-tap sold out', 'QR menu sync'] },
-      { name: 'Ingredient stock', line: 'Map recipes so raw ingredients deduct per order, with low-stock warnings to the chef.', inside: ['Recipe deduction', 'Low-stock alerts'] },
-      { name: 'Table reservations', line: 'Track seat availability, booking timings and guest check-ins, with WhatsApp confirmations.', inside: ['Floor availability', 'WhatsApp alerts'] },
-      { name: 'Offline order support', line: 'Log phone and walk-in orders locally if the internet drops; records sync once it returns.', inside: ['Phone and takeaway', 'Local caching'] },
+      { name: 'Table bookings', line: 'Guests pick a date, time and party size from your real availability, on your site or ours. They change or cancel from the link in their email.', inside: ['Embeddable form', 'Holidays blocked off'] },
+      { name: 'Online orders', line: 'Delivery and pickup from your own menu, with no commission. Pay with Razorpay or on arrival, then follow the order live.', inside: ['Delivery radius check', 'Promo codes'] },
+      { name: 'Kitchen display', line: 'Orders land on a kitchen screen, dish by dish. Cooks mark each one cooking or ready.', inside: ['Per dish status', 'Any screen'] },
+      { name: 'Dine-in billing', line: 'Open a table or a walk-in, add items to the bill and settle at the counter.', inside: ['Floor and tables', 'Walk-ins too'] },
+      { name: 'Menu and stock', line: 'Change dishes, prices and photos any time. Set a daily limit and a dish sells out on its own.', inside: ['Daily stock limits', 'Photos and prices'] },
+      { name: 'Reports and alerts', line: 'Revenue, orders, bookings and repeat guests, ready to download. Every new order and booking pings you on Telegram.', inside: ['CSV export', 'Telegram alerts'] },
     ],
     screen: restaurantSystem.screen,
     fitted: {
       title: 'Fitted to your kitchen',
       items: [
-        { name: 'Cafés', line: 'Counter orders and QR menus' },
-        { name: 'Fine dining', line: 'Table holds and course KOTs' },
-        { name: 'Cloud kitchens', line: 'Multi-brand dispatch boards' },
-        { name: 'Bakeries', line: 'Daily batch and shelf counts' },
+        { name: 'Cafés', line: 'Pickup orders and walk-in bills' },
+        { name: 'Fine dining', line: 'Bookings and floor tables' },
+        { name: 'Cloud kitchens', line: 'Delivery with a radius check' },
+        { name: 'Groups', line: 'Every outlet, one dashboard' },
       ],
     },
+  },
+  demo: {
+    title: 'Open it and look around.',
+    intro: 'A sample restaurant with a full menu and a busy floor. Open a table, send an order to the kitchen, check the night’s numbers.',
+    href: 'https://table.brandbase.in',
+    host: 'table.brandbase.in',
+    screens: [
+      { ...restaurantSystem.screen, name: 'POS and tables' },
+      { src: '/foodbase/kitchen-display.png', alt: 'Foodbase kitchen display: tickets in prep with each dish, notes and timers', width: 1381, height: 762, caption: 'Foodbase / Kitchen display', name: 'Kitchen display' },
+      { src: '/foodbase/orders.png', alt: 'Foodbase orders list across dine-in, delivery and pickup, with payment and stage', width: 1382, height: 762, caption: 'Foodbase / Orders', name: 'Orders' },
+      { src: '/foodbase/analytics.png', alt: 'Foodbase analytics: revenue, orders per day, top dishes and bookings', width: 1382, height: 762, caption: 'Foodbase / Analytics', name: 'Analytics' },
+    ],
   },
   fit: {
     title: 'Who it’s for.',
     yesTitle: 'Built for',
     yes: [
       'Independent restaurants, cafés, cloud kitchens and bakeries',
-      'Kitchens replacing paper ticket queues with a live screen',
-      'Floor teams wanting instant sold-out updates across every menu',
-      'Places taking table reservations and takeaway orders on WhatsApp',
+      'Owners tired of paying commission on every online order',
+      'Kitchens replacing paper tickets with a live screen',
+      'Groups running more than one outlet',
     ],
     noTitle: 'Not built for',
     no: [
       'Big chains already bound to Petpooja or POSist',
-      'Outlets requiring physical cash-register hardware integration',
+      'Outlets that need a specific cash register hardware integration',
     ],
   },
   steps: {
@@ -328,24 +381,25 @@ export const restaurant: SystemPage = {
     facts: [
       { k: 'We reply', v: 'Within 24 hours' },
       { k: 'Build time', v: '14 to 28 days' },
-      { k: 'QR menu sync', v: 'Instant updates' },
+      { k: 'Commission', v: 'None on your orders' },
       { k: 'Hardware needed', v: 'Any tablet or phone' },
     ],
     items: [
-      { name: 'Map', line: 'We study your kitchen stations, menu structure, table layout and order flow.' },
-      { name: 'Fit', line: 'We configure categories, recipes, stock alerts and kitchen display screens.' },
-      { name: 'Connect', line: 'Table QR stands and WhatsApp booking and receipt messages are wired in.' },
-      { name: 'Hand over', line: 'We mount your screens, run test orders and train your chef and staff before service.' },
+      { name: 'Map', line: 'We study your kitchen stations, menu, table layout and how orders move from the floor to the pass.' },
+      { name: 'Fit', line: 'We load your menu, photos, prices, tables, opening hours and delivery radius.' },
+      { name: 'Connect', line: 'Razorpay, booking emails, Telegram alerts and the booking form on your website are wired in.' },
+      { name: 'Hand over', line: 'We set up the kitchen screen, run test orders and train your floor and kitchen before service.' },
     ],
   },
   faq: {
     title: 'Restaurant questions.',
     note: 'Running a busy service? Call us and ask how we set up your pass.',
     items: [
-      { q: 'Do we need specific POS hardware?', a: 'No. The system runs on any standard tablet, iPad, computer or phone screen. You don’t need to buy proprietary POS terminals.' },
-      { q: 'How do guests use the digital menu?', a: 'Guests scan QR stands on the table with their phone to browse your live menu, with prices and sold-out dishes synced from your kitchen.' },
-      { q: 'Can it track raw ingredients?', a: 'Yes. Map dishes to raw ingredients and the system deducts stock as orders finish, warning the chef before an item runs low.' },
-      { q: 'What happens if our internet drops?', a: 'Offline caching keeps tables and orders logging locally during an outage and syncs everything once the connection returns.' },
+      { q: 'Can I try it before we talk?', a: 'Yes. Open the demo at table.brandbase.in, take an order at a table and watch it reach the kitchen screen.' },
+      { q: 'Do you take a cut of online orders?', a: 'No. Customers order from your own menu and pay through Razorpay or on delivery. There is no commission per order.' },
+      { q: 'Can guests change a booking?', a: 'Yes. Every booking email carries a link to check, move or cancel it. No account or password needed.' },
+      { q: 'Do we need specific POS hardware?', a: 'No. Foodbase runs on any tablet, laptop or phone. You don’t need to buy POS terminals.' },
+      { q: 'We run more than one outlet. Does that work?', a: 'Yes. Each outlet gets its own data and logins, and you see all of them from one dashboard.' },
     ],
   },
   next: { label: 'Now step round to the front', name: 'Websites', href: '/website-solutions/premium-static-websites' },
@@ -1046,6 +1100,19 @@ export const workPage = {
     intro: 'Some of these businesses run on systems we built too. These are the screens their staff open every morning.',
     screens: systems.items.map((s) => ({ ...s.screen, name: s.name, href: s.href })),
   },
+  custom: {
+    title: 'Built from a blank page.',
+    intro: 'DealPulse is a deal tracker we built this way, for teams running mergers and acquisitions. Every deal moves through five gates, the numbers sit beside their source files, and an assistant answers questions about any deal.',
+    href: '/contact',
+    cta: 'Tell us what you run',
+    host: 'A custom system',
+    screens: [
+      { ...systems.items.find((s) => s.id === 'custom')!.screen, name: 'One deal' },
+      { src: '/custom/board.png', alt: 'DealPulse board: deals sorted by gate, from pre-deal to post-M&A', width: 1378, height: 766, caption: 'DealPulse / My deals', name: 'All deals' },
+      { src: '/custom/conversation.png', alt: 'DealPulse conversation log with the assistant answering a question about a warning', width: 1381, height: 762, caption: 'DealPulse / Conversation', name: 'Conversation' },
+      { src: '/custom/assistant.png', alt: 'DealPulse direct messages, where the assistant answers the CFO', width: 1382, height: 763, caption: 'DealPulse / Assistant', name: 'Assistant' },
+    ],
+  } satisfies NonNullable<SystemPage['demo']>,
 };
 
 // ---------- About ----------
@@ -1185,18 +1252,18 @@ export const pricingPage = {
     intro: 'Your industry, features and whether a website is included set the final price. Exact figures are confirmed on a 15-minute call.',
     rows: [
       {
-        name: 'Clinic system',
+        name: 'Clinic system (MedBase)',
         price: '₹18,000 to ₹32,000',
-        note: 'Depending on number of doctors, speciality fields such as dental charts, and whether WhatsApp recall automation is included.',
-        inside: ['Patient records', 'Live consultation queue', 'WhatsApp recalls', 'GST billing', 'Stock inventory'],
+        note: 'Depending on the number of doctors and branches, speciality charts such as dental, and which parts you switch on.',
+        inside: ['Live queue and appointments', 'Visit records', 'Billing and accounts', 'Pharmacy stock', 'WhatsApp and reviews'],
         href: '/contact',
         cta: 'Book a call',
       },
       {
-        name: 'Restaurant and café',
+        name: 'Restaurant and café (Foodbase)',
         price: '₹18,000 to ₹30,000',
-        note: 'Depending on kitchen stations, whether a KDS tablet setup is needed, and QR menu integration.',
-        inside: ['Live order dashboard', 'Kitchen display (KDS)', 'Dynamic QR menu', 'Table reservations', 'Stock deduction'],
+        note: 'Depending on the number of outlets, kitchen stations, and whether you take delivery and pickup orders online.',
+        inside: ['Table bookings', 'Online orders, no commission', 'Kitchen display', 'Dine-in billing', 'Sales reports'],
         href: '/contact',
         cta: 'Book a call',
       },

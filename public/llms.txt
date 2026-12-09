@@ -11,9 +11,9 @@ BrandBase specializes in high-performance digital infrastructure and brand growt
 - [eCommerce Development](https://brandbase.in/website-solutions/ecommerce-development): Scalable online storefronts on Shopify or headless stacks, optimized for conversions, fast checkout, and inventory sync.
 
 ### Business Management Systems
-- [Clinic Management System](https://brandbase.in/management-solutions/health): Patient record histories, dynamic intake forms, live queue status boards, WhatsApp patient recalls, and GST-compliant billing.
+- [Clinic Management System](https://brandbase.in/management-solutions/health): MedBase, for general, dental and skin clinics: live queue and appointments, visit records and prescriptions, billing with split payments, pharmacy batch and expiry stock, WhatsApp messages and review routing, a patient app in English, Hindi and Marathi, staff payroll and multi-branch permissions. Demo: https://clinic.brandbase.in
 - [Coaching Management System](https://brandbase.in/management-solutions/education): Student batch schedules, attendance registers, video course hosting, and automated WhatsApp fee reminders.
-- [Restaurant Management System](https://brandbase.in/management-solutions/food-hospitality): Live order screens, Kitchen Display Systems (KDS), table reservations, and dynamic QR menu synchronization.
+- [Restaurant Management System](https://brandbase.in/management-solutions/food-hospitality): Foodbase: online table bookings guests can change from email, commission-free delivery and pickup orders with Razorpay or cash, live order tracking, kitchen display, dine-in POS billing, menu and daily stock limits, promo codes, sales reports, Telegram alerts and multi-outlet control. Demo: https://table.brandbase.in
 
 ### [Our Work: Live Client Portfolio](https://brandbase.in/our-work)
 BrandBase has built digital systems and websites for businesses across healthcare, hospitality, food & dining, education, and fitness. Live client examples:
