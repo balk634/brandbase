@@ -1,17 +1,18 @@
 import type { Metadata } from 'next';
 import { masterConfig } from '@/config/master';
-import { SITE_OG_IMAGES, legalMeta } from '@/data/pages';
+import { legalMeta } from '@/data/pages';
 import { site } from '@/data/site';
+import { buildSiteMetadata } from '@/lib/seoMetadata';
+import { PageSchema } from '@/components/seo/PageSchema';
 import { LegalPage } from '@/components/site/LegalPage';
 
 const m = legalMeta.privacyPolicy;
 
-export const metadata: Metadata = {
-  title: { absolute: m.title },
+export const metadata: Metadata = buildSiteMetadata({
+  title: m.title,
   description: m.description,
-  alternates: { canonical: '/privacy-policy' },
-  openGraph: { title: m.title, description: m.description, url: '/privacy-policy', images: SITE_OG_IMAGES },
-};
+  path: '/privacy-policy',
+});
 
 const POLICY_TOC = [
   { id: 'sec-1', label: '1. Information we collect' },
@@ -149,6 +150,12 @@ export default function PrivacyPolicyPage() {
         <strong>Phone:</strong> {site.phone}<br />
         <strong>Address:</strong> {formattedAddress}
       </p>
+      <PageSchema
+        path="/privacy-policy"
+        title={m.title}
+        description={m.description}
+        crumbs={m.hero.crumb}
+      />
     </LegalPage>
   );
 }

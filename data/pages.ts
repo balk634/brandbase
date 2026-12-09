@@ -88,9 +88,9 @@ const restaurantSystem = systems.items.find((s) => s.id === 'restaurant')!;
 export const clinic: SystemPage = {
   path: '/management-solutions/health',
   meta: {
-    title: 'MedBase clinic management system: queue, records, billing and WhatsApp | BrandBase',
+    title: 'MedBase clinic software: queue, records and billing | BrandBase',
     description:
-      'MedBase runs a general, dental or skin clinic from one place: live queue, visit records, bills, medicine stock, WhatsApp messages and a patient app. Built in Mumbai by BrandBase.',
+      'MedBase runs a general, dental or skin clinic from one place: live queue, visit records, bills, medicine stock, WhatsApp recalls and a patient app.',
   },
   hero: {
     where: 'Clinic system',
@@ -247,9 +247,9 @@ export const clinic: SystemPage = {
 export const restaurant: SystemPage = {
   path: '/management-solutions/food-hospitality',
   meta: {
-    title: 'Foodbase restaurant system: bookings, online orders, kitchen screen and POS | BrandBase',
+    title: 'Foodbase restaurant POS, bookings and kitchen screen | BrandBase',
     description:
-      'Foodbase runs table bookings, commission-free delivery and pickup orders, a kitchen screen, dine-in billing and sales reports from one place. Built in Mumbai by BrandBase.',
+      'Foodbase runs table bookings, commission-free delivery and pickup orders, a kitchen screen, dine-in billing and sales reports from one place. Built in Mumbai.',
   },
   hero: {
     where: 'Restaurant system',
@@ -410,7 +410,7 @@ export const restaurant: SystemPage = {
 export const staticSites: SystemPage = {
   path: '/website-solutions/premium-static-websites',
   meta: {
-    title: 'Premium static websites on a monthly or annual plan | BrandBase',
+    title: 'Premium static websites on monthly or annual plans | BrandBase',
     description:
       'Fast custom static websites with zero upfront cost, local SEO foundations, managed hosting and ongoing edits on a monthly or annual plan. Built in Mumbai.',
   },
@@ -734,7 +734,7 @@ export const customWeb: SystemPage = {
 export const ecommerce: SystemPage = {
   path: '/website-solutions/ecommerce-development',
   meta: {
-    title: 'eCommerce development: Shopify and custom online stores | BrandBase',
+    title: 'eCommerce development: Shopify and custom stores | BrandBase',
     description:
       'Custom online stores on Shopify, WooCommerce or Next.js with UPI and card checkout, live inventory sync and shipping labels. Built in Mumbai by BrandBase.',
   },
@@ -1119,7 +1119,7 @@ export const workPage = {
 
 export const aboutPage = {
   meta: {
-    title: 'About BrandBase: a Mumbai studio for business software and websites',
+    title: 'About BrandBase: Mumbai business software and web studio',
     description:
       'BrandBase is a small Mumbai studio that builds the software a business runs on and the website its customers find. No per-seat fees. Your code, your data.',
   },
@@ -1336,7 +1336,7 @@ export const legalMeta = {
     } satisfies PageHero,
   },
   privacyPolicy: {
-    title: 'Privacy policy | BrandBase',
+    title: 'Privacy policy and data protection | BrandBase',
     description: 'How BrandBase collects, uses, shares and protects personal data across its website and services.',
     hero: {
       where: 'Privacy policy',
@@ -1351,7 +1351,7 @@ export const legalMeta = {
     } satisfies PageHero,
   },
   terms: {
-    title: 'Terms of service | BrandBase',
+    title: 'Terms of service and code ownership | BrandBase',
     description: 'Terms and conditions governing the use of the BrandBase website, payment plans and software ownership.',
     hero: {
       where: 'Terms',

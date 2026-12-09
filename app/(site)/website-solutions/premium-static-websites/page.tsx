@@ -1,13 +1,20 @@
 import type { Metadata } from 'next';
-import { SITE_OG_IMAGES, staticSites } from '@/data/pages';
+import { staticSites } from '@/data/pages';
+import { buildSiteMetadata } from '@/lib/seoMetadata';
 import { SystemPage } from '@/components/site/SystemPage';
 
-export const metadata: Metadata = {
-  title: { absolute: staticSites.meta.title },
+export const metadata: Metadata = buildSiteMetadata({
+  title: staticSites.meta.title,
   description: staticSites.meta.description,
-  alternates: { canonical: staticSites.path },
-  openGraph: { title: staticSites.meta.title, description: staticSites.meta.description, url: staticSites.path, images: SITE_OG_IMAGES },
-};
+  path: staticSites.path,
+  keywords: [
+    'premium static websites india',
+    'pay monthly website plan india',
+    'fast static website design mumbai',
+    'zero upfront website service',
+    'local seo website mumbai',
+  ],
+});
 
 export default function StaticWebsitesPage() {
   return <SystemPage data={staticSites} />;

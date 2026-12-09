@@ -12,12 +12,11 @@ export type PlanOption = {
 
 /**
  * Interactive billing & ownership switcher for Premium Static Websites.
- * Uses semantic tab roles and zero layout-shifting state feedback.
+ * Renders all panels in SSR HTML (inactive ones marked hidden) so crawlers and AI parsers read every plan.
  */
 export function StaticPlanTabs({ options }: { options: PlanOption[] }) {
   const [active, setActive] = useState(0);
   const baseId = useId();
-  const current = options[active] ?? options[0];
 
   return (
     <div className="switcher">
@@ -30,7 +29,7 @@ export function StaticPlanTabs({ options }: { options: PlanOption[] }) {
             role="tab"
             className="chip"
             aria-selected={active === i}
-            aria-controls={`${baseId}-panel`}
+            aria-controls={`${baseId}-panel-${opt.id}`}
             onClick={() => setActive(i)}
           >
             {opt.label}
@@ -38,20 +37,24 @@ export function StaticPlanTabs({ options }: { options: PlanOption[] }) {
         ))}
       </div>
 
-      <div
-        id={`${baseId}-panel`}
-        role="tabpanel"
-        aria-labelledby={`${baseId}-tab-${current.id}`}
-        className="switcher__panel slip"
-      >
-        <p className="switcher__tag label">{current.billing}</p>
-        <p className="switcher__lead">{current.summary}</p>
-        <ul className="switcher__points recorded">
-          {current.details.map((d) => (
-            <li key={d}>{d}</li>
-          ))}
-        </ul>
-      </div>
+      {options.map((opt, i) => (
+        <div
+          key={opt.id}
+          id={`${baseId}-panel-${opt.id}`}
+          role="tabpanel"
+          aria-labelledby={`${baseId}-tab-${opt.id}`}
+          hidden={active !== i}
+          className="switcher__panel slip"
+        >
+          <p className="switcher__tag label">{opt.billing}</p>
+          <p className="switcher__lead">{opt.summary}</p>
+          <ul className="switcher__points recorded">
+            {opt.details.map((d) => (
+              <li key={d}>{d}</li>
+            ))}
+          </ul>
+        </div>
+      ))}
     </div>
   );
 }
@@ -66,12 +69,11 @@ export type PlatformOption = {
 
 /**
  * Platform comparison switcher for eCommerce Development.
- * Helps owners compare Shopify, WooCommerce and Headless Next.js fit without changing page flow.
+ * Renders all platforms in SSR HTML (inactive ones marked hidden) so crawlers and AI parsers read every option.
  */
 export function EcommercePlatforms({ platforms }: { platforms: PlatformOption[] }) {
   const [active, setActive] = useState(0);
   const baseId = useId();
-  const current = platforms[active] ?? platforms[0];
 
   return (
     <div className="switcher">
@@ -84,7 +86,7 @@ export function EcommercePlatforms({ platforms }: { platforms: PlatformOption[] 
             role="tab"
             className="chip"
             aria-selected={active === i}
-            aria-controls={`${baseId}-plat-panel`}
+            aria-controls={`${baseId}-plat-panel-${p.id}`}
             onClick={() => setActive(i)}
           >
             {p.label}
@@ -92,20 +94,24 @@ export function EcommercePlatforms({ platforms }: { platforms: PlatformOption[] 
         ))}
       </div>
 
-      <div
-        id={`${baseId}-plat-panel`}
-        role="tabpanel"
-        aria-labelledby={`${baseId}-plat-${current.id}`}
-        className="switcher__panel slip"
-      >
-        <p className="switcher__tag label">{current.fit}</p>
-        <p className="switcher__lead">{current.note}</p>
-        <ul className="switcher__points recorded">
-          {current.highlights.map((h) => (
-            <li key={h}>{h}</li>
-          ))}
-        </ul>
-      </div>
+      {platforms.map((p, i) => (
+        <div
+          key={p.id}
+          id={`${baseId}-plat-panel-${p.id}`}
+          role="tabpanel"
+          aria-labelledby={`${baseId}-plat-${p.id}`}
+          hidden={active !== i}
+          className="switcher__panel slip"
+        >
+          <p className="switcher__tag label">{p.fit}</p>
+          <p className="switcher__lead">{p.note}</p>
+          <ul className="switcher__points recorded">
+            {p.highlights.map((h) => (
+              <li key={h}>{h}</li>
+            ))}
+          </ul>
+        </div>
+      ))}
     </div>
   );
 }

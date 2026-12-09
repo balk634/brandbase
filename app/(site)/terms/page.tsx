@@ -1,8 +1,10 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { masterConfig } from '@/config/master';
-import { SITE_OG_IMAGES, legalMeta } from '@/data/pages';
+import { legalMeta } from '@/data/pages';
 import { site } from '@/data/site';
+import { buildSiteMetadata } from '@/lib/seoMetadata';
+import { PageSchema } from '@/components/seo/PageSchema';
 import { LegalPage } from '@/components/site/LegalPage';
 
 const m = legalMeta.terms;
@@ -21,12 +23,11 @@ const TERMS_TOC = [
   { id: 'term-11', label: '11. Contact' },
 ];
 
-export const metadata: Metadata = {
-  title: { absolute: m.title },
+export const metadata: Metadata = buildSiteMetadata({
+  title: m.title,
   description: m.description,
-  alternates: { canonical: '/terms' },
-  openGraph: { title: m.title, description: m.description, url: '/terms', images: SITE_OG_IMAGES },
-};
+  path: '/terms',
+});
 
 export default function TermsPage() {
   const addr = masterConfig.contact.address;
@@ -146,6 +147,12 @@ export default function TermsPage() {
         <strong>Phone:</strong> {site.phone}<br />
         <strong>Address:</strong> {formattedAddress}
       </p>
+      <PageSchema
+        path="/terms"
+        title={m.title}
+        description={m.description}
+        crumbs={m.hero.crumb}
+      />
     </LegalPage>
   );
 }

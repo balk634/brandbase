@@ -786,6 +786,7 @@
 }
 
 .switcher { display: grid; gap: 1.15rem; }
+.switcher__panel[hidden] { display: none; }
 .switcher__panel.slip { position: relative; padding: clamp(1.35rem, 1rem + 1.5vw, 2rem); gap: 1rem; }
 .switcher__tag { color: var(--c-back); }
 .switcher__lead { font-size: var(--t-m); line-height: 1.38; color: var(--c-ink); }

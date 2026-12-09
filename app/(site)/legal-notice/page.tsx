@@ -1,17 +1,18 @@
 import type { Metadata } from 'next';
 import { masterConfig } from '@/config/master';
-import { SITE_OG_IMAGES, legalMeta } from '@/data/pages';
+import { legalMeta } from '@/data/pages';
 import { site } from '@/data/site';
+import { buildSiteMetadata } from '@/lib/seoMetadata';
+import { PageSchema } from '@/components/seo/PageSchema';
 import { LegalPage } from '@/components/site/LegalPage';
 
 const m = legalMeta.legalNotice;
 
-export const metadata: Metadata = {
-  title: { absolute: m.title },
+export const metadata: Metadata = buildSiteMetadata({
+  title: m.title,
   description: m.description,
-  alternates: { canonical: '/legal-notice' },
-  openGraph: { title: m.title, description: m.description, url: '/legal-notice', images: SITE_OG_IMAGES },
-};
+  path: '/legal-notice',
+});
 
 export default function LegalNoticePage() {
   const addr = masterConfig.contact.address;
@@ -92,6 +93,12 @@ export default function LegalNoticePage() {
       <p>
         The content and works published on this website are subject to copyright law. Any duplication, processing, distribution, or any form of commercialization of such material beyond the scope of the copyright law requires the prior written consent of its respective author or creator.
       </p>
+      <PageSchema
+        path="/legal-notice"
+        title={m.title}
+        description={m.description}
+        crumbs={m.hero.crumb}
+      />
     </LegalPage>
   );
 }

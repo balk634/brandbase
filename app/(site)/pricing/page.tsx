@@ -1,20 +1,28 @@
 import type { Metadata } from 'next';
-import { SITE_OG_IMAGES, pricingPage } from '@/data/pages';
-import { Faq, JsonLdScript, NextCounter, PageHero, faqSchema } from '@/components/site/Page';
+import { pricingPage } from '@/data/pages';
+import { site } from '@/data/site';
+import { buildSiteMetadata } from '@/lib/seoMetadata';
+import { PageSchema } from '@/components/seo/PageSchema';
+import { Faq, NextCounter, PageHero, faqSchema } from '@/components/site/Page';
 import { PricingBoard } from '@/components/site/PricingBoard';
 import { SectionsDriver } from '@/components/site/SectionsDriver';
 import { PagesDriver } from '@/components/site/PagesDriver';
 
-export const metadata: Metadata = {
-  title: { absolute: pricingPage.meta.title },
+export const metadata: Metadata = buildSiteMetadata({
+  title: pricingPage.meta.title,
   description: pricingPage.meta.description,
-  alternates: { canonical: '/pricing' },
-  openGraph: { title: pricingPage.meta.title, description: pricingPage.meta.description, url: '/pricing', images: SITE_OG_IMAGES },
-  robots: { index: false, follow: true },
-};
+  path: '/pricing',
+  noIndex: true,
+});
 
 export default function PricingPage() {
   const { board, faq } = pricingPage;
+  const faqNode = {
+    ...faqSchema(faq.items),
+    '@id': `${site.url}/pricing#faq`,
+  };
+  delete (faqNode as { '@context'?: string })['@context'];
+
   return (
     <>
       <PageHero hero={pricingPage.hero} />
@@ -27,7 +35,13 @@ export default function PricingPage() {
       />
       <Faq title={faq.title} note={faq.note} items={faq.items} />
       <NextCounter label="See the systems live" name="Our work" href="/our-work" />
-      <JsonLdScript data={faqSchema(faq.items)} />
+      <PageSchema
+        path="/pricing"
+        title={pricingPage.meta.title}
+        description={pricingPage.meta.description}
+        crumbs={pricingPage.hero.crumb}
+        extra={[faqNode]}
+      />
       <SectionsDriver />
       <PagesDriver />
     </>

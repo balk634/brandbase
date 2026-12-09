@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 
 const LINK_HEADER =
-  '</.well-known/api-catalog>; rel="api-catalog", </.well-known/llms.txt>; rel="describedby"; type="text/markdown", </pricing.md>; rel="service-doc"; type="text/markdown"';
+  '</.well-known/api-catalog>; rel="api-catalog", </llms.txt>; rel="describedby"; type="text/markdown", </llms-full.txt>; rel="alternate"; type="text/markdown"';
 
 export function proxy(request: NextRequest) {
   const acceptHeader = request.headers.get("accept") || "";

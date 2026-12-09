@@ -175,7 +175,7 @@ const nextConfig = {
         headers: [
           {
             key: "Link",
-            value: '</.well-known/api-catalog>; rel="api-catalog", </.well-known/llms.txt>; rel="describedby"; type="text/markdown", </pricing.md>; rel="service-doc"; type="text/markdown"',
+            value: '</.well-known/api-catalog>; rel="api-catalog", </llms.txt>; rel="describedby"; type="text/markdown", </llms-full.txt>; rel="alternate"; type="text/markdown"',
           },
           {
             key: "Content-Security-Policy",

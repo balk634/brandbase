@@ -1,17 +1,25 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
-import { SITE_OG_IMAGES, aboutPage } from '@/data/pages';
+import { aboutPage } from '@/data/pages';
 import { masterConfig } from '@/config/master';
+import { buildSiteMetadata } from '@/lib/seoMetadata';
+import { PageSchema } from '@/components/seo/PageSchema';
 import { NextCounter, PageHero } from '@/components/site/Page';
 import { SectionsDriver } from '@/components/site/SectionsDriver';
 import { PagesDriver } from '@/components/site/PagesDriver';
 
-export const metadata: Metadata = {
-  title: { absolute: aboutPage.meta.title },
+export const metadata: Metadata = buildSiteMetadata({
+  title: aboutPage.meta.title,
   description: aboutPage.meta.description,
-  alternates: { canonical: '/about' },
-  openGraph: { title: aboutPage.meta.title, description: aboutPage.meta.description, url: '/about', images: SITE_OG_IMAGES },
-};
+  path: '/about',
+  keywords: [
+    'about brandbase',
+    'mumbai software studio',
+    'custom business software mumbai',
+    'no per seat fee business software',
+    'next.js web studio india',
+  ],
+});
 
 const two = (n: number) => String(n).padStart(2, '0');
 
@@ -74,7 +82,7 @@ export default function AboutPage() {
           <ul className="people__list">
             {people.map((p) => (
               <li key={p.name} className="person">
-                <Image src={p.image} alt="" width={200} height={200} />
+                <Image src={p.image} alt={`${p.name}, ${p.role} at BrandBase`} width={200} height={200} />
                 <p className="person__name">{p.name}</p>
                 <p className="person__role recorded">{p.role}</p>
               </li>
@@ -84,6 +92,13 @@ export default function AboutPage() {
       ) : null}
 
       <NextCounter label="Ready to talk?" name="Take a token" href="/contact" />
+      <PageSchema
+        path="/about"
+        title={aboutPage.meta.title}
+        description={aboutPage.meta.description}
+        pageType="AboutPage"
+        crumbs={aboutPage.hero.crumb}
+      />
       <SectionsDriver />
       <PagesDriver />
     </>

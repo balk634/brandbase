@@ -1,70 +1,34 @@
-# BrandBase | Custom Business Management Systems & Growth Solutions
+# BrandBase | Clinic, Restaurant & Custom Business Software
 
-BrandBase specializes in high-performance digital infrastructure and brand growth for modern businesses. We build custom backend management systems ("Bases"), conversion-first websites, and full-service brand management systems tailored exactly to each industry's workflow. We replace rigid generic CRMs and paper registers with automated records, queues, billing, and inventory, while engineering high-retention video and visual brand presence that command market authority.
+> BrandBase is a Mumbai software and web studio. We build the operational software ("back office") that clinics, restaurants, and growing businesses run on, paired with the websites and brand presence ("front of house") their customers find.
 
-## Core Services
+- Website: https://brandbase.in
+- Full AI Compendium: https://brandbase.in/llms-full.txt
+- Location: Mumbai, Maharashtra, India
+- Contact: info@brandbase.in | +91 99391 46979 | https://brandbase.in/contact
+- Per-page Markdown: Send `Accept: text/markdown` to any page URL or request `/api/agent-markdown?path=/route`
 
-### Growth Solutions
-- [Brand Management & Social Media Growth](https://brandbase.in/growth-solutions/brand-management): Complete ownership of brand presence. Visual identity kits in Figma, high-retention short-form video production (Reels / Shorts / TikTok), narrative copywriting, in-app SEO, native peak-hour scheduling, comment moderation, inquiry routing, and executive monthly intelligence briefings.
-- [Premium Static Websites](https://brandbase.in/website-solutions/premium-static-websites): High-speed, beautifully engineered websites built for sub-second loading, clean aesthetics, and frictionless trust.
-- [Custom Web Design](https://brandbase.in/website-solutions/custom-web-design): Bespoke, enterprise-grade digital flagships with custom UI/UX, advanced integrations, and conversion-first architecture.
-- [eCommerce Development](https://brandbase.in/website-solutions/ecommerce-development): Scalable online storefronts on Shopify or headless stacks, optimized for conversions, fast checkout, and inventory sync.
+## Back Office: Business Management Systems
 
-### Business Management Systems
-- [Clinic Management System](https://brandbase.in/management-solutions/health): MedBase, for general, dental and skin clinics: live queue and appointments, visit records and prescriptions, billing with split payments, pharmacy batch and expiry stock, WhatsApp messages and review routing, a patient app in English, Hindi and Marathi, staff payroll and multi-branch permissions. Demo: https://clinic.brandbase.in
-- [Coaching Management System](https://brandbase.in/management-solutions/education): Student batch schedules, attendance registers, video course hosting, and automated WhatsApp fee reminders.
-- [Restaurant Management System](https://brandbase.in/management-solutions/food-hospitality): Foodbase: online table bookings guests can change from email, commission-free delivery and pickup orders with Razorpay or cash, live order tracking, kitchen display, dine-in POS billing, menu and daily stock limits, promo codes, sales reports, Telegram alerts and multi-outlet control. Demo: https://table.brandbase.in
+- [MedBase Clinic Management System](https://brandbase.in/management-solutions/health): Software for general, dental, and skin clinics. Includes live queue, appointments, visit records and prescriptions, billing with split UPI/cash/card payments, pharmacy batch and expiry stock, automated WhatsApp recalls and Google review routing, patient portal (English, Hindi, Marathi), staff attendance and payroll, and multi-branch permissions. Live demo: https://clinic.brandbase.in
+- [Foodbase Restaurant Management System](https://brandbase.in/management-solutions/food-hospitality): Software for independent restaurants, cafés, cloud kitchens, and bakeries. Includes online table bookings guests can modify from email, commission-free delivery and pickup orders with Razorpay or cash, live order tracking, kitchen display screen (KDS), dine-in POS billing, daily menu stock limits, promo codes, CSV sales reports, Telegram alerts, and multi-outlet control. Live demo: https://table.brandbase.in
+- [Custom Business Systems](https://brandbase.in/contact): Bespoke workflow software built from scratch around how a team works (approvals, dispatch, inventory, admissions, or deal tracking such as DealPulse).
 
-### [Our Work: Live Client Portfolio](https://brandbase.in/our-work)
-BrandBase has built digital systems and websites for businesses across healthcare, hospitality, food & dining, education, and fitness. Live client examples:
-- Lumen Clinic (healthcare): lumen-clinic.vercel.app
-- SunBliss Hotel Patna (hospitality): sunblisspatna.vercel.app
-- Make My Day Café (food & dining): make-my-day-cafe.vercel.app
-- Baaroq Mumbai (food & dining): baaroq-mumbai.vercel.app
-- Caelum Patna (restaurant): caelum-patna.vercel.app
-- EduRise (coaching/education): edurise-neon.vercel.app
-- Muscle Fitness Gym (health & fitness): muscle-fitness-gym.vercel.app
-- SG International Hotel (hospitality): sg-international.vercel.app
-- St. Karen's School (education): stkarens.vercel.app
+## Front of House: Websites & Brand Growth
 
-## BrandBase Control: Custom Admin Dashboard
-Every BrandBase system includes a purpose-built admin dashboard called BrandBase Control. This is not a generic CMS or bloated page builder. It is a business-specific backend tailored to what each client actually needs to manage:
-- Bookings and appointment management
-- Table reservations and guest management
-- Menu creation, updates, and digital ordering
-- Order tracking and kitchen display management
-- Student batch enrollment and attendance tracking
-- Form submissions and lead management
-- Staff roles and permission management
-All changes sync instantly to the live website with zero developer overhead.
+- [Premium Static Websites](https://brandbase.in/website-solutions/premium-static-websites): Fast custom static websites on a monthly or annual plan with zero upfront fee, logo and brand guidelines, local SEO schema, contact forms, managed hosting, and ongoing edits. Launch in under 14 business days; 12-month discounted code buyout option available.
+- [Custom Web Design](https://brandbase.in/website-solutions/custom-web-design): Bespoke Next.js websites with built-in appointment booking, client or patient login portals, dynamic headless CMS editing, structured search schema, and CRM-ready lead forwarding. Build time: 14 to 28 days.
+- [eCommerce Development](https://brandbase.in/website-solutions/ecommerce-development): Custom online stores on Shopify, WooCommerce, or headless Next.js (Saleor or Medusa) for 10 to 10,000+ SKUs, with UPI/card checkout (Razorpay, Stripe, PayPal), live inventory sync, shipping labels, and Google Shopping SEO.
+- [Brand Management](https://brandbase.in/growth-solutions/brand-management): Monthly stewardship including Figma visual identity kits, short-form video reels edited from smartphone clips, pre-approved 90-day content calendars, in-app search SEO, DM and enquiry routing, LinkedIn founder voice, and a permanent Google Drive master asset vault.
 
-## Google AI Search & Modern Engine Optimization
-BrandBase structures digital presence to be citation-ready for Google AI Mode, AI Overviews, ChatGPT, Claude, and Perplexity from day one:
-- Schema markup (Organization, ProfessionalService, Service, FAQPage, BreadcrumbList)
-- E-E-A-T signals: verifiable credentials, case outcomes, leadership documentation
-- Entity clarity: consistent Knowledge Graph signals and local profile alignment
-- In-app search indexing: semantic keyword optimization across Instagram, LinkedIn, and TikTok search
-- Sub-second Core Web Vitals and edge-cached architecture
+## Portfolio & Studio
 
-## Key Experience & Operational Standards
-- **Efficiency**: Standard static sites launch in under 14 days; custom systems and brand foundations launch within 14 to 28 days.
-- **Authority**: 40+ clients served across 12+ industries with an average 94% retention rate.
-- **Operations Automated**: Custom systems cut manual admin work by 80% and save teams up to 15 hours weekly.
-- **Ownership**: 100% IP ownership for clients: zero locked code, permanent Google Drive asset vaults, no hostage databases.
-- **Approvals**: 100% pre-approved content calendars and scripts before anything goes live.
+- [Our Work](https://brandbase.in/our-work): 9 live client shopfronts across clinics, cafés, restaurants, hotels, schools, and fitness (Lumen Clinic, Baaroq, Caelum, SunBliss Hotel, Make My Day Café, Muscle Fitness Gym, St. Karen's School, SG International, EduRise), plus MedBase, Foodbase, and DealPulse dashboards.
+- [About BrandBase](https://brandbase.in/about): Studio story, house rules (no per-seat login fees, client owns code and data once paid, milestone delivery), and technology stack (PostgreSQL, Appwrite, Next.js, WhatsApp Business API, Razorpay, Paytm, Cal.com).
+- [Contact](https://brandbase.in/contact): Book a 15-to-30-minute call, send a scoping slip, or message on WhatsApp. Replies within 24 hours.
 
-## Technical Foundation
-- **Frontend**: Next.js 16+, React 19, Tailwind CSS, TypeScript.
-- **Hosting & Infrastructure**: Netlify / Vercel with edge caching.
-- **Design & Production**: Figma master design systems, Premiere Pro, After Effects.
-- **Performance**: Edge-cached, minimal JavaScript footprint, sub-second TTFB.
-- **Structured Data**: JSON-LD semantic data on every indexable page.
+## Legal & Policies
 
-## Support & Contact
-- [Our Work](https://brandbase.in/our-work)
-- [About Us](https://brandbase.in/about)
-- [Contact](https://brandbase.in/contact)
-- Email: info@brandbase.in
-- Phone: +91 9939146979
-- LinkedIn: https://www.linkedin.com/company/brandbase-in/
-- Instagram: https://www.instagram.com/brandbase.in/
+- [Legal Notice](https://brandbase.in/legal-notice): Registered entity details (Sole Proprietorship, Mumbai, Maharashtra, India; GSTIN: 10DHEPB0541R1ZN).
+- [Privacy Policy](https://brandbase.in/privacy-policy): GDPR, CCPA, and India DPDP Act compliance details.
+- [Terms of Service](https://brandbase.in/terms): Payment milestones, code and domain ownership transfer terms, and Mumbai jurisdiction.

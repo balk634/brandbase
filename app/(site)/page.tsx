@@ -1,22 +1,74 @@
 import type { Metadata } from 'next';
-import { faq, site } from '@/data/site';
+import { faq, site, systems, work } from '@/data/site';
+import { buildSiteMetadata } from '@/lib/seoMetadata';
+import { PageSchema } from '@/components/seo/PageSchema';
 import { Hero } from '@/components/site/Hero';
 import { Behind, Compare, Front, Process, Questions, Systems, Turn } from '@/components/site/Sections';
 import { Work } from '@/components/site/Work';
 
-export const metadata: Metadata = {
-  title: { absolute: site.title },
+export const metadata: Metadata = buildSiteMetadata({
+  title: site.title,
   description: site.description,
-  alternates: { canonical: '/' },
-};
+  path: '/',
+  keywords: [
+    'clinic management software india',
+    'medbase clinic software',
+    'restaurant management system india',
+    'foodbase restaurant pos',
+    'custom business management systems',
+    'next.js web development mumbai',
+    'ecommerce website development india',
+    'brand management agency mumbai',
+  ],
+});
 
-const faqSchema = {
-  '@context': 'https://schema.org',
+const baseUrl = site.url.replace(/\/+$/, '');
+
+const faqNode = {
   '@type': 'FAQPage',
+  '@id': `${baseUrl}/#faq`,
   mainEntity: faq.items.map((f) => ({
     '@type': 'Question',
     name: f.q,
     acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+
+const systemsListNode = {
+  '@type': 'ItemList',
+  '@id': `${baseUrl}/#systems-list`,
+  name: 'BrandBase Business Management Systems',
+  itemListElement: systems.items.map((s, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    item: {
+      '@type': 'SoftwareApplication',
+      name: s.name,
+      description: `${s.what} ${s.solves}`,
+      applicationCategory: 'BusinessApplication',
+      operatingSystem: 'Web',
+      url: `${baseUrl}${s.href}`,
+      screenshot: `${baseUrl}${s.screen.src}`,
+      featureList: s.modules,
+    },
+  })),
+};
+
+const portfolioListNode = {
+  '@type': 'ItemList',
+  '@id': `${baseUrl}/#portfolio-list`,
+  name: 'Featured Websites & Systems by BrandBase',
+  itemListElement: work.slice(0, 7).map((w, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    item: {
+      '@type': 'CreativeWork',
+      name: w.name,
+      description: `${w.sector}${w.city ? `, ${w.city}` : ''}: ${w.built.join(', ')}`,
+      url: w.url,
+      image: `${baseUrl}${w.image}`,
+      creator: { '@id': `${baseUrl}/#organization` },
+    },
   })),
 };
 
@@ -32,9 +84,11 @@ export default function Home() {
       <Compare />
       <Process />
       <Questions />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema).replace(/</g, '\\u003c') }}
+      <PageSchema
+        path="/"
+        title={site.title}
+        description={site.description}
+        extra={[systemsListNode, portfolioListNode, faqNode]}
       />
     </>
   );

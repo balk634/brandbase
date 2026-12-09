@@ -1,18 +1,25 @@
 import type { Metadata } from 'next';
-import { SITE_OG_IMAGES, contactPage } from '@/data/pages';
+import { contactPage } from '@/data/pages';
 import { site } from '@/data/site';
+import { buildSiteMetadata } from '@/lib/seoMetadata';
+import { PageSchema } from '@/components/seo/PageSchema';
 import { PageHero } from '@/components/site/Page';
 import { Button } from '@/components/site/Button';
 import { ContactSlip } from '@/components/site/ContactSlip';
 import { SectionsDriver } from '@/components/site/SectionsDriver';
 import { PagesDriver } from '@/components/site/PagesDriver';
 
-export const metadata: Metadata = {
-  title: { absolute: contactPage.meta.title },
+export const metadata: Metadata = buildSiteMetadata({
+  title: contactPage.meta.title,
   description: contactPage.meta.description,
-  alternates: { canonical: '/contact' },
-  openGraph: { title: contactPage.meta.title, description: contactPage.meta.description, url: '/contact', images: SITE_OG_IMAGES },
-};
+  path: '/contact',
+  keywords: [
+    'contact brandbase',
+    'book a scoping call brandbase',
+    'mumbai software studio contact',
+    'whatsapp brandbase',
+  ],
+});
 
 export default function ContactPage() {
   const { form, direct } = contactPage;
@@ -41,6 +48,13 @@ export default function ContactPage() {
         </div>
       </section>
 
+      <PageSchema
+        path="/contact"
+        title={contactPage.meta.title}
+        description={contactPage.meta.description}
+        pageType="ContactPage"
+        crumbs={contactPage.hero.crumb}
+      />
       <SectionsDriver />
       <PagesDriver />
     </>

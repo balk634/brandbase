@@ -4,6 +4,7 @@ import './pages.css';
 import { fontVars } from './fonts';
 import { site } from '@/data/site';
 import { masterConfig } from '@/config/master';
+import { buildSiteMetadata } from '@/lib/seoMetadata';
 import { Header } from '@/components/site/Header';
 import { Shutter } from '@/components/site/Shutter';
 import { Logo } from '@/components/site/Logo';
@@ -14,8 +15,21 @@ import { ConsentAwareAnalytics } from '@/components/analytics/ConsentAwareAnalyt
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: site.title,
-  description: site.description,
+  ...buildSiteMetadata({
+    title: site.title,
+    description: site.description,
+    path: '/',
+    keywords: [
+      'clinic management software india',
+      'medbase clinic software',
+      'restaurant management system india',
+      'foodbase restaurant pos',
+      'custom business management systems',
+      'next.js web development mumbai',
+      'ecommerce website development india',
+      'brand management agency mumbai',
+    ],
+  }),
   applicationName: site.name,
   manifest: '/favicon/site.webmanifest',
   icons: {
@@ -25,21 +39,6 @@ export const metadata: Metadata = {
       { url: '/favicon/favicon-96x96.png', type: 'image/png', sizes: '96x96' },
     ],
     apple: [{ url: '/favicon/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }],
-  },
-  openGraph: {
-    type: 'website',
-    locale: 'en_IN',
-    siteName: site.name,
-    url: site.url,
-    title: site.title,
-    description: site.description,
-    images: [{ url: '/og-counter.png', width: 1200, height: 630, alt: 'BrandBase: both sides of the counter' }],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: site.title,
-    description: site.description,
-    images: ['/og-counter.png'],
   },
 };
 

@@ -1,13 +1,21 @@
 import type { Metadata } from 'next';
-import { SITE_OG_IMAGES, restaurant } from '@/data/pages';
+import { restaurant } from '@/data/pages';
+import { buildSiteMetadata } from '@/lib/seoMetadata';
 import { SystemPage } from '@/components/site/SystemPage';
 
-export const metadata: Metadata = {
-  title: { absolute: restaurant.meta.title },
+export const metadata: Metadata = buildSiteMetadata({
+  title: restaurant.meta.title,
   description: restaurant.meta.description,
-  alternates: { canonical: restaurant.path },
-  openGraph: { title: restaurant.meta.title, description: restaurant.meta.description, url: restaurant.path, images: SITE_OG_IMAGES },
-};
+  path: restaurant.path,
+  keywords: [
+    'foodbase restaurant system',
+    'restaurant management software india',
+    'commission free online food ordering',
+    'kitchen display system kds india',
+    'table reservation system restaurant',
+    'cafe pos billing software',
+  ],
+});
 
 export default function RestaurantPage() {
   return <SystemPage data={restaurant} />;

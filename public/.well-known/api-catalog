@@ -4,13 +4,17 @@
       "anchor": "https://brandbase.in",
       "describedby": [
         {
+          "href": "https://brandbase.in/llms.txt",
+          "type": "text/markdown"
+        },
+        {
           "href": "https://brandbase.in/.well-known/llms.txt",
           "type": "text/markdown"
         }
       ],
-      "service-doc": [
+      "alternate": [
         {
-          "href": "https://brandbase.in/pricing.md",
+          "href": "https://brandbase.in/llms-full.txt",
           "type": "text/markdown"
         }
       ]

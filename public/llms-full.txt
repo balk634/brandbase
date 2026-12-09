@@ -1,0 +1,905 @@
+# BrandBase: Full Canonical AI Context
+
+> Complete machine-readable reference for https://brandbase.in. Last updated: 2026-12-10.
+> Concise index: https://brandbase.in/llms.txt
+
+---
+
+# BrandBase | Clinic, restaurant and custom business software
+
+> Canonical URL: https://brandbase.in/
+> Summary: BrandBase builds the software clinics, restaurants and growing businesses run on, and the websites their customers find them through. Based in Mumbai.
+
+## Both sides of the counter.
+
+Customers ask at the front. Somebody at the back has to remember. We build the software that remembers, and the website that brings the next customer in.
+
+## Behind most counters, the system is still a notebook.
+
+| Old Way | BrandBase System |
+|---|---|
+| A register the evening shift can’t read | One record for every patient, table and order |
+| Three WhatsApp groups and a lot of scrolling | Reminders that send themselves, on WhatsApp |
+| An Excel sheet only one person understands | Bills and GST that add up without a second look |
+| A morning of calls nobody picks up | Follow-ups that go out while you serve the next person |
+| A diary of who still owes money | A list of what’s pending, reminder already attached |
+
+Keep the way your counter works. Change what it’s written in.
+
+## Whatever your counter, we build the system behind it.
+
+Every business runs its own way, so we build around yours. Clinics and restaurants start from two products of our own. For anything else, we map how your day runs and build for that. Either way, the code and the data are yours.
+
+### Clinics
+
+- **For**: For doctors, dentists and the people at their front desk.
+- **What it is**: MedBase, our own system for general, dental and skin clinics. The live queue, visit records, bills, medicine stock and a patient app, all in one place.
+- **What it fixes**: No paper registers, retyped bills or lost case files. Receipts, prescriptions and recalls go out on WhatsApp by themselves, and happy patients are sent to Google.
+- **Modules**: Live queue, Appointments, Visit records, Billing and accounts, Pharmacy stock, WhatsApp and reviews, Patient app
+- **Page**: https://brandbase.in/management-solutions/health
+- **Live Demo**: https://clinic.brandbase.in
+
+### Restaurants and cafés
+
+- **For**: For kitchens that get busy at eight and tables that turn twice.
+- **What it is**: Foodbase, our own restaurant system. Table bookings, delivery and pickup orders, the kitchen screen and dine-in billing in one place.
+- **What it fixes**: No commission on your own online orders, and no paper slips between the floor and the kitchen. Dishes sell out on their own, and every new order pings you on Telegram.
+- **Modules**: Table bookings, Online orders, Kitchen display, Dine-in billing, Menu and stock, Sales reports
+- **Page**: https://brandbase.in/management-solutions/food-hospitality
+- **Live Demo**: https://table.brandbase.in
+
+### Custom systems
+
+- **For**: For any business, any workflow. Approvals, dispatch, inventory, admissions: if your team runs it, we can build it.
+- **What it is**: Built from a blank page around how your team already works. DealPulse, shown here, is a deal tracker we made this way, with an assistant that answers questions about each deal.
+- **What it fixes**: Work that lives in spreadsheets, WhatsApp groups and one person’s memory moves into one place. Everyone sees what’s next, what’s stuck and who has it.
+- **Modules**: Your workflow, step by step, Roles and approvals, Files and sign-offs in one place, WhatsApp and email alerts, Razorpay or Paytm payments
+- **Page**: https://brandbase.in/contact
+
+## The side your customers see.
+
+People look you up on their phone before they walk in. We build what they find: sites, stores and channels that look like you and open fast on any phone.
+
+- **[Premium static websites](https://brandbase.in/website-solutions/premium-static-websites)**: A fast, good-looking site we host and keep up to date. For places that simply need to look right.
+- **[Custom web design](https://brandbase.in/website-solutions/custom-web-design)**: Bookings, patient logins and dashboards, built into the site itself.
+- **[eCommerce](https://brandbase.in/website-solutions/ecommerce-development)**: Shopify or custom stores, with payments, stock and a checkout that doesn’t lose people.
+- **[Brand management](https://brandbase.in/growth-solutions/brand-management)**: Reels, visuals and your social channels, looked after every month.
+
+## Some shopfronts we’ve built.
+
+Every one of these is live. Open any of them on your phone.
+
+- **Lumen Clinic** (Dermatology clinic, Patna): Website, Bookings, Patient portal — https://lumen-clinic.vercel.app/
+- **Baaroq** (Café, Mumbai): Website, Table reservations, Dashboard — https://baaroq-mumbai.vercel.app/
+- **Caelum** (Fine dining, Patna): Website, Order management, Dashboard — https://caelum-patna.vercel.app/
+- **SunBliss Hotel** (Hotel, Patna): Website, Room booking, Dashboard — https://sunblisspatna.vercel.app/
+- **Make My Day Café** (Coffee shop): Static website, Menu updates, Local SEO — https://make-my-day-cafe.vercel.app/
+- **Muscle Fitness Gym** (Fitness club): Website, Memberships, Class bookings — https://muscle-fitness-gym.vercel.app/
+- **St. Karen’s School** (Secondary school): Website, Gallery and news, School dashboard — https://stkarens.vercel.app/
+- **SG International** (Hotel): Website, Room booking, Dashboard — https://sg-international.vercel.app/
+- **EduRise** (Coaching centre): Website, Admissions, Local SEO — https://edurise-neon.vercel.app/
+
+## Off-the-shelf software was built for someone else’s counter.
+
+| Topic | A generic CRM | A BrandBase system |
+|---|---|---|
+| Built for | Sales teams chasing leads | Your business, the way it actually runs |
+| Pricing | A fee for every staff login, every month | Flat hosting. No per-seat fees |
+| Setup | Someone has to configure it first | Staff start on day one, roles already set |
+| Every day | Pipelines and campaigns nobody opens | Queues, reminders and bills you use daily |
+| Your data | On their servers, under their terms | In your own private database |
+| Fit | You bend to the software | The software bends to you |
+
+## How it goes.
+
+1. **Talk**: Fifteen minutes on how your counter runs today. Who answers, what gets written down, where it gets lost.
+2. **Plan**: A written scope and a fixed price, agreed before anything gets built.
+3. **Build**: Built in milestones. You see each one working before we start the next.
+4. **Launch**: Your staff start on day one, with their roles already set.
+5. **Grow**: Add the next workflow when you need it. The code and the data stay yours.
+
+## Before you call.
+
+### How do your engagements work?
+
+Brand management runs on a monthly retainer. Websites and systems are built in milestones. We agree the scope and the price before any work starts.
+
+### How fast can we launch?
+
+A static website usually goes live in about two weeks. Custom websites and stores take two to four weeks, depending on what they connect to. Systems are scoped on the first call.
+
+### Do I own my website and data?
+
+Yes. Once the project is paid for, or your monthly contract completes its term, the domain, the code and every database record are yours.
+
+### Can we start small?
+
+Yes. Most people start with a website or one system, then add workflows as the business grows.
+
+### We don’t run a clinic or a restaurant. Can you still help?
+
+Yes. That’s what custom systems are for. Tell us how your day runs and we’ll tell you, on the first call, what we’d build and roughly what it costs.
+
+## Contact
+
+- Book a call: https://brandbase.in/contact
+- Email: info@brandbase.in
+- Phone: +91 99391 46979
+- WhatsApp: https://wa.me/919939146979
+
+---
+
+# The front desk, without the register.
+
+> Canonical URL: https://brandbase.in/management-solutions/health
+> Summary: MedBase runs a general, dental or skin clinic from one place: live queue, visit records, bills, medicine stock, WhatsApp recalls and a patient app.
+
+MedBase runs the clinic from one place: the live queue, visit records, bills, medicine stock and WhatsApp messages. Made for general, dental and skin clinics, and fitted to how yours already works.
+
+- **Live Demo**: [clinic.brandbase.in](https://clinic.brandbase.in)
+
+## One patient, one morning. Nothing written twice.
+
+Follow a single visit through the clinic. Above the line is what the patient hears. Below it is what MedBase keeps, without anyone copying it across.
+
+### 09:41: She books online. The slot already knows the doctor’s leave.
+- **Customer / Front of house (Sent to the patient, WhatsApp)**: "You’re booked with Dr. Kulkarni tomorrow at 10:30. Need another time? Change it from your patient link."
+- **System Record (Appointments)**: Appt 0193 | Wed 10:30 | Confirmed
+
+### 10:24: She checks in. Every screen in the clinic sees her.
+- **Customer / Front of house (Told at the desk, from the live board)**: "You’re checked in. Two patients are ahead of you."
+- **System Record (Live queue)**: Visit 014 | Waiting | 2 ahead
+
+### 10:52: The doctor has every past visit before she sits down.
+- **Customer / Front of house (Sent to the patient, WhatsApp)**: "Your prescription from today’s visit is attached. Take it with you to the chemist."
+- **System Record (Visit)**: Rx 3 items | Vitals saved | Recall 6 mo
+
+### 11:05: The bill is waiting at the desk. Nobody types it again.
+- **Customer / Front of house (Sent to the patient, WhatsApp)**: "Payment received, thank you. Your receipt is attached."
+- **System Record (Billing)**: Bill 2214 | UPI and cash | Paid
+
+### 11:06: The medicine comes off the oldest batch first.
+- **Customer / Front of house (Shown in pharmacy stock)**: "Amoxicillin 500 is down to 12 strips. Batch B12 expires next month."
+- **System Record (Pharmacy)**: Amox 500 | −2 strips | Batch B12
+
+### That evening: She rates the visit. Happy patients are sent to Google.
+- **Customer / Front of house (Asked after a five star rating)**: "Glad today went well. Would you share it in a Google review?"
+- **System Record (Feedback)**: 5 stars | To Google | Done
+
+### Six months on: She’s due. MedBase remembers, so the desk doesn’t have to.
+- **Customer / Front of house (Sent to the patient, WhatsApp)**: "It’s been six months since your last check-up. Book a slot from your patient link."
+- **System Record (Recall)**: Check-up | Due today | Sent
+
+## What’s inside.
+
+Nine parts on one database. Start with the ones you need and switch on the rest when the clinic is ready.
+
+### Capabilities
+
+- **Live queue**: Waiting, with the doctor, at billing, done. Every screen in the clinic updates on its own. [Live waiting board · Status per patient]
+- **Appointments**: Patients book online or at the desk. Each doctor’s hours, weekly offs and leave are checked first. [No double bookings · Follow-up list]
+- **Visit records**: Past visits, diagnoses, prescriptions and procedures in one timeline, with vitals and signed consent. [Digital prescriptions · Consent signatures]
+- **Billing and accounts**: The bill is ready when the consult ends. Cash, UPI, card, split or part payments, and an end of day tally. [Razorpay online · Dues never lost]
+- **Pharmacy stock**: Every batch and expiry date tracked. Prescribed medicines come off the oldest batch first. [Batch and expiry · Automatic deduction]
+- **WhatsApp and reviews**: Confirmations, receipts, prescriptions, recalls and birthday offers go out on their own. Unhappy feedback reaches you before Google. [Automatic messages · Review routing]
+- **Patient app**: Patients open it from a link or the QR on their receipt to see visits, pay dues and book. [No password · English, Hindi, Marathi]
+- **Staff and payroll**: Selfie and location check-in, leave that blocks the doctor’s slots, and salaries worked out each month. [Doctor is in badge · Monthly payroll]
+- **Branches and permissions**: Every branch under one account. You decide who can void a bill, export data or edit notes. [Audit trail · Your accent colour]
+
+### Fitted to your speciality
+
+- **Dental**: 32 tooth chart and lab tracking
+- **Skin**: Treatment plans in phases
+- **General**: Recalls and follow-ups
+- **Groups**: Every branch, one login
+
+## Who it’s for.
+
+### Built for
+- Solo doctors and multi-doctor practices
+- General, dental and skin clinics, one branch or several
+- Desks still running on a paper register, Excel and manual WhatsApp
+- Owners who want to see the day’s collections without asking
+
+### Not built for
+- Hospitals with wards, admissions and operating theatres
+- Anyone shopping for email marketing software
+
+## From register to system.
+
+- **We reply**: Within 24 hours
+- **Build time**: 14 to 28 days
+- **Specialities**: General, dental, skin
+- **Staff training**: One to one
+
+1. **Map**: We sit with your desk and your doctor and write down how a visit really moves: check-in, consult, bill, medicine.
+2. **Fit**: We set up MedBase with your fees, charts, staff roles and permissions, in your clinic’s colour.
+3. **Connect**: Your website booking, WhatsApp messages, Razorpay and your Google review link are wired in.
+4. **Hand over**: We bring your old patient list across, train your staff, and watch a live morning with you.
+
+## Clinic questions.
+
+### Can I try it before we talk?
+
+Yes. Open the demo at clinic.brandbase.in and move a few patients through a sample clinic. Then call us with what yours does differently.
+
+### Can you move our patient list over from Excel?
+
+Yes. Send us the sheet. We clean it up and bring your patients and their past visits into MedBase before you go live.
+
+### Can patients use it themselves?
+
+Yes. Each patient gets a link or a QR on their receipt. They see their visits and prescriptions, pay dues and book or move appointments, in English, Hindi or Marathi. No password to remember.
+
+### Do you charge per doctor or per login?
+
+No. You pay for the build, then a flat fee for hosting and WhatsApp messages. Add a doctor and the bill stays the same.
+
+### Is patient data safe?
+
+Your records sit in their own encrypted database, backed up every day. Each staff member sees only what you allow, and every change is logged with who made it.
+
+## Contact BrandBase
+
+- Book a call: https://brandbase.in/contact
+- Email: info@brandbase.in
+- Phone: +91 99391 46979
+- Location: Mumbai, India
+
+---
+
+# The kitchen, without the paper slips.
+
+> Canonical URL: https://brandbase.in/management-solutions/food-hospitality
+> Summary: Foodbase runs table bookings, commission-free delivery and pickup orders, a kitchen screen, dine-in billing and sales reports from one place. Built in Mumbai.
+
+Foodbase puts table bookings, your own delivery and pickup orders, the kitchen screen and dine-in billing in one place. No commission on orders, and the floor and the pass read from the same board.
+
+- **Live Demo**: [table.brandbase.in](https://table.brandbase.in)
+
+## One Saturday night at the pass.
+
+Follow a booked table and a delivery order through one service. Above the line is what the guest or the floor sees. Below it is what Foodbase keeps, without anyone shouting across the pass.
+
+### 19:12: A table for four, booked from your website.
+- **Customer / Front of house (Sent to the guest, email)**: "Your table for four is confirmed for Saturday at 8:00 pm. Need to change it? Use the link in this email."
+- **System Record (Reservations)**: Table 6 | Sat 20:00 | Confirmed
+
+### 19:12: You hear about it before the guest closes the tab.
+- **Customer / Front of house (Sent to the owner, Telegram)**: "New booking: Table 6, four guests, Saturday 8:00 pm."
+- **System Record (Alerts)**: Booking | Telegram | Sent
+
+### 20:18: Their order goes onto the kitchen screen, dish by dish.
+- **Customer / Front of house (Shown on the kitchen display)**: "Table 6: two dan dan noodles, one gyoza, one crispy chicken. Extra chilli on the side."
+- **System Record (Kitchen)**: Ticket 6589 | 4 items | Cooking
+
+### 20:26: A delivery order comes in. The address is checked first.
+- **Customer / Front of house (Sent to the customer, email)**: "Order 9412 is confirmed. Follow it here while it’s cooked and sent out."
+- **System Record (Delivery)**: Order 9412 | 4.2 km | In range
+
+### 20:40: The last gyoza of the day sells. It leaves the menu by itself.
+- **Customer / Front of house (Shown on the online menu)**: "Shiitake gyoza is sold out for today."
+- **System Record (Stock)**: Gyoza | Limit 40 | Sold out
+
+### 21:35: They settle at the counter. Table 6 is free again.
+- **Customer / Front of house (Shown on POS and tables)**: "Table 6 settled by UPI. Ready for the next guests."
+- **System Record (Billing)**: Table 6 | Paid | Free
+
+### Monday morning: The weekend is already counted.
+- **Customer / Front of house (Shown in sales reports)**: "Saturday: orders, bookings, top dishes and repeat guests, ready to download."
+- **System Record (Reports)**: Saturday | Revenue | CSV ready
+
+## What’s inside.
+
+Six parts on one database. It runs on any tablet, laptop or phone your floor already uses.
+
+### Capabilities
+
+- **Table bookings**: Guests pick a date, time and party size from your real availability, on your site or ours. They change or cancel from the link in their email. [Embeddable form · Holidays blocked off]
+- **Online orders**: Delivery and pickup from your own menu, with no commission. Pay with Razorpay or on arrival, then follow the order live. [Delivery radius check · Promo codes]
+- **Kitchen display**: Orders land on a kitchen screen, dish by dish. Cooks mark each one cooking or ready. [Per dish status · Any screen]
+- **Dine-in billing**: Open a table or a walk-in, add items to the bill and settle at the counter. [Floor and tables · Walk-ins too]
+- **Menu and stock**: Change dishes, prices and photos any time. Set a daily limit and a dish sells out on its own. [Daily stock limits · Photos and prices]
+- **Reports and alerts**: Revenue, orders, bookings and repeat guests, ready to download. Every new order and booking pings you on Telegram. [CSV export · Telegram alerts]
+
+### Fitted to your kitchen
+
+- **Cafés**: Pickup orders and walk-in bills
+- **Fine dining**: Bookings and floor tables
+- **Cloud kitchens**: Delivery with a radius check
+- **Groups**: Every outlet, one dashboard
+
+## Who it’s for.
+
+### Built for
+- Independent restaurants, cafés, cloud kitchens and bakeries
+- Owners tired of paying commission on every online order
+- Kitchens replacing paper tickets with a live screen
+- Groups running more than one outlet
+
+### Not built for
+- Big chains already bound to Petpooja or POSist
+- Outlets that need a specific cash register hardware integration
+
+## From tickets to kitchen screen.
+
+- **We reply**: Within 24 hours
+- **Build time**: 14 to 28 days
+- **Commission**: None on your orders
+- **Hardware needed**: Any tablet or phone
+
+1. **Map**: We study your kitchen stations, menu, table layout and how orders move from the floor to the pass.
+2. **Fit**: We load your menu, photos, prices, tables, opening hours and delivery radius.
+3. **Connect**: Razorpay, booking emails, Telegram alerts and the booking form on your website are wired in.
+4. **Hand over**: We set up the kitchen screen, run test orders and train your floor and kitchen before service.
+
+## Restaurant questions.
+
+### Can I try it before we talk?
+
+Yes. Open the demo at table.brandbase.in, take an order at a table and watch it reach the kitchen screen.
+
+### Do you take a cut of online orders?
+
+No. Customers order from your own menu and pay through Razorpay or on delivery. There is no commission per order.
+
+### Can guests change a booking?
+
+Yes. Every booking email carries a link to check, move or cancel it. No account or password needed.
+
+### Do we need specific POS hardware?
+
+No. Foodbase runs on any tablet, laptop or phone. You don’t need to buy POS terminals.
+
+### We run more than one outlet. Does that work?
+
+Yes. Each outlet gets its own data and logins, and you see all of them from one dashboard.
+
+## Contact BrandBase
+
+- Book a call: https://brandbase.in/contact
+- Email: info@brandbase.in
+- Phone: +91 99391 46979
+- Location: Mumbai, India
+
+---
+
+# A fast website, without the upfront bill.
+
+> Canonical URL: https://brandbase.in/website-solutions/premium-static-websites
+> Summary: Fast custom static websites with zero upfront cost, local SEO foundations, managed hosting and ongoing edits on a monthly or annual plan. Built in Mumbai.
+
+A custom-designed static website on a monthly or annual plan. We design it, host it, set up your local search signals and update it whenever you send a change.
+
+## Key Facts
+
+- **Launch**: Under 14 business days
+- **Billing**: Monthly or annual
+- **Upfront fee**: None
+
+## One visitor on her phone. Forty seconds to your desk.
+
+Follow someone looking you up before they step out. Above the line is what they see on their screen. Below it is what the site logs and sends to you.
+
+### 0:00: She searches your business name on her phone.
+- **Customer / Front of house (Shown on Google Search)**: "Make My Day Café · Coffee and bakery · Open until 10:00 pm"
+- **System Record (Search)**: Local query | Schema hit | Opened
+
+### 0:04: Your site opens fast on mobile data.
+- **Customer / Front of house (Shown on the opening screen)**: "Single-origin coffee and house bakes, five minutes from the station."
+- **System Record (Visit)**: Static page | Mobile view | Loaded
+
+### 0:09: She checks today’s hours, menu and directions.
+- **Customer / Front of house (Shown on the site)**: "Open daily, 8:00 am to 10:00 pm. Tap for the map or full menu."
+- **System Record (Page view)**: Menu + map | Phone view | Read
+
+### 0:21: She sends an enquiry from the page.
+- **Customer / Front of house (Sent by the visitor, form)**: "Hi, do you take pastry box pre-orders for 15 people on Friday morning?"
+- **System Record (Enquiry)**: Web form | Fri order | Forwarded
+
+### 0:40: The enquiry lands straight in your business inbox.
+- **Customer / Front of house (Forwarded to your desk)**: "New website enquiry: Friday pastry box for 15. Reply directly to the customer."
+- **System Record (Inbox)**: Lead logged | Email sent | 0:40
+
+### Next day: You send a new menu price, and it goes live.
+- **Customer / Front of house (Sent by BrandBase, WhatsApp)**: "Updated your weekend hours and pastry list on the live site."
+- **System Record (Update)**: Menu edit | Deployed | Same day
+
+## What’s inside.
+
+Everything a local business needs to look right online and stay maintained without touching a dashboard.
+
+### Plans
+
+- **Monthly plan** (Pay month to month): No long-term contract lock-in. Design, managed hosting, SSL and ongoing edits are included. (Cancel anytime; Hosting and DNS managed; Domain stays in your name)
+- **Annual plan** (Save with annual billing): Predictable yearly billing covering the static build, search schema, analytics and updates. (Lower annual cost; Weekly performance upkeep; Two free design revisions)
+- **12-month buyout** (Own the code after a year): Once you complete 12 months on the subscription, buy out the source code at a discounted rate. (Discounted buyout rate; Full code transfer; Zero platform lock-in)
+
+### Capabilities
+
+- **Logo and guidelines**: A logo, colour palette and typography system tailored to your business from day one. [Logo included · Brand guidelines]
+- **Static page build**: Clean static code with no heavy WordPress plugins, built to open quickly on any phone. [Mobile responsive · Two free revisions]
+- **Google and AI search**: Local SEO foundations and structured schema so search tools read your hours and services. [Local SEO · Monthly analytics]
+- **Forms and forwarding**: Newsletter sign-ups and contact forms wired to forward leads straight to your inbox. [Contact forms · Email forwarding]
+- **Managed hosting**: Hosting setup, SSL, DNS and branded business email sorted for you; domain billed at cost. [Hosting setup · Business email]
+- **Ongoing upkeep**: Security patches, maintenance and copy or photo updates handled when you reach out. [Security patches · Direct support]
+
+### Fitted to your trade
+
+- **Clinics**: Hours, treatments and call link
+- **Cafés**: Live menu and map directions
+- **Hotels**: Rooms, tariff and enquiry form
+- **Schools**: Admissions info and notice page
+
+## Who it’s for.
+
+### Built for
+- Local service businesses, consultants and new startups
+- Owners preserving cash flow on a monthly or annual plan
+- Solo professionals who want a sharp website live in under two weeks
+- Teams who prefer sending edits directly over managing a CMS
+
+### Not built for
+- Large stores with thousands of products
+- Businesses needing custom logins or web applications
+
+## From kickoff to live in two weeks.
+
+- **We reply**: Within 24 hours
+- **Launch time**: Under 14 business days
+- **Revisions**: 2 rounds included
+- **Billing**: Monthly or yearly
+
+1. **Discover**: We map your offers, audience and what visitors need to see first.
+2. **Design**: We set page hierarchy, messaging, colours and logo guidelines.
+3. **Build**: We write the static site, wire forms and tracking, and check every screen size.
+4. **Care**: We launch on managed hosting and handle updates, patches and monthly reports.
+
+## Static website questions.
+
+### What is the minimum contract length?
+
+There is no long-term lock-in on the monthly plan. Pay month to month or save with an annual plan, and cancel anytime. Cancelling within the first 12 months does not include source code ownership.
+
+### Can we switch to a one-time buyout later?
+
+Yes. After 12 months on the subscription, you can buy out the source code at a discounted rate and own everything outright.
+
+### Do we own our domain name?
+
+Yes. We either help you buy it in your name or manage it for you. You remain the sole owner of the domain at all times.
+
+### How long does it take to go live?
+
+Under 14 business days from kickoff to launch, depending on how quickly your logo, copy and photos are ready.
+
+## Contact BrandBase
+
+- Book a call: https://brandbase.in/contact
+- Email: info@brandbase.in
+- Phone: +91 99391 46979
+- Location: Mumbai, India
+
+---
+
+# Custom sites wired to how you work.
+
+> Canonical URL: https://brandbase.in/website-solutions/custom-web-design
+> Summary: Bespoke Next.js websites built around your business with live bookings, dynamic CMS editing, patient or client portals and search schema. Built in Mumbai.
+
+Custom Next.js websites designed from scratch with built-in appointment booking, dynamic CMS pages, lead capture and structured search schema.
+
+## One booking on the site. Inside your system.
+
+Follow a visitor booking an appointment through a custom clinic site. Above the line is what they see on their phone. Below it is what updates inside your office.
+
+### 10:08: She opens the treatment page and picks a slot.
+- **Customer / Front of house (Shown on the booking page)**: "Skin consultation, 20 minutes. Choose an open morning slot."
+- **System Record (Booking)**: Consult | Slot picked | Pending
+
+### 10:09: She confirms Tuesday at 11:30 from your real calendar.
+- **Customer / Front of house (Sent to the patient, WhatsApp)**: "Booked for Tuesday at 11:30. Complete your intake form before you arrive."
+- **System Record (Calendar)**: Tue 11:30 | Slot locked | Confirmed
+
+### 10:10: Her booking lands straight in your staff dashboard.
+- **Customer / Front of house (Shown on the desk screen)**: "New online booking: Tuesday 11:30 consult. Intake form attached."
+- **System Record (Dashboard)**: Lead 408 | Front desk | Assigned
+
+### 10:12: She signs in to the portal and uploads a past report.
+- **Customer / Front of house (Shown in the patient portal)**: "Report uploaded. Your doctor can review it before Tuesday’s visit."
+- **System Record (Portal)**: Report PDF | Patient ID | Attached
+
+### 14:30: Your staff update a service page in the CMS without code.
+- **Customer / Front of house (Published from the CMS)**: "Updated clinic hours and added two treatment guides to the live site."
+- **System Record (CMS update)**: Service page | Text + media | Live
+
+### Two days on: After the visit, she logs back in for her follow-up notes.
+- **Customer / Front of house (Sent to the patient, email)**: "Your visit summary and care plan are ready in your portal."
+- **System Record (Follow-up)**: Portal login | Notes shared | Viewed
+
+## What’s inside.
+
+Custom UI, clean Next.js code and real business plumbing, all owned by you once the final invoice is cleared.
+
+### Capabilities
+
+- **Brand and UI design**: Logo, brand guidelines and bespoke interface design built around your goals. [Logo and kit · Custom UI design]
+- **Booking and portals**: Integrated appointment calendars, login portals and dynamic portfolios wired into your flow. [Booking engine · Client logins]
+- **Dynamic CMS**: Edit text, photos and new pages yourself without touching code or breaking layouts. [Self-edit CMS · Custom fields]
+- **Search and analytics**: Structured schema for Google and AI search, paired with weekly and monthly traffic reports. [Schema markup · Traffic reports]
+- **CRM-ready leads**: Contact forms, newsletter capture and automated email forwarding wired from day one. [Lead capture · Email forwarding]
+- **Hosting and care**: Free hosting setup, branded email configuration, two free revisions and monthly support plans. [Two free revisions · Support plans]
+
+### Fitted to your trade
+
+- **Clinics**: Doctor slots and patient portal
+- **Restaurants**: Table holds and floor dashboard
+- **Hotels**: Room booking and guest admin
+- **Schools**: News, galleries and parent portal
+
+## Who it’s for.
+
+### Built for
+- Established businesses, clinics and agencies scaling operations
+- Teams needing custom bookings, portals or dynamic portfolios
+- Owners wanting full code and domain ownership once paid
+- Brands looking for one long-term partner across site and systems
+
+### Not built for
+- Anyone shopping for a quick weekend template
+- Projects with no defined goals or timeline
+
+## From brief to live website.
+
+- **We reply**: Within 24 hours
+- **Build time**: 14 to 28 days
+- **Revisions**: 2 rounds included
+- **Stack**: Next.js and headless CMS
+
+1. **Discover**: We map business logic, user flows, integrations and technical requirements first.
+2. **Design**: We craft original UI layouts and brand guidelines away from generic templates.
+3. **Build**: We build in clean Next.js code with your CMS, bookings and lead capture connected.
+4. **Launch**: We test across phones and desktops, set up analytics and hand over with support.
+
+## Custom web questions.
+
+### How long does a custom website take to build?
+
+Typically 14 to 28 days from kickoff to launch, depending on page count, integration depth and review turnaround.
+
+### Do we need to provide copy and photos?
+
+We can work with what you already have, or add copywriting and photography support onto the scope if you need them.
+
+### Can our team edit the site after launch?
+
+Yes. We set up a dynamic CMS tailored to your pages so staff can update copy, images and posts without touching code.
+
+### What if we need changes after the two free revisions?
+
+Additional revisions are billed at our standard hourly rate. Most teams settle the design within the two included rounds.
+
+## Contact BrandBase
+
+- Book a call: https://brandbase.in/contact
+- Email: info@brandbase.in
+- Phone: +91 99391 46979
+- Location: Mumbai, India
+
+---
+
+# Online stores built to finish checkout.
+
+> Canonical URL: https://brandbase.in/website-solutions/ecommerce-development
+> Summary: Custom online stores on Shopify, WooCommerce or Next.js with UPI and card checkout, live inventory sync and shipping labels. Built in Mumbai by BrandBase.
+
+Custom Shopify, WooCommerce or headless Next.js stores with clean product pages, gateway checkout, live inventory sync and automated shipping labels.
+
+## One product found. Packed and reordered.
+
+Follow a single order from catalogue search to dispatch. Above the line is what the buyer sees. Below it is what your store updates on its own.
+
+### 15:02: She finds the product from Google Shopping on her phone.
+- **Customer / Front of house (Shown on the product page)**: "House Roast Espresso, 500 g whole bean. In stock and ready to ship."
+- **System Record (Catalogue)**: SKU 104 | 500 g pack | Viewed
+
+### 15:04: She adds two packs to her bag and enters a coupon.
+- **Customer / Front of house (Shown in the cart drawer)**: "Two packs in bag. Discount code applied; shipping calculated at checkout."
+- **System Record (Cart)**: Qty 2 | Promo used | Checkout
+
+### 15:06: She pays by UPI in two taps.
+- **Customer / Front of house (Sent to the buyer, WhatsApp)**: "Order 882 confirmed. We’re packing your two packs now."
+- **System Record (Payment)**: Order 882 | UPI paid | Confirmed
+
+### 15:07: Inventory drops across every channel without manual edits.
+- **Customer / Front of house (Shown in the store admin)**: "Order 882 queued for packing. Shipping label generated for dispatch."
+- **System Record (Inventory)**: SKU 104 | −2 units | Label ready
+
+### Next day: The parcel leaves with a tracking link sent to her phone.
+- **Customer / Front of house (Sent to the buyer, update)**: "Order 882 has shipped. Track your parcel with the link below."
+- **System Record (Dispatch)**: Order 882 | Shipped | Tracking on
+
+### Thirty days on: A month later, the store brings her back to reorder.
+- **Customer / Front of house (Sent to the buyer, email)**: "Running low on House Roast? Reorder your two 500 g packs in two taps."
+- **System Record (Reorder)**: SKU 104 | Repeat link | Sent
+
+## What’s inside.
+
+From storefront UI to inventory, shipping labels and product CMS, built to run cleanly from ten SKUs upwards.
+
+### Platforms
+
+- **Shopify** (Best for fast launches): Clean custom themes paired with Shopify inventory, coupons, automated shipping labels and gateway checkout. (10 to 500+ SKUs; UPI and cards ready; Fast order admin)
+- **WooCommerce** (For WordPress catalogues): Custom category structure, checkout rules and scheduled backups tailored for stores running on WooCommerce. (Product CMS included; Google Shopping SEO; Automated backups)
+- **Headless Next.js** (Up to 10,000+ SKUs): Bespoke Next.js storefronts backed by headless Shopify, Saleor or Medusa when speed and checkout control lead. (Full UI freedom; Saleor or Medusa core; Live channel sync)
+
+### Capabilities
+
+- **Storefront and logo**: Complete logo, brand rules and custom storefront screens built for mobile shoppers. [Brand guidelines · Custom store UI]
+- **Payment and coupons**: UPI, cards and wallets through Razorpay, Stripe or the gateway you already use, plus discount codes and seasonal offers. [UPI and cards · Discount rules]
+- **Inventory and shipping**: Real-time stock sync across channels with automated shipping rates and label printing. [Live stock sync · Shipping labels]
+- **Product CMS**: Add products, categories and journal posts yourself without touching code. [Shopify or headless · Category CMS]
+- **Search and tracking**: Google Shopping SEO, AI search schema, conversion tracking and monthly reports. [Shopping SEO · Monthly reports]
+- **Security and backups**: PCI-compliant checkout, SSL, automated backups, two free revisions and ongoing care. [SSL and backups · Two free revisions]
+
+### Fitted to your catalogue
+
+- **D2C brands**: Headless Next.js storefronts
+- **Food brands**: Fresh packs and local dispatch
+- **Retail shops**: One stock count for shop and site
+- **Digital goods**: Instant checkout and delivery
+
+## Who it’s for.
+
+### Built for
+- Brands launching their first store or leaving a marketplace
+- Retailers with ten products or ten thousand, physical or digital
+- Founders who want full ownership and control over their store
+- Teams wanting a mobile checkout without theme clutter
+
+### Not built for
+- Businesses needing a simple brochure site with no checkout
+- Sellers staying solely on Amazon or Etsy
+
+## From catalogue to live checkout.
+
+- **We reply**: Within 24 hours
+- **Build time**: 4 to 8 weeks
+- **Platforms**: Shopify, Woo, Next.js
+- **Revisions**: 2 rounds included
+
+1. **Discover**: We map your SKU range, margins, shipping rules and how buyers pick products.
+2. **Prototype**: We design mobile-first product pages and a short, clear checkout flow.
+3. **Build**: We build on Shopify, WooCommerce or headless Next.js with Saleor or Medusa.
+4. **Hand over**: We test payments, set up analytics and train your team on managing products and stock.
+
+## Storefront questions.
+
+### Which eCommerce platforms do you build on?
+
+We build on Shopify, WooCommerce, or custom Next.js storefronts backed by headless engines like Shopify, Saleor or Medusa.
+
+### How many products can the store handle?
+
+From 10 products up to 10,000+ SKUs, with fast catalogue pages and live inventory sync.
+
+### Can we manage products and orders ourselves?
+
+Yes. We set up a product CMS where your team can add items, adjust prices and handle orders without writing code.
+
+### Do you set up payment gateways and testing?
+
+Yes. We connect Razorpay, Stripe, PayPal or the gateway you already use, then run full test orders before launch.
+
+## Contact BrandBase
+
+- Book a call: https://brandbase.in/contact
+- Email: info@brandbase.in
+- Phone: +91 99391 46979
+- Location: Mumbai, India
+
+---
+
+# Your brand looked after, every month.
+
+> Canonical URL: https://brandbase.in/growth-solutions/brand-management
+> Summary: Visual identity kits in Figma, short-form reels from your phone clips, pre-approved monthly calendars and channel care. Built in Mumbai by BrandBase.
+
+We build your visual kit in Figma, turn raw phone clips into edited reels, publish pre-approved monthly calendars and route customer DMs to your desk.
+
+## Key Facts
+
+- **Month one**: Audit and Figma kit
+- **Sign-off**: Pre-approved calendars
+- **Masters**: Saved in your Drive
+
+## One café, one month on Instagram.
+
+Follow thirty days from shoot list to monthly wrap. Above the line is what followers ask or read on your feed. Below it is the calendar and asset vault kept behind the scenes.
+
+### Day 2 · Audit: Your profile bio, links and visual kit are aligned.
+- **Customer / Front of house (Shown on your Instagram profile)**: "Specialty coffee and all-day kitchen in Bandra. Menu and table bookings below."
+- **System Record (Visual kit)**: Figma kit | Bio + links | Approved
+
+### Day 5 · Shoot: A customer question on the counter becomes this week’s shoot brief.
+- **Customer / Front of house (Asked by a guest, turned into a reel)**: "Do you bake your sourdough in house every morning?"
+- **System Record (Shot list)**: Raw clips | Phone video | Received
+
+### Day 10 · Edit: Your raw phone clips are cut, captioned and approved in advance.
+- **Customer / Front of house (Script and hook approved for Reel 02)**: "Three hours of morning fermentation, baked at 7 am sharp."
+- **System Record (Calendar)**: Reel 02 | Captions OK | Scheduled
+
+### Day 14 · Post: The reel goes live when your regulars are scrolling.
+- **Customer / Front of house (Seen by followers, Instagram)**: "Fresh trays hit the counter at 7:30 am. Save this for Sunday morning."
+- **System Record (Published)**: Reel 02 | Fri 18:30 | Live
+
+### Day 14 · DM: A follower replies to the reel and gets routed to your table desk.
+- **Customer / Front of house (Sent by a follower, Instagram DM)**: "Can we book a table for six tomorrow at 11:00 am?"
+- **System Record (Enquiry)**: DM screened | Table desk | Handed off
+
+### Month end: Your monthly summary and every master file stay in your Drive.
+- **Customer / Front of house (Monthly wrap sent to the owner)**: "All 4K video masters, post graphics and next month’s calendar are ready for review."
+- **System Record (Asset vault)**: Month 01 | Drive saved | Report sent
+
+## What’s inside.
+
+Month one sets the visual kit and 90-day roadmap. Every month after runs on pre-approved calendars.
+
+### Monthly rhythm
+
+- **Month 01**: Channel audit, voice guide and reusable Figma templates
+- **Weekly edit**: Phone footage turned into captioned reels with pre-approval
+- **Drive archive**: All 4K video masters, graphics and monthly wraps stored in your folder
+
+### Capabilities
+
+- **Figma design kit**: Typography rules, colour palette, grid templates and story highlight covers in Figma. [Brand palette · Reusable templates]
+- **Short-form video**: Raw phone footage edited into reels with human hooks, pacing cuts and clean audio. [Phone clips welcome · Human scripts]
+- **90-day calendar**: Monthly visual calendars with scripts, hooks and captions submitted for your sign-off. [Pre-approved posts · In-app search SEO]
+- **Publishing and DMs**: Scheduled posting, comment moderation, DM screening and customer enquiry hand-off. [Comment care · Enquiry routing]
+- **Founder presence**: LinkedIn posts and personal brand copy written in your natural voice alongside social channels. [LinkedIn voice · Site alignment]
+- **Drive asset vault**: All 4K MP4 masters, graphics and Figma files stored permanently in your Google Drive. [100% client vault · Monthly report]
+
+### Fitted to your business
+
+- **Clinics**: Doctor explainers and patient trust
+- **Cafés**: Kitchen reels and weekend menus
+- **Founders**: LinkedIn notes in your own voice
+- **Retail brands**: Launches aligned with your store
+
+## Who it’s for.
+
+### Built for
+- Established businesses, clinics and founders with a clear offer
+- Owners ready to hand off monthly execution to one creative team
+- Teams building lasting trust rather than one-off disconnected posts
+- Businesses pairing social channels with a BrandBase site or system
+
+### Not built for
+- Cheap viral meme recycling with no link to your business
+- Teams expecting overnight viral shortcuts without a foundation
+
+## From channel audit to steady publishing.
+
+- **We reply**: Within 24 hours
+- **Month one**: Foundation and design kit
+- **Approvals**: 100% before publishing
+- **Asset ownership**: Yours in Google Drive
+
+1. **Audit**: We review your profiles, listen to how you speak with customers and map a 90-day plan.
+2. **Kit**: We build your Figma visual kit, rewrite profile bios and set up your Google Drive vault.
+3. **Produce**: We script, cut reels from your clips, design posts and send the calendar for approval.
+4. **Steward**: We publish, screen comments and DMs, route enquiries and send a monthly summary.
+
+## Brand questions.
+
+### How does content approval work?
+
+Nothing goes live without your sign-off. Each month we send a full calendar with scripts, hooks, graphics and captions for you to approve or adjust first.
+
+### Do we need a camera crew or studio?
+
+No. Clean smartphone clips filmed in your real workspace work well once paired with tight scripting, pacing edits and clear audio.
+
+### Who owns the videos, graphics and Figma files?
+
+You do. Every rendered MP4, image export and Figma design kit lives in a dedicated Google Drive folder belonging to you from day one.
+
+### What happens in Month 1?
+
+Before regular publishing begins, we audit your channels, build your brand voice rules and Figma kit, tidy profile links and deliver your first 90-day content plan.
+
+## Contact BrandBase
+
+- Book a call: https://brandbase.in/contact
+- Email: info@brandbase.in
+- Phone: +91 99391 46979
+- Location: Mumbai, India
+
+---
+
+# Shopfronts we’ve opened.
+
+> Canonical URL: https://brandbase.in/our-work
+> Summary: Live websites and business systems by BrandBase for clinics, cafés, restaurants, hotels, gyms and schools. Every one is running. Open any of them on your phone.
+
+Every site here is live and run by a real business. Open any of them on your phone, then come back and tell us about yours.
+
+## Live Client Shopfronts
+
+- **Lumen Clinic** (Clinics · Dermatology clinic, Patna): Website, Bookings, Patient portal — https://lumen-clinic.vercel.app/
+- **Baaroq** (Food and cafés · Café, Mumbai): Website, Table reservations, Dashboard — https://baaroq-mumbai.vercel.app/
+- **Caelum** (Food and cafés · Fine dining, Patna): Website, Order management, Dashboard — https://caelum-patna.vercel.app/
+- **SunBliss Hotel** (Hotels · Hotel, Patna): Website, Room booking, Dashboard — https://sunblisspatna.vercel.app/
+- **Make My Day Café** (Food and cafés · Coffee shop): Static website, Menu updates, Local SEO — https://make-my-day-cafe.vercel.app/
+- **Muscle Fitness Gym** (Fitness · Fitness club): Website, Memberships, Class bookings — https://muscle-fitness-gym.vercel.app/
+- **St. Karen’s School** (Schools · Secondary school): Website, Gallery and news, School dashboard — https://stkarens.vercel.app/
+- **SG International** (Hotels · Hotel): Website, Room booking, Dashboard — https://sg-international.vercel.app/
+- **EduRise** (Schools · Coaching centre): Website, Admissions, Local SEO — https://edurise-neon.vercel.app/
+
+## And the back offices behind them.
+
+Some of these businesses run on systems we built too. These are the screens their staff open every morning.
+
+- **Clinics**: MedBase live queue: patients waiting, with the doctor and at checkout ([View](https://brandbase.in/management-solutions/health))
+- **Restaurants and cafés**: Foodbase POS and tables: which tables are free, in the kitchen or served, with open bills ([View](https://brandbase.in/management-solutions/food-hospitality))
+- **Custom systems**: DealPulse, a custom deal tracker: the gates a deal has passed, what is left for the next one, and the key numbers ([View](https://brandbase.in/contact))
+
+## Built from a blank page.
+
+DealPulse is a deal tracker we built this way, for teams running mergers and acquisitions. Every deal moves through five gates, the numbers sit beside their source files, and an assistant answers questions about any deal.
+
+---
+
+# We build for the people behind the counter.
+
+> Canonical URL: https://brandbase.in/about
+> Summary: BrandBase is a small Mumbai studio that builds the software a business runs on and the website its customers find. No per-seat fees. Your code, your data.
+
+BrandBase is a small studio in Mumbai. We make the software a business runs on and the website its customers find, and we keep both simple enough to use on a busy day.
+
+## Why we started
+
+**Most businesses we meet aren’t short of software. They’re short of software that fits.**
+
+A clinic gets a hospital system with ninety screens and uses four. A restaurant pays every month for a CRM built for sales teams. So the real work goes back to the notebook, the spreadsheet and the WhatsApp group, and somebody stays late copying it all across.
+
+We start at the counter instead. We watch how a request comes in, who writes it down and where it gets lost. Then we build that, and nothing more. When the business grows, we add the next piece.
+
+Our shopfronts are open for clinics, cafés, restaurants, hotels, a gym and schools, from Mumbai to Patna.
+
+## House rules.
+
+1. **The software fits the business. Never the other way round.** — We map how your day runs before we design a single screen.
+2. **No fee for every login.** — Add staff whenever you like. Hosting is one flat fee.
+3. **Your code. Your data.** — Once the work is paid for, the code, the domain and every record are yours to keep.
+4. **Faster than the register, or it isn’t done.** — If the desk needs more than a few taps to log a visit, they’ll go back to paper. We redesign until they don’t.
+5. **You see it working before we move on.** — We build in milestones and show each one live before the next begins.
+
+## Plain tools, on purpose.
+
+Proven, well-documented software that any good developer could pick up after us. You’re never locked in to us.
+
+- **Databases**: PostgreSQL, Appwrite
+- **Websites and apps**: Next.js
+- **Messages**: WhatsApp Business API, email
+- **Payments**: Razorpay, Paytm
+- **Bookings**: Cal.com
+- **Hosting**: Your own server, or ours
+
+---
+
+# Take a token.
+
+> Canonical URL: https://brandbase.in/contact
+> Summary: Tell BrandBase how your counter runs today. Book a 30 minute call, send a message, or WhatsApp us. Based in Mumbai. We reply within 24 hours.
+
+Tell us how your counter runs today and what keeps going wrong. We read every message ourselves and reply within 24 hours.
+
+## Or reach us directly.
+
+- **Call**: +91 99391 46979
+- **Email**: info@brandbase.in
+- **Studio**: Mumbai, India
+- **WhatsApp**: https://wa.me/919939146979
+- **Online Booking**: https://booking.brandbase.in

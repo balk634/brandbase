@@ -23,7 +23,7 @@ export function Work() {
               <li className="reel__item" key={w.name}>
                 <a className="card" href={w.url} target="_blank" rel="noopener" data-work={i}>
                   <span className="card__frame">
-                    <Image src={w.image} alt="" width={1920} height={912} sizes="(min-width: 1024px) 44vw, 82vw" loading="lazy" data-card-img />
+                    <Image src={w.image} alt={`${w.name}, ${w.sector}${w.city ? ` in ${w.city}` : ''} (${w.built.join(', ')})`} width={1920} height={912} sizes="(min-width: 1024px) 44vw, 82vw" loading="lazy" data-card-img />
                   </span>
                   <span className="card__meta">
                     <span className="card__no recorded" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>

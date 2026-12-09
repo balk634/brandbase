@@ -1,13 +1,20 @@
 import type { Metadata } from 'next';
-import { SITE_OG_IMAGES, ecommerce } from '@/data/pages';
+import { ecommerce } from '@/data/pages';
+import { buildSiteMetadata } from '@/lib/seoMetadata';
 import { SystemPage } from '@/components/site/SystemPage';
 
-export const metadata: Metadata = {
-  title: { absolute: ecommerce.meta.title },
+export const metadata: Metadata = buildSiteMetadata({
+  title: ecommerce.meta.title,
   description: ecommerce.meta.description,
-  alternates: { canonical: ecommerce.path },
-  openGraph: { title: ecommerce.meta.title, description: ecommerce.meta.description, url: ecommerce.path, images: SITE_OG_IMAGES },
-};
+  path: ecommerce.path,
+  keywords: [
+    'ecommerce development india',
+    'shopify store development mumbai',
+    'headless next.js ecommerce',
+    'woocommerce development india',
+    'upi checkout ecommerce store',
+  ],
+});
 
 export default function EcommercePage() {
   return <SystemPage data={ecommerce} />;

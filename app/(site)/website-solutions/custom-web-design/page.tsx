@@ -1,13 +1,20 @@
 import type { Metadata } from 'next';
-import { SITE_OG_IMAGES, customWeb } from '@/data/pages';
+import { customWeb } from '@/data/pages';
+import { buildSiteMetadata } from '@/lib/seoMetadata';
 import { SystemPage } from '@/components/site/SystemPage';
 
-export const metadata: Metadata = {
-  title: { absolute: customWeb.meta.title },
+export const metadata: Metadata = buildSiteMetadata({
+  title: customWeb.meta.title,
   description: customWeb.meta.description,
-  alternates: { canonical: customWeb.path },
-  openGraph: { title: customWeb.meta.title, description: customWeb.meta.description, url: customWeb.path, images: SITE_OG_IMAGES },
-};
+  path: customWeb.path,
+  keywords: [
+    'custom web design mumbai',
+    'next.js web development agency india',
+    'custom booking website development',
+    'client portal web application',
+    'headless cms website india',
+  ],
+});
 
 export default function CustomWebDesignPage() {
   return <SystemPage data={customWeb} />;

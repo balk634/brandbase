@@ -1,18 +1,60 @@
 import type { Metadata } from 'next';
-import { DemoScreens } from '@/components/site/DemoScreens';
 import Link from 'next/link';
-import { SITE_OG_IMAGES, workPage } from '@/data/pages';
+import { workPage } from '@/data/pages';
+import { site, work } from '@/data/site';
+import { buildSiteMetadata } from '@/lib/seoMetadata';
+import { PageSchema } from '@/components/seo/PageSchema';
+import { DemoScreens } from '@/components/site/DemoScreens';
 import { NextCounter, PageHero } from '@/components/site/Page';
 import { Screen } from '@/components/site/Sections';
 import { WorkIndex } from '@/components/site/WorkIndex';
 import { SectionsDriver } from '@/components/site/SectionsDriver';
 import { PagesDriver } from '@/components/site/PagesDriver';
 
-export const metadata: Metadata = {
-  title: { absolute: workPage.meta.title },
+export const metadata: Metadata = buildSiteMetadata({
+  title: workPage.meta.title,
   description: workPage.meta.description,
-  alternates: { canonical: '/our-work' },
-  openGraph: { title: workPage.meta.title, description: workPage.meta.description, url: '/our-work', images: SITE_OG_IMAGES },
+  path: '/our-work',
+  keywords: [
+    'brandbase portfolio',
+    'clinic website examples india',
+    'restaurant website examples mumbai',
+    'dealpulse custom software',
+    'medbase live queue',
+    'foodbase pos',
+  ],
+});
+
+const baseUrl = site.url.replace(/\/+$/, '');
+
+const portfolioListNode = {
+  '@type': 'ItemList',
+  '@id': `${baseUrl}/our-work#portfolio`,
+  name: 'Live websites and systems built by BrandBase',
+  itemListElement: work.map((w, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    item: {
+      '@type': 'CreativeWork',
+      name: w.name,
+      description: `${w.sector}${w.city ? `, ${w.city}` : ''}: ${w.built.join(', ')}`,
+      url: w.url,
+      image: `${baseUrl}${w.image}`,
+      creator: { '@id': `${baseUrl}/#organization` },
+    },
+  })),
+};
+
+const customSystemNode = {
+  '@type': 'SoftwareApplication',
+  '@id': `${baseUrl}/our-work#dealpulse`,
+  name: 'DealPulse',
+  applicationCategory: 'BusinessApplication',
+  applicationSubCategory: 'M&A Deal Tracker',
+  operatingSystem: 'Web',
+  description: workPage.custom.intro,
+  screenshot: `${baseUrl}${workPage.custom.screens[0].src}`,
+  provider: { '@id': `${baseUrl}/#organization` },
 };
 
 export default function WorkPage() {
@@ -37,6 +79,14 @@ export default function WorkPage() {
       </section>
       <DemoScreens demo={workPage.custom} />
       <NextCounter label="See typical ranges" name="Pricing" href="/pricing" />
+      <PageSchema
+        path="/our-work"
+        title={workPage.meta.title}
+        description={workPage.meta.description}
+        pageType="CollectionPage"
+        crumbs={workPage.hero.crumb}
+        extra={[portfolioListNode, customSystemNode]}
+      />
       <SectionsDriver />
       <PagesDriver />
     </>

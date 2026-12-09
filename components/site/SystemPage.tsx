@@ -1,11 +1,13 @@
 import type { SystemPage as Data } from '@/data/pages';
-import { Faq, JsonLdScript, NextCounter, PageHero, Steps, faqSchema } from './Page';
+import { Faq, NextCounter, PageHero, Steps } from './Page';
 import { Screen } from './Sections';
 import { DemoScreens } from './DemoScreens';
 import { SectionsDriver } from './SectionsDriver';
 import { PagesDriver } from './PagesDriver';
 import { EcommercePlatforms, StaticPlanTabs } from './SystemVariations';
 import { SwitchboardFigure } from '@/components/figures/switchboard/figure';
+import { PageSchema } from '@/components/seo/PageSchema';
+import { site } from '@/data/site';
 
 const two = (n: number) => String(n).padStart(2, '0');
 
@@ -15,6 +17,116 @@ const two = (n: number) => String(n).padStart(2, '0');
  * Inside that shared grammar, each section switches layout variant based on page context.
  */
 export function SystemPage({ data }: { data: Data }) {
+  const baseUrl = site.url.replace(/\/+$/, '');
+  const pageUrl = `${baseUrl}${data.path}`;
+  const isClinic = data.path === '/management-solutions/health';
+  const isRestaurant = data.path === '/management-solutions/food-hospitality';
+
+  const offerItems =
+    data.modules.planOptions?.map((p) => ({
+      '@type': 'Offer',
+      itemOffered: {
+        '@type': 'Service',
+        name: p.label,
+        description: p.summary,
+      },
+    })) ??
+    data.modules.platforms?.map((p) => ({
+      '@type': 'Offer',
+      itemOffered: {
+        '@type': 'Service',
+        name: p.label,
+        description: p.note,
+      },
+    })) ??
+    data.modules.items.map((m) => ({
+      '@type': 'Offer',
+      itemOffered: {
+        '@type': 'Service',
+        name: m.name,
+        description: m.line,
+      },
+    }));
+
+  const serviceNode: Record<string, unknown> = {
+    '@type': 'Service',
+    '@id': `${pageUrl}#service`,
+    name: data.hero.where,
+    description: data.meta.description,
+    url: pageUrl,
+    provider: { '@id': `${baseUrl}/#organization` },
+    areaServed: [{ '@type': 'Country', name: 'India' }, 'Worldwide'],
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: `${data.hero.where} Modules & Plans`,
+      itemListElement: offerItems,
+    },
+  };
+
+  const softwareNode: Record<string, unknown> | null = isClinic
+    ? {
+        '@type': 'SoftwareApplication',
+        '@id': `${pageUrl}#software`,
+        name: 'MedBase',
+        applicationCategory: 'BusinessApplication',
+        applicationSubCategory: 'Clinic Management Software',
+        operatingSystem: 'Web, Android, iOS',
+        url: pageUrl,
+        sameAs: 'https://clinic.brandbase.in',
+        description: data.meta.description,
+        featureList: data.modules.items.map((m) => `${m.name}: ${m.line}`),
+        screenshot: `${baseUrl}${data.modules.screen.src}`,
+        provider: { '@id': `${baseUrl}/#organization` },
+        offers: {
+          '@type': 'Offer',
+          priceCurrency: 'INR',
+          price: '18000',
+          priceSpecification: {
+            '@type': 'PriceSpecification',
+            minPrice: 18000,
+            maxPrice: 32000,
+            priceCurrency: 'INR',
+          },
+        },
+      }
+    : isRestaurant
+      ? {
+          '@type': 'SoftwareApplication',
+          '@id': `${pageUrl}#software`,
+          name: 'Foodbase',
+          applicationCategory: 'BusinessApplication',
+          applicationSubCategory: 'Restaurant Management & POS Software',
+          operatingSystem: 'Web',
+          url: pageUrl,
+          sameAs: 'https://table.brandbase.in',
+          description: data.meta.description,
+          featureList: data.modules.items.map((m) => `${m.name}: ${m.line}`),
+          screenshot: `${baseUrl}${data.modules.screen.src}`,
+          provider: { '@id': `${baseUrl}/#organization` },
+          offers: {
+            '@type': 'Offer',
+            priceCurrency: 'INR',
+            price: '18000',
+            priceSpecification: {
+              '@type': 'PriceSpecification',
+              minPrice: 18000,
+              maxPrice: 30000,
+              priceCurrency: 'INR',
+            },
+          },
+        }
+      : null;
+
+  const faqNode: Record<string, unknown> = {
+    '@type': 'FAQPage',
+    '@id': `${pageUrl}#faq`,
+    mainEntity: data.faq.items.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  };
+
   return (
     <>
       <PageHero hero={data.hero} />
@@ -35,7 +147,14 @@ export function SystemPage({ data }: { data: Data }) {
       </section>
       <Faq title={data.faq.title} note={data.faq.note} items={data.faq.items} />
       <NextCounter {...data.next} />
-      <JsonLdScript data={faqSchema(data.faq.items)} />
+      <PageSchema
+        path={data.path}
+        title={data.meta.title}
+        description={data.meta.description}
+        crumbs={data.hero.crumb}
+        imageUrl={data.modules.screen.src}
+        extra={[serviceNode, ...(softwareNode ? [softwareNode] : []), faqNode]}
+      />
       <SectionsDriver />
       <PagesDriver />
     </>

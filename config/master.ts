@@ -7,9 +7,9 @@ export const masterConfig = {
   // ==========================================
   // Controls how the site appears in search engines and social media shares.
   metadata: {
-    title: "BrandBase | Custom Business Management Systems & Growth Solutions",
+    title: "BrandBase | Clinic, restaurant and custom business software",
     description:
-      "BrandBase builds custom business management systems to streamline operations, paired with conversion-first websites and full-service brand management to turn attention into compounding revenue.",
+      "BrandBase builds the software clinics, restaurants and growing businesses run on, and the websites their customers find them through. Based in Mumbai.",
     baseUrl: "https://brandbase.in",
     keywords: [
       "brand management agency india",
@@ -38,10 +38,10 @@ export const masterConfig = {
       siteName: "BrandBase",
       images: [
         {
-          url: "/og-image.png",
+          url: "/og-counter.png",
           width: 1200,
           height: 630,
-          alt: "BrandBase: Custom business management systems, conversion-first websites, and brand management",
+          alt: "BrandBase: both sides of the counter",
         },
       ],
     },

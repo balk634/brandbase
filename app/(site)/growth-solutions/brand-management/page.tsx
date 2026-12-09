@@ -1,13 +1,20 @@
 import type { Metadata } from 'next';
-import { SITE_OG_IMAGES, brand } from '@/data/pages';
+import { brand } from '@/data/pages';
+import { buildSiteMetadata } from '@/lib/seoMetadata';
 import { SystemPage } from '@/components/site/SystemPage';
 
-export const metadata: Metadata = {
-  title: { absolute: brand.meta.title },
+export const metadata: Metadata = buildSiteMetadata({
+  title: brand.meta.title,
   description: brand.meta.description,
-  alternates: { canonical: brand.path },
-  openGraph: { title: brand.meta.title, description: brand.meta.description, url: brand.path, images: SITE_OG_IMAGES },
-};
+  path: brand.path,
+  keywords: [
+    'brand management agency mumbai',
+    'social media growth agency india',
+    'short form video reels editing',
+    'figma brand identity kit',
+    'founder linkedin personal branding',
+  ],
+});
 
 export default function BrandManagementPage() {
   return <SystemPage data={brand} />;

@@ -1,12 +1,12 @@
 /* TEAM */
-  Agency: BrandBase
+  Studio: BrandBase
+  Location: Mumbai, Maharashtra, India
   Website: https://brandbase.in
   Contact: info@brandbase.in
-  Services: Custom Business Management Systems, Conversion-First Websites, Workflow Automation, Analytics & Tracking
 
 /* SITE */
-  Last Update: 2026/07/19
-  Standards: HTML5, CSS3, WCAG 2.1
-  Components: Next.js 16, React 19, Tailwind CSS, Framer Motion
-  Typography: Space Grotesk, JetBrains Mono, Raleway
-  Hosting: Vercel (Green Energy)
+  Last Update: 2026/12/10
+  Standards: HTML5, CSS3, WCAG 2.1 AA, Schema.org JSON-LD, llms.txt
+  Components: Next.js 16, React 19, TypeScript, GSAP, Lenis
+  Typography: Chubbo, Switzer, JetBrains Mono
+  Hosting: Netlify / Vercel Edge Network
