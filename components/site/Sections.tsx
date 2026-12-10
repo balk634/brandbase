@@ -104,7 +104,8 @@ export function Screen({ s, sizes, state, stage }: { s: { screen: (typeof system
           width={s.screen.width}
           height={s.screen.height}
           sizes={sizes}
-          loading={stage && state === 'active' ? 'eager' : 'lazy'}
+          loading="lazy"
+          fetchPriority={stage ? 'low' : undefined}
         />
       </div>
       {stage ? (

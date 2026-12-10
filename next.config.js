@@ -7,11 +7,11 @@ const contentSecurityPolicy = [
   "frame-ancestors 'none'",
   "object-src 'none'",
   "form-action 'self'",
-  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""} https://www.googletagmanager.com https://www.google-analytics.com https://app.cal.com https://booking.brandbase.in https://static.cloudflareinsights.com https://*.clarity.ms`,
+  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""} https://app.cal.com https://booking.brandbase.in https://static.cloudflareinsights.com https://*.clarity.ms`,
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
   "img-src 'self' data: blob: https:",
   "font-src 'self' data: https://fonts.gstatic.com",
-  "connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com https://booking.brandbase.in https://static.cloudflareinsights.com https://*.clarity.ms https://*.bing.com",
+  "connect-src 'self' https://booking.brandbase.in https://static.cloudflareinsights.com https://*.clarity.ms https://*.bing.com",
   "frame-src 'self' https://app.cal.com https://booking.brandbase.in",
   isDev ? "" : "upgrade-insecure-requests",
 ].filter(Boolean).join("; ");
@@ -30,6 +30,16 @@ const nextConfig = {
   },
   turbopack: {
     root: process.cwd(),
+    resolveAlias: {
+      "next/dist/build/polyfills/polyfill-module": "./lib/empty-polyfill.js",
+      "next/dist/build/polyfills/polyfill-module.js": "./lib/empty-polyfill.js",
+      "../build/polyfills/polyfill-module": "./lib/empty-polyfill.js",
+      "../build/polyfills/polyfill-module.js": "./lib/empty-polyfill.js",
+    },
+  },
+  webpack(config) {
+    config.resolve.alias["next/dist/build/polyfills/polyfill-module"] = require.resolve("./lib/empty-polyfill.js");
+    return config;
   },
   images: {
     formats: ["image/avif", "image/webp"],

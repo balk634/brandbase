@@ -31,10 +31,13 @@ export function initTone() {
       },
     });
   });
-  active = sections.find((el) => {
-    const r = el.getBoundingClientRect();
-    return r.top <= LINE && r.bottom > LINE;
-  }) ?? sections[0] ?? null;
+  active =
+    window.scrollY <= 10
+      ? sections[0] ?? null
+      : sections.find((el) => {
+          const r = el.getBoundingClientRect();
+          return r.top <= LINE && r.bottom > LINE;
+        }) ?? sections[0] ?? null;
   applyTone();
   return () => { active = null; };
 }

@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import '@/app/(site)/pages.css';
 import type { PageHero as PageHeroData } from '@/data/pages';
 import { site } from '@/data/site';
 import { Button } from './Button';

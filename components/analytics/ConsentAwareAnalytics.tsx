@@ -4,83 +4,91 @@ import Script from "next/script";
 import { useEffect, useState } from "react";
 
 type ConsentAwareAnalyticsProps = {
-  googleAnalyticsId?: string;
   microsoftClarityId?: string;
 };
 
 declare global {
   interface Window {
-    dataLayer?: unknown[];
-    gtag?: (...args: unknown[]) => void;
     clarity?: (...args: unknown[]) => void;
   }
 }
 
+const INTERACTION_EVENTS = [
+  "pointerdown",
+  "keydown",
+  "scroll",
+  "touchstart",
+  "wheel",
+] as const;
+
 export function ConsentAwareAnalytics({
-  googleAnalyticsId,
   microsoftClarityId,
 }: ConsentAwareAnalyticsProps) {
   const [shouldLoad, setShouldLoad] = useState(false);
 
   useEffect(() => {
-    // Load analytics 2 seconds after page load completes
-    const handleLoad = () => {
-      setTimeout(() => setShouldLoad(true), 2000);
+    let triggered = false;
+    let fallbackTimer: ReturnType<typeof setTimeout> | undefined;
+    let idleId: number | undefined;
+
+    const trigger = () => {
+      if (triggered) return;
+      triggered = true;
+      cleanupListeners();
+      setShouldLoad(true);
+    };
+
+    const cleanupListeners = () => {
+      for (const evt of INTERACTION_EVENTS) {
+        window.removeEventListener(evt, trigger);
+      }
+      if (fallbackTimer !== undefined) clearTimeout(fallbackTimer);
+      if (idleId !== undefined && "cancelIdleCallback" in window) {
+        window.cancelIdleCallback(idleId);
+      }
+    };
+
+    const arm = () => {
+      for (const evt of INTERACTION_EVENTS) {
+        window.addEventListener(evt, trigger, { once: true, passive: true });
+      }
+      // Fallback after 8s post-load idle so analytics stays outside initial TBT window
+      fallbackTimer = setTimeout(() => {
+        if ("requestIdleCallback" in window) {
+          idleId = window.requestIdleCallback(trigger, { timeout: 2000 });
+        } else {
+          trigger();
+        }
+      }, 8000);
     };
 
     if (document.readyState === "complete") {
-      handleLoad();
-    } else {
-      window.addEventListener("load", handleLoad);
-      return () => window.removeEventListener("load", handleLoad);
+      arm();
+      return cleanupListeners;
     }
+
+    window.addEventListener("load", arm, { once: true });
+    return () => {
+      window.removeEventListener("load", arm);
+      cleanupListeners();
+    };
   }, []);
 
-  if (!shouldLoad) return null;
+  if (!shouldLoad || !microsoftClarityId) return null;
 
   return (
-    <>
-      {/* Google Analytics */}
-      {googleAnalyticsId && (
-        <>
-          <Script
-            src={`https://www.googletagmanager.com/gtag/js?id=${googleAnalyticsId}`}
-            strategy="lazyOnload"
-          />
-          <Script
-            id="google-analytics"
-            strategy="lazyOnload"
-            dangerouslySetInnerHTML={{
-              __html: `
-                window.dataLayer = window.dataLayer || [];
-                function gtag(){dataLayer.push(arguments);}
-                gtag('js', new Date());
-                gtag('config', '${googleAnalyticsId}', {
-                  anonymize_ip: true,
-                  page_path: window.location.pathname,
-                });
-              `,
-            }}
-          />
-        </>
-      )}
-
-      {/* Microsoft Clarity */}
-      {microsoftClarityId && (
-        <Script
-          id="microsoft-clarity"
-          strategy="lazyOnload"
-          dangerouslySetInnerHTML={{
-            __html: `
-              (function(c,l,a,r,i,t,y){
-                c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-                t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-                y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-              })(window, document, "clarity", "script", "${microsoftClarityId}");
-            `,
-          }}
-        />
-      )}
-    </>
+    <Script
+      id="microsoft-clarity"
+      strategy="afterInteractive"
+      dangerouslySetInnerHTML={{
+        __html: `
+          (function(c,l,a,r,i,t,y){
+            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+            t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+          })(window, document, "clarity", "script", "${microsoftClarityId}");
+        `,
+      }}
+    />
   );
 }

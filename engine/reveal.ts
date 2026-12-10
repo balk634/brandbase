@@ -19,11 +19,13 @@ function splitTween(el: HTMLElement, isIntro: boolean) {
   const type = (el.dataset.split || 'lines') as keyof typeof durations;
   const delay = parseFloat(el.dataset.delay || '0');
   const s = { tween: undefined as gsap.core.Tween | undefined, done: false, requested: false };
+  const isHeading = /^H[1-6]$/.test(el.tagName);
   SplitText.create(el, {
     type: type === 'lines' ? 'lines' : `lines,${type}`,
     mask: 'lines',
     autoSplit: true,
     linesClass: 'split-line',
+    aria: isHeading ? 'auto' : 'none',
     onSplit(self) {
       gsap.set(el, { visibility: 'visible' });
       if (s.done) return;
@@ -56,7 +58,7 @@ function blockTween(el: HTMLElement, paused: boolean) {
   gsap.set(el, { visibility: 'visible' });
   return gsap.fromTo(el, from, {
     ...to,
-    duration: kind === 'line' ? 1.2 : 1.2,
+    duration: 1.2,
     ease: ease.out,
     delay,
     paused,
@@ -65,20 +67,99 @@ function blockTween(el: HTMLElement, paused: boolean) {
   });
 }
 
-/** Wire every reveal inside `root`. Returns the intro timeline (paused) for the page entrance. */
+/** Wire every reveal inside `root`. Below-the-fold splits wait for fonts + near-viewport so initial paint/TBT stay minimal. */
 export function initReveals(root: ParentNode = document) {
   const intro = gsap.timeline({ paused: true });
   if (prefersReducedMotion()) return intro;
 
-  root.querySelectorAll<HTMLElement>('[data-split]').forEach((el) => {
-    const isIntro = el.hasAttribute('data-intro');
-    const play = splitTween(el, isIntro);
-    if (isIntro) intro.add(play, 0);
-  });
-  root.querySelectorAll<HTMLElement>('[data-reveal]').forEach((el) => {
-    const isIntro = el.hasAttribute('data-intro');
-    const t = blockTween(el, isIntro);
-    if (isIntro) intro.add(() => { t.play(); }, 0);
-  });
+  const splits = [...root.querySelectorAll<HTMLElement>('[data-split]')];
+  const reveals = [...root.querySelectorAll<HTMLElement>('[data-reveal]')];
+
+  const deferredSplits: HTMLElement[] = [];
+  const deferredReveals: HTMLElement[] = [];
+
+  for (const el of splits) {
+    if (el.hasAttribute('data-intro')) {
+      intro.add(splitTween(el, true), 0);
+    } else {
+      deferredSplits.push(el);
+    }
+  }
+  for (const el of reveals) {
+    if (el.hasAttribute('data-intro')) {
+      const t = blockTween(el, true);
+      intro.add(() => { t.play(); }, 0);
+    } else {
+      deferredReveals.push(el);
+    }
+  }
+
+  let cancelled = false;
+  let observer: IntersectionObserver | null = null;
+  const timers: ReturnType<typeof setTimeout>[] = [];
+
+  const mountDeferred = () => {
+    if (cancelled) return;
+    const runImmediate = window.scrollY > 10 || Boolean(window.location.hash);
+
+    if (runImmediate || typeof IntersectionObserver === 'undefined') {
+      for (const el of deferredReveals) blockTween(el, false);
+      for (const el of deferredSplits) splitTween(el, false);
+      return;
+    }
+
+    const done = new WeakSet<HTMLElement>();
+    const splitSet = new Set<HTMLElement>(deferredSplits);
+
+    observer = new IntersectionObserver(
+      (entries) => {
+        if (cancelled) return;
+        let ran = false;
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          const el = entry.target as HTMLElement;
+          if (done.has(el)) continue;
+          done.add(el);
+          observer?.unobserve(el);
+          ran = true;
+          if (splitSet.has(el)) {
+            splitTween(el, false);
+          } else {
+            blockTween(el, false);
+          }
+        }
+        if (ran) {
+          // Ensure newly created ScrollTriggers measure cleanly after intersection
+          requestAnimationFrame(() => {
+            if (!cancelled) ScrollTrigger.refresh();
+          });
+        }
+      },
+      { rootMargin: '600px 0px' },
+    );
+
+    for (const el of deferredReveals) observer.observe(el);
+    for (const el of deferredSplits) observer.observe(el);
+  };
+
+  if (window.scrollY > 10 || Boolean(window.location.hash)) {
+    mountDeferred();
+  } else {
+    // Wait until fonts are ready (during loader) so SplitText only ever splits once with final metrics
+    document.fonts.ready.then(() => {
+      if (cancelled) return;
+      timers.push(setTimeout(mountDeferred, 0));
+    });
+  }
+
+  const prevKill = intro.kill.bind(intro);
+  intro.kill = () => {
+    cancelled = true;
+    observer?.disconnect();
+    observer = null;
+    timers.forEach(clearTimeout);
+    return prevKill();
+  };
+
   return intro;
 }

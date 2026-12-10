@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from 'next';
 import './site.css';
-import './pages.css';
 import { fontVars } from './fonts';
 import { site } from '@/data/site';
 import { masterConfig } from '@/config/master';
@@ -84,7 +83,6 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
 
         <JsonLd />
         <ConsentAwareAnalytics
-          googleAnalyticsId={masterConfig.analytics?.googleAnalyticsId}
           microsoftClarityId={masterConfig.analytics?.microsoftClarityId}
         />
         <Frame />

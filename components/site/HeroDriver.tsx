@@ -42,11 +42,18 @@ export function HeroDriver() {
 
     // ---------- Scroll: the counter rises through the headline ----------
     let stageH = 0, cy0 = 0, ch = 0, phone = false;
+    let cachedGeo = { h: 0, g: 0, step: 0 };
+    const measureGeo = () => {
+      const h = slips[0].offsetHeight;
+      const g = px(getComputedStyle(hero).getPropertyValue('--lane-gap'));
+      cachedGeo = { h, g, step: h + g };
+    };
     const measure = () => {
       stageH = stage.offsetHeight;
       cy0 = probe.offsetHeight;
       ch = counter.offsetHeight;
       phone = isMobile();
+      measureGeo();
     };
     const short = matchMedia('(max-height: 543px)');
     // The lift: on arrival the countertop comes up from below the fold and settles under the
@@ -94,11 +101,7 @@ export function HeroDriver() {
     let serving = 42;
     const rankOf = (i: number) => (i - head + N) % N; // 0 = next to cross
     const slotOf = (i: number) => (head - 1 - i + N) % N; // 0 = newest record
-    const geo = () => {
-      const h = slips[0].offsetHeight;
-      const g = px(getComputedStyle(hero).getPropertyValue('--lane-gap'));
-      return { h, g, step: h + g };
-    };
+    const geo = () => cachedGeo;
     const frontY = (r: number, step: number) => -(r + 1) * step;
     const backY = (s: number, step: number, g: number) => g + s * step;
     const shownFront = () => (phone ? 1 : 2);

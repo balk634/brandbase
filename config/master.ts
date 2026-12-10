@@ -54,7 +54,6 @@ export const masterConfig = {
   // X. ANALYTICS & TRACKING
   // ==========================================
   analytics: {
-    googleAnalyticsId: "G-3F7BQR32LK",
     microsoftClarityId: "w7u3ctuvjz",
   },
 

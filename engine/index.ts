@@ -47,14 +47,14 @@ export function syncFlags() {
   h.toggle('motion', !prefersReducedMotion());
 }
 
-function initPage() {
+function initPage(fromTransition = false) {
   syncFlags();
   ctx = gsap.context(() => {
     intro = initReveals(document);
   });
   ready = true;
   pageFns.forEach(runPageFn);
-  requestAnimationFrame(() => ScrollTrigger.refresh());
+  if (fromTransition) requestAnimationFrame(() => ScrollTrigger.refresh());
 }
 
 /** First load. `setup` runs once on the client before the first page: register
@@ -63,10 +63,16 @@ export async function boot(setup?: () => void) {
   if (booted) return;
   booted = true;
   syncFlags();
-  initScroll();
   setup?.();
-  stopScroll();
   initPage();
+  setTimeout(() => {
+    initScroll();
+    if (!ready) return;
+    const loader = document.getElementById('loader');
+    if (loader && !loader.hidden && !document.documentElement.classList.contains('is-loaded')) {
+      stopScroll();
+    }
+  }, 0);
   await runLoader();
   startScroll();
   intro?.play();
@@ -82,6 +88,8 @@ export async function leave() {
 export function cleanup() {
   if (!ready) return;
   ready = false;
+  intro?.kill();
+  intro = null;
   cleanups.splice(0).forEach((c) => c());
   ctx?.revert();
   ctx = null;
@@ -92,7 +100,7 @@ export async function enter({ transition = true, scrollTop = true } = {}) {
   if (!booted) return;
   cleanup();
   if (scrollTop) resetScroll();
-  initPage();
+  initPage(true);
   if (transition) await playEnter();
   startScroll();
   intro?.play();
