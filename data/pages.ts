@@ -94,7 +94,7 @@ export const clinic: SystemPage = {
   },
   hero: {
     where: 'Clinic system',
-    crumb: [{ label: 'Home', href: '/' }, { label: 'Back office' }, { label: 'Clinic system' }],
+    crumb: [{ label: 'Home', href: '/' }, { label: 'Systems' }, { label: 'Clinic system' }],
     title: 'The front desk, without the register.',
     intro:
       'MedBase runs the clinic from one place: the live queue, visit records, bills, medicine stock and WhatsApp messages. Made for general, dental and skin clinics, and fitted to how yours already works.',
@@ -253,7 +253,7 @@ export const restaurant: SystemPage = {
   },
   hero: {
     where: 'Restaurant system',
-    crumb: [{ label: 'Home', href: '/' }, { label: 'Back office' }, { label: 'Restaurant system' }],
+    crumb: [{ label: 'Home', href: '/' }, { label: 'Systems' }, { label: 'Restaurant system' }],
     title: 'The kitchen, without the paper slips.',
     intro:
       'Foodbase puts table bookings, your own delivery and pickup orders, the kitchen screen and dine-in billing in one place. No commission on orders, and the floor and the pass read from the same board.',
@@ -426,7 +426,7 @@ export const customSystems: SystemPage = {
   },
   hero: {
     where: 'Custom systems',
-    crumb: [{ label: 'Home', href: '/' }, { label: 'Back office' }, { label: 'Custom systems' }],
+    crumb: [{ label: 'Home', href: '/' }, { label: 'Systems' }, { label: 'Custom systems' }],
     title: 'Your way of working, made into software.',
     intro:
       'Approvals, dispatch, inventory, admissions: if your team runs it on spreadsheets, WhatsApp groups and memory, we build it into one system. Designed from a blank page around how you already work, and the code and data are yours.',
@@ -577,7 +577,7 @@ export const staticSites: SystemPage = {
   },
   hero: {
     where: 'Static websites',
-    crumb: [{ label: 'Home', href: '/' }, { label: 'Front of house' }, { label: 'Static websites' }],
+    crumb: [{ label: 'Home', href: '/' }, { label: 'Websites' }, { label: 'Static websites' }],
     title: 'A fast website, without the upfront bill.',
     intro:
       'A custom-designed static website on a monthly or annual plan. We design it, host it, set up your local search signals and update it whenever you send a change.',
@@ -754,7 +754,7 @@ export const customWeb: SystemPage = {
   },
   hero: {
     where: 'Custom web design',
-    crumb: [{ label: 'Home', href: '/' }, { label: 'Front of house' }, { label: 'Custom web design' }],
+    crumb: [{ label: 'Home', href: '/' }, { label: 'Websites' }, { label: 'Custom web design' }],
     title: 'Custom sites wired to how you work.',
     intro:
       'Custom Next.js websites designed from scratch with built-in appointment booking, dynamic CMS pages, lead capture and structured search schema.',
@@ -901,7 +901,7 @@ export const ecommerce: SystemPage = {
   },
   hero: {
     where: 'eCommerce',
-    crumb: [{ label: 'Home', href: '/' }, { label: 'Front of house' }, { label: 'eCommerce' }],
+    crumb: [{ label: 'Home', href: '/' }, { label: 'Websites' }, { label: 'eCommerce' }],
     title: 'Online stores built to finish checkout.',
     intro:
       'Custom Shopify, WooCommerce or headless Next.js stores with clean product pages, gateway checkout, live inventory sync and automated shipping labels.',
@@ -1073,7 +1073,7 @@ export const brand: SystemPage = {
   },
   hero: {
     where: 'Brand management',
-    crumb: [{ label: 'Home', href: '/' }, { label: 'Front of house' }, { label: 'Brand management' }],
+    crumb: [{ label: 'Home', href: '/' }, { label: 'Websites' }, { label: 'Brand management' }],
     title: 'Your brand looked after, every month.',
     intro:
       'We build your visual kit in Figma, turn raw phone clips into edited reels, publish pre-approved monthly calendars and route customer DMs to your desk.',

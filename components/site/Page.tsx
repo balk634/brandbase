@@ -8,8 +8,8 @@ const two = (n: number) => String(n).padStart(2, '0');
 
 /**
  * The inner-page header: the homepage counter, made small and still.
- * Above the countertop (front of house, light): crumbs, the h1 and a slip with what someone says.
- * Below it (back office, blue): the intro, the buttons and the pink carbon copy of that slip.
+ * Above the countertop (light): crumbs, the h1 and a slip with what someone says.
+ * Below it (blue): the intro, the buttons and the pink carbon copy of that slip.
  * Motion (PagesDriver): the title rises with the page intro, the slip drops onto the counter,
  * then the carbon copy slides out from under it.
  */
@@ -37,10 +37,6 @@ export function PageHero({ hero, id }: { hero: PageHeroData; id?: string }) {
       </div>
 
       <div className="ph__counter counter" aria-hidden="true">
-        <p className="counter__sides label">
-          <span><i className="tri tri--up" />Front of house</span>
-          <span><i className="tri tri--down" />Back office</span>
-        </p>
         <p className="counter__token label">
           <span><span className="t-full">{hero.token.label} </span><b>{hero.token.value}</b></span>
         </p>
