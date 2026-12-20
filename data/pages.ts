@@ -518,13 +518,16 @@ export const customSystems: SystemPage = {
     },
   },
   demo: {
-    title: 'One we built: DealPulse.',
+    title: 'Two we built.',
     intro:
-      'A deal tracker for teams running mergers and acquisitions. Every deal moves through five gates, the numbers sit beside their source files, and an assistant answers questions about any deal.',
+      'Hiring Board, for a recruitment firm: an assistant drafts messages to candidates, and a recruiter approves each one before it goes out. DealPulse, for teams running mergers and acquisitions: every deal moves through five gates, with an assistant that answers questions about any deal.',
     href: '/contact',
     cta: 'Tell us what you run',
     host: 'A custom system',
-    screens: dealPulseScreens,
+    screens: [
+      { src: '/custom/hiring-board.png', alt: 'Hiring Board, a custom recruiting system: hiring progress for a role, a chart comparing recruiters, and the candidate messages waiting for approval', width: 1826, height: 952, caption: 'Hiring Board / Overview', name: 'Hiring Board' },
+      ...dealPulseScreens,
+    ],
   },
   fit: {
     title: 'Who it’s for.',
