@@ -13,8 +13,8 @@ export const NAVIGATION = [
       name: "Management Solutions",
       href: "#",
       subItems: [
-        { name: "Clinic Management System", href: "/management-solutions/health" },
-        { name: "Restaurant Management System", href: "/management-solutions/food-hospitality" }
+        { name: "Clinic Management System", href: "/medbase" },
+        { name: "Restaurant Management System", href: "/foodbase" }
       ]
     },
     { name: "Our Work", href: "/our-work" },
@@ -34,8 +34,8 @@ export const FOOTER_COLUMNS = [
     {
       title: "Management Solutions",
       links: [
-        { name: "Clinic Management System", href: "/management-solutions/health" },
-        { name: "Restaurant Management System", href: "/management-solutions/food-hospitality" },
+        { name: "Clinic Management System", href: "/medbase" },
+        { name: "Restaurant Management System", href: "/foodbase" },
       ]
     },
     {

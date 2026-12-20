@@ -1,12 +1,18 @@
 import { Container } from "@/components/ui/Container";
 import PitchDecksWrapper from '@/components/sections/PitchDecksWrapper';
-import { buildPageMetadata } from "@/lib/seoMetadata";
+import { buildSiteMetadata } from "@/lib/seoMetadata";
 
-export const metadata = buildPageMetadata({
+export const metadata = buildSiteMetadata({
     title: "Investor Pitch Deck Design | BrandBase",
     description:
         "Narrative-driven pitch deck design services for startups and growth companies seeking institutional capital.",
     path: "/pitchdecks",
+    keywords: [
+        "investor pitch deck design",
+        "startup pitch deck agency india",
+        "fundraising presentation design",
+        "brandbase pitch decks",
+    ],
 });
 
 export default function PitchDecksPage() {

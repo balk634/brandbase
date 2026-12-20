@@ -86,7 +86,7 @@ const restaurantSystem = systems.items.find((s) => s.id === 'restaurant')!;
 // ---------- Clinic system (reference page for every system page) ----------
 
 export const clinic: SystemPage = {
-  path: '/management-solutions/health',
+  path: '/medbase',
   meta: {
     title: 'MedBase clinic software: queue, records and billing | BrandBase',
     description:
@@ -103,7 +103,7 @@ export const clinic: SystemPage = {
     token: { label: 'Now serving', value: '014' },
     ctas: [
       { label: 'Book a call', href: '/contact', arrow: '→' },
-      { label: 'View demo', href: 'https://clinic.brandbase.in', arrow: '↗' },
+      { label: 'View demo', href: 'https://medbase.brandbase.in', arrow: '↗' },
       { label: 'Follow one visit', href: '#day', arrow: '↓' },
     ],
   },
@@ -192,8 +192,8 @@ export const clinic: SystemPage = {
   demo: {
     title: 'Open it and look around.',
     intro: 'A sample clinic, set up the way yours would be. Move a patient through the queue, open a record, raise a bill.',
-    href: 'https://clinic.brandbase.in',
-    host: 'clinic.brandbase.in',
+    href: 'https://medbase.brandbase.in',
+    host: 'medbase.brandbase.in',
     screens: [
       { ...clinicSystem.screen, name: 'Live queue' },
       { src: '/medbase/patient-records.png', alt: 'MedBase patient record with past visits and prescriptions', width: 1381, height: 762, caption: 'MedBase / Visit records', name: 'Visit records', placeholder: true },
@@ -232,20 +232,20 @@ export const clinic: SystemPage = {
     title: 'Clinic questions.',
     note: 'Something else? Call us and ask the people who’ll build it.',
     items: [
-      { q: 'Can I try it before we talk?', a: 'Yes. Open the demo at clinic.brandbase.in and move a few patients through a sample clinic. Then call us with what yours does differently.' },
+      { q: 'Can I try it before we talk?', a: 'Yes. Open the demo at medbase.brandbase.in and move a few patients through a sample clinic. Then call us with what yours does differently.' },
       { q: 'Can you move our patient list over from Excel?', a: 'Yes. Send us the sheet. We clean it up and bring your patients and their past visits into MedBase before you go live.' },
       { q: 'Can patients use it themselves?', a: 'Yes. Each patient gets a link or a QR on their receipt. They see their visits and prescriptions, pay dues and book or move appointments, in English, Hindi or Marathi. No password to remember.' },
       { q: 'Do you charge per doctor or per login?', a: 'No. You pay for the build, then a flat fee for hosting and WhatsApp messages. Add a doctor and the bill stays the same.' },
       { q: 'Is patient data safe?', a: 'Your records sit in their own encrypted database, backed up every day. Each staff member sees only what you allow, and every change is logged with who made it.' },
     ],
   },
-  next: { label: 'Next counter', name: 'Restaurants and cafés', href: '/management-solutions/food-hospitality' },
+  next: { label: 'Next counter', name: 'Restaurants and cafés', href: '/foodbase' },
 };
 
 // ---------- Restaurant system ----------
 
 export const restaurant: SystemPage = {
-  path: '/management-solutions/food-hospitality',
+  path: '/foodbase',
   meta: {
     title: 'Foodbase restaurant POS, bookings and kitchen screen | BrandBase',
     description:
@@ -263,7 +263,7 @@ export const restaurant: SystemPage = {
     variant: 'flipped',
     ctas: [
       { label: 'Book a call', href: '/contact', arrow: '→' },
-      { label: 'View demo', href: 'https://table.brandbase.in', arrow: '↗' },
+      { label: 'View demo', href: 'https://foodbase.brandbase.in', arrow: '↗' },
       { label: 'Follow one night', href: '#day', arrow: '↓' },
     ],
   },
@@ -352,8 +352,8 @@ export const restaurant: SystemPage = {
   demo: {
     title: 'Open it and look around.',
     intro: 'A sample restaurant with a full menu and a busy floor. Open a table, send an order to the kitchen, check the night’s numbers.',
-    href: 'https://table.brandbase.in',
-    host: 'table.brandbase.in',
+    href: 'https://foodbase.brandbase.in',
+    host: 'foodbase.brandbase.in',
     screens: [
       { ...restaurantSystem.screen, name: 'POS and tables' },
       { src: '/foodbase/kitchen-display.png', alt: 'Foodbase kitchen display: tickets in prep with each dish, notes and timers', width: 1381, height: 762, caption: 'Foodbase / Kitchen display', name: 'Kitchen display' },
@@ -395,7 +395,7 @@ export const restaurant: SystemPage = {
     title: 'Restaurant questions.',
     note: 'Running a busy service? Call us and ask how we set up your pass.',
     items: [
-      { q: 'Can I try it before we talk?', a: 'Yes. Open the demo at table.brandbase.in, take an order at a table and watch it reach the kitchen screen.' },
+      { q: 'Can I try it before we talk?', a: 'Yes. Open the demo at foodbase.brandbase.in, take an order at a table and watch it reach the kitchen screen.' },
       { q: 'Do you take a cut of online orders?', a: 'No. Customers order from your own menu and pay through Razorpay or on delivery. There is no commission per order.' },
       { q: 'Can guests change a booking?', a: 'Yes. Every booking email carries a link to check, move or cancel it. No account or password needed.' },
       { q: 'Do we need specific POS hardware?', a: 'No. Foodbase runs on any tablet, laptop or phone. You don’t need to buy POS terminals.' },

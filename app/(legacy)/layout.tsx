@@ -54,9 +54,6 @@ export const metadata: Metadata = {
     description: masterConfig.metadata.description,
     images: masterConfig.metadata.openGraph.images?.[0]?.url,
   },
-  alternates: {
-    canonical: masterConfig.metadata.baseUrl,
-  },
 };
 
 export const viewport: Viewport = {
@@ -118,7 +115,6 @@ export default function RootLayout({
       >
         <script dangerouslySetInnerHTML={{ __html: curtainIn }} />
         {/* Pre-flight connection signals for 3rd party origins */}
-        <link rel="alternate" hrefLang="en-IN" href="https://brandbase.in/" />
         <link rel="dns-prefetch" href="https://app.cal.com" />
         <link rel="preconnect" href="https://static.cloudflareinsights.com" crossOrigin="anonymous" />
         {/* Analytics preconnect - establishes early connection without blocking */}

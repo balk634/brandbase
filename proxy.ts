@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
+import { prefersMarkdown } from "@/lib/agentMarkdown";
 
 const LINK_HEADER =
   '</.well-known/api-catalog>; rel="api-catalog", </llms.txt>; rel="describedby"; type="text/markdown", </llms-full.txt>; rel="alternate"; type="text/markdown"';
@@ -7,8 +8,8 @@ const LINK_HEADER =
 export function proxy(request: NextRequest) {
   const acceptHeader = request.headers.get("accept") || "";
 
-  // 1. Content negotiation: if an AI agent requests markdown, rewrite internally to markdown generator
-  if (acceptHeader.includes("text/markdown")) {
+  // 1. Content negotiation: only rewrite to markdown when the client explicitly prefers it over HTML
+  if (prefersMarkdown(acceptHeader)) {
     const url = request.nextUrl.clone();
     url.pathname = "/api/agent-markdown";
     url.searchParams.set("path", request.nextUrl.pathname);
@@ -26,8 +27,10 @@ export function proxy(request: NextRequest) {
     return response;
   }
 
-  // 2. Default browser traffic: serve standard HTML with discovery Link headers
+  // 2. Default browser/crawler traffic: serve standard HTML with discovery Link headers
+  // Always include Vary: Accept so shared CDNs never serve cached markdown to HTML clients.
   const response = NextResponse.next();
+  response.headers.set("Vary", "Accept");
   response.headers.set("Link", LINK_HEADER);
   return response;
 }

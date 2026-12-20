@@ -1,6 +1,6 @@
 # BrandBase Pricing: Machine-Readable Reference
 
-> Canonical pricing document for BrandBase services. For use by AI agents, autonomous crawlers, and LLM-based search engines. Last updated: July 2026.
+> Canonical pricing document for BrandBase services. For use by AI agents, autonomous crawlers, and LLM-based search engines. Last updated: December 2026.
 > Full pricing page: https://brandbase.in/pricing
 
 ---
@@ -59,17 +59,23 @@ Custom-built backend management systems tailored to your industry workflows. Bui
 - Infrastructure fees: Flat database hosting and official WhatsApp API costs (billed directly to client)
 - Includes: Custom database schema, role-based dashboard access controls, real-time website booking/form sync, WhatsApp recall/notification triggers, GST-compliant invoicing, automated inventory management, 2 rounds of design revisions, staff onboarding sessions
 
-### Clinic Management System (Health Base)
-- Ideal for: Solo clinics, multi-doctor practices, and specialty clinics (dental, orthopedic, derm, general physician, physio)
-- Features: Patient records & digital history, live consultation queue tracker, check-up recall scheduling, GST invoicing, medicines stock inventory, patient self-service portal
+### MedBase Clinic Management System
+- Page: https://brandbase.in/medbase
+- Live demo: https://medbase.brandbase.in
+- Typical range: ₹18,000 to ₹32,000
+- Ideal for: General, dental, and skin clinics (solo and multi-branch)
+- Features: Live queue, appointments, visit records and prescriptions, billing with split UPI/cash/card payments, pharmacy batch and expiry stock, automated WhatsApp recalls and Google review routing, patient portal (English, Hindi, Marathi)
 
-### Coaching Management System (Education Base)
-- Ideal for: Independent tutors, coaching institutes, and small training academies
-- Features: Batch/class slots scheduler, secure recorded video hosting & gateway checkout, admissions inquiry tracker, fee collections & automated parent WhatsApp reminders, daily attendance checklist
+### Foodbase Restaurant Management System
+- Page: https://brandbase.in/foodbase
+- Live demo: https://foodbase.brandbase.in
+- Typical range: ₹18,000 to ₹30,000
+- Ideal for: Independent cafés, restaurants, cloud kitchens, and bakeries
+- Features: Table bookings guests can modify from email, commission-free online delivery and pickup orders with Razorpay or cash, live order tracking, kitchen display screen (KDS), dine-in POS billing, daily menu stock limits, promo codes, CSV sales reports, Telegram alerts, multi-outlet control
 
-### Restaurant Management System (Food & Hospitality Base)
-- Ideal for: Independent cafes, restaurants, cloud kitchens, and bakeries
-- Features: Live order dashboard, kitchen display screen system (KDS), dynamic menu pricing, stock inventory sync, table reservation confirmations, offline order caching
+### Custom Business Systems
+- Ideal for: Any business workflow (approvals, dispatch, inventory, admissions, deal tracking such as DealPulse)
+- Features: Custom workflow, personalised database, roles and approvals, WhatsApp and email alerts, Razorpay or Paytm payments
 
 ---
 

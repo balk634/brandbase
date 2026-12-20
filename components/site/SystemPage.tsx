@@ -19,8 +19,8 @@ const two = (n: number) => String(n).padStart(2, '0');
 export function SystemPage({ data }: { data: Data }) {
   const baseUrl = site.url.replace(/\/+$/, '');
   const pageUrl = `${baseUrl}${data.path}`;
-  const isClinic = data.path === '/management-solutions/health';
-  const isRestaurant = data.path === '/management-solutions/food-hospitality';
+  const isClinic = data.path === '/medbase';
+  const isRestaurant = data.path === '/foodbase';
 
   const offerItems =
     data.modules.planOptions?.map((p) => ({
@@ -72,7 +72,7 @@ export function SystemPage({ data }: { data: Data }) {
         applicationSubCategory: 'Clinic Management Software',
         operatingSystem: 'Web, Android, iOS',
         url: pageUrl,
-        sameAs: 'https://clinic.brandbase.in',
+        sameAs: 'https://medbase.brandbase.in',
         description: data.meta.description,
         featureList: data.modules.items.map((m) => `${m.name}: ${m.line}`),
         screenshot: `${baseUrl}${data.modules.screen.src}`,
@@ -98,7 +98,7 @@ export function SystemPage({ data }: { data: Data }) {
           applicationSubCategory: 'Restaurant Management & POS Software',
           operatingSystem: 'Web',
           url: pageUrl,
-          sameAs: 'https://table.brandbase.in',
+          sameAs: 'https://foodbase.brandbase.in',
           description: data.meta.description,
           featureList: data.modules.items.map((m) => `${m.name}: ${m.line}`),
           screenshot: `${baseUrl}${data.modules.screen.src}`,

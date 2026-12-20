@@ -304,6 +304,37 @@ export type MarkdownResolution = {
   noIndex: boolean;
 };
 
+/**
+ * Returns true only when the Accept header explicitly prefers text/markdown
+ * over text/html, so broad crawler Accept headers always receive canonical HTML.
+ */
+export function prefersMarkdown(acceptHeader: string): boolean {
+  if (!acceptHeader) return false;
+  const lower = acceptHeader.toLowerCase();
+  if (!lower.includes("text/markdown")) return false;
+
+  let mdQuality = 0;
+  let htmlQuality = 0;
+
+  for (const part of lower.split(",")) {
+    const segments = part.split(";").map((s) => s.trim());
+    const mediaType = segments[0];
+    let q = 1;
+    for (const param of segments.slice(1)) {
+      if (param.startsWith("q=")) {
+        const parsed = Number.parseFloat(param.slice(2));
+        if (!Number.isNaN(parsed)) q = parsed;
+      }
+    }
+    if (mediaType === "text/markdown" && q > mdQuality) mdQuality = q;
+    if ((mediaType === "text/html" || mediaType === "application/xhtml+xml") && q > htmlQuality) {
+      htmlQuality = q;
+    }
+  }
+
+  return mdQuality > 0 && mdQuality > htmlQuality;
+}
+
 export function resolveRouteMarkdown(rawPath: string): MarkdownResolution {
   const targetPath = rawPath.toLowerCase().replace(/\/+$/, "") || "/";
 
@@ -328,6 +359,26 @@ export function resolveRouteMarkdown(rawPath: string): MarkdownResolution {
       return { markdown: renderAboutMarkdown(), found: true, noIndex: false };
     case "/contact":
       return { markdown: renderContactMarkdown(), found: true, noIndex: false };
+    case "/pitchdecks":
+      return {
+        markdown: [
+          "# Investor Pitch Deck Design",
+          "",
+          `> Canonical URL: ${site.url}/pitchdecks`,
+          "> Summary: Narrative-driven pitch deck design services for startups and growth companies seeking institutional capital.",
+          "",
+          "A curated gallery of narrative-driven presentations designed by BrandBase to communicate complex business models, secure institutional capital, and command the room.",
+          "",
+          "## Contact BrandBase",
+          "",
+          `- Book a call: ${site.url}/contact`,
+          `- Email: ${site.email}`,
+          `- Phone: ${site.phone}`,
+          `- Location: ${site.city}, India`,
+        ].join("\n"),
+        found: true,
+        noIndex: false,
+      };
     case "/legal-notice":
       return {
         markdown: `# ${legalMeta.legalNotice.hero.title}\n\n> Canonical URL: ${site.url}/legal-notice\n\n${legalMeta.legalNotice.hero.intro}\n\n- Trade Name: BrandBase (Sole Proprietorship, India)\n- GSTIN: 10DHEPB0541R1ZN\n- Location: Mumbai, Maharashtra, India\n- Email: ${site.email}\n- Phone: ${site.phone}`,
@@ -398,7 +449,7 @@ export function buildFullLlmsCompendium(): string {
   return [
     "# BrandBase: Full Canonical AI Context",
     "",
-    `> Complete machine-readable reference for ${site.url}. Last updated: 2026-12-10.`,
+    `> Complete machine-readable reference for ${site.url}. Last updated: 2026-12-20.`,
     `> Concise index: ${site.url}/llms.txt`,
     "",
     "---",

@@ -72,7 +72,10 @@ const nextConfig = {
       // The blog, education system and standalone process page are retired: old links land on the homepage.
       { source: "/blog", destination: "/", permanent: true },
       { source: "/blog/:slug*", destination: "/", permanent: true },
+      { source: "/management-solutions/health", destination: "/medbase", permanent: true },
+      { source: "/management-solutions/food-hospitality", destination: "/foodbase", permanent: true },
       { source: "/management-solutions/education", destination: "/", permanent: true },
+      { source: "/management-solutions", destination: "/", permanent: true },
       { source: "/process", destination: "/#process", permanent: true },
       {
         source: "/:path*",
@@ -116,8 +119,23 @@ const nextConfig = {
         permanent: true,
       },
       {
+        source: "/operating-systems/health",
+        destination: "/medbase",
+        permanent: true,
+      },
+      {
+        source: "/operating-systems/food-hospitality",
+        destination: "/foodbase",
+        permanent: true,
+      },
+      {
+        source: "/operating-systems/education",
+        destination: "/",
+        permanent: true,
+      },
+      {
         source: "/operating-systems/:slug*",
-        destination: "/management-solutions/:slug*",
+        destination: "/",
         permanent: true,
       },
       {
@@ -167,6 +185,78 @@ const nextConfig = {
 
     return [
       ...staticAssetHeaders,
+      {
+        source: "/api/:path*",
+        headers: [
+          {
+            key: "X-Robots-Tag",
+            value: "noindex, nofollow",
+          },
+        ],
+      },
+      {
+        source: "/.well-known/:path*",
+        headers: [
+          {
+            key: "X-Robots-Tag",
+            value: "noindex, nofollow",
+          },
+        ],
+      },
+      {
+        source: "/pricing",
+        headers: [
+          {
+            key: "X-Robots-Tag",
+            value: "noindex, follow",
+          },
+        ],
+      },
+      {
+        source: "/pricing.md",
+        headers: [
+          {
+            key: "X-Robots-Tag",
+            value: "noindex, nofollow",
+          },
+        ],
+      },
+      {
+        source: "/calc",
+        headers: [
+          {
+            key: "X-Robots-Tag",
+            value: "noindex, nofollow",
+          },
+        ],
+      },
+      {
+        source: "/llms.txt",
+        headers: [
+          {
+            key: "X-Robots-Tag",
+            value: "noindex, follow",
+          },
+        ],
+      },
+      {
+        source: "/llms-full.txt",
+        headers: [
+          {
+            key: "X-Robots-Tag",
+            value: "noindex, follow",
+          },
+        ],
+      },
+      {
+        source: "/humans.txt",
+        headers: [
+          {
+            key: "X-Robots-Tag",
+            value: "noindex, nofollow",
+          },
+        ],
+      },
       {
         source: "/.well-known/api-catalog",
         headers: [

@@ -3,7 +3,8 @@ import assert from "node:assert";
 import fs from "node:fs";
 import path from "node:path";
 import { buildSiteMetadata, NON_INDEXABLE_ROUTES } from "@/lib/seoMetadata";
-import { resolveRouteMarkdown } from "@/lib/agentMarkdown";
+import { prefersMarkdown, resolveRouteMarkdown } from "@/lib/agentMarkdown";
+import { GET as getRobotsTxt } from "@/app/robots.txt/route";
 import { buildBreadcrumbNodes } from "@/components/seo/PageSchema";
 import { site } from "@/data/site";
 
@@ -11,7 +12,7 @@ test("buildSiteMetadata - complete OG, Twitter, canonical, and AI markdown alter
   const meta = buildSiteMetadata({
     title: "MedBase clinic software: queue, records and billing | BrandBase",
     description: "MedBase runs a general, dental or skin clinic from one place.",
-    path: "/management-solutions/health",
+    path: "/medbase",
     keywords: ["medbase", "clinic software"],
   });
 
@@ -20,18 +21,18 @@ test("buildSiteMetadata - complete OG, Twitter, canonical, and AI markdown alter
   });
   assert.strictEqual(
     meta.alternates?.canonical,
-    `${site.url}/management-solutions/health`
+    `${site.url}/medbase`
   );
   assert.strictEqual(
     (meta.alternates?.types as Record<string, string>)?.["text/markdown"],
-    `${site.url}/api/agent-markdown?path=%2Fmanagement-solutions%2Fhealth`
+    `${site.url}/api/agent-markdown?path=%2Fmedbase`
   );
 
   const og = meta.openGraph as Record<string, unknown>;
   assert.strictEqual(og.type, "website");
   assert.strictEqual(og.locale, "en_IN");
   assert.strictEqual(og.siteName, site.name);
-  assert.strictEqual(og.url, `${site.url}/management-solutions/health`);
+  assert.strictEqual(og.url, `${site.url}/medbase`);
 
   const tw = meta.twitter as Record<string, unknown>;
   assert.strictEqual(tw.card, "summary_large_image");
@@ -55,7 +56,7 @@ test("buildSiteMetadata - respects NON_INDEXABLE_ROUTES", () => {
 });
 
 test("buildBreadcrumbNodes - filters non-linked group labels and builds valid BreadcrumbList", () => {
-  const node = buildBreadcrumbNodes("/management-solutions/health", "Clinic system", [
+  const node = buildBreadcrumbNodes("/medbase", "Clinic system", [
     { label: "Home", href: "/" },
     { label: "Back office" },
     { label: "Clinic system" },
@@ -67,15 +68,15 @@ test("buildBreadcrumbNodes - filters non-linked group labels and builds valid Br
   assert.strictEqual(node.itemListElement[0].item, site.url);
   assert.strictEqual(
     node.itemListElement[1].item,
-    `${site.url}/management-solutions/health`
+    `${site.url}/medbase`
   );
 });
 
 test("resolveRouteMarkdown - returns page-specific markdown for every indexable route", () => {
   const routes = [
     "/",
-    "/management-solutions/health",
-    "/management-solutions/food-hospitality",
+    "/medbase",
+    "/foodbase",
     "/website-solutions/premium-static-websites",
     "/website-solutions/custom-web-design",
     "/website-solutions/ecommerce-development",
@@ -83,6 +84,7 @@ test("resolveRouteMarkdown - returns page-specific markdown for every indexable 
     "/our-work",
     "/about",
     "/contact",
+    "/pitchdecks",
   ];
 
   for (const route of routes) {
@@ -113,7 +115,41 @@ test("AI discovery files exist and exclude retired URLs", () => {
 
   assert.strictEqual(llms, wellKnownLlms, "llms.txt and .well-known/llms.txt must match");
   assert.ok(llmsFull.length > 10000, "llms-full.txt should be comprehensive");
-  for (const retired of ["/management-solutions/education", "/blog", "/process"]) {
-    assert.ok(!llms.includes(retired), `llms.txt must not reference retired ${retired}`);
+  for (const retired of [
+    "/management-solutions/education",
+    "/management-solutions/health",
+    "/management-solutions/food-hospitality",
+    "clinic.brandbase.in",
+    "table.brandbase.in",
+    "/blog",
+    "/process",
+  ]) {
+    assert.ok(!llms.includes(retired), `llms.txt must not reference old/retired ${retired}`);
+    assert.ok(!llmsFull.includes(retired), `llms-full.txt must not reference old/retired ${retired}`);
   }
+  for (const current of ["/medbase", "/foodbase", "medbase.brandbase.in", "foodbase.brandbase.in"]) {
+    assert.ok(llms.includes(current), `llms.txt must include ${current}`);
+    assert.ok(llmsFull.includes(current), `llms-full.txt must include ${current}`);
+  }
+});
+
+test("robots.txt disallows pricing/calc and omits non-standard directives", async () => {
+  const res = getRobotsTxt();
+  const body = await res.text();
+
+  assert.strictEqual(res.status, 200);
+  assert.ok(body.includes(`Sitemap: ${site.url}/sitemap.xml`));
+  assert.ok(body.includes("User-agent: CCBot\nDisallow: /"));
+  assert.ok(body.includes("Disallow: /pricing"), "Must disallow /pricing in robots.txt");
+  assert.ok(body.includes("Disallow: /calc"), "Must disallow /calc in robots.txt");
+  assert.ok(!body.includes("Content-Signal:"), "Must not emit unknown Content-Signal directive in robots.txt");
+});
+
+test("prefersMarkdown - negotiates strictly when markdown outranks HTML", () => {
+  assert.strictEqual(prefersMarkdown("text/markdown"), true);
+  assert.strictEqual(prefersMarkdown("text/markdown;q=1.0, text/html;q=0.5"), true);
+  assert.strictEqual(prefersMarkdown("text/html, application/xhtml+xml, text/markdown;q=0.1"), false);
+  assert.strictEqual(prefersMarkdown("text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"), false);
+  assert.strictEqual(prefersMarkdown("*/*"), false);
+  assert.strictEqual(prefersMarkdown(""), false);
 });

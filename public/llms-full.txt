@@ -1,6 +1,6 @@
 # BrandBase: Full Canonical AI Context
 
-> Complete machine-readable reference for https://brandbase.in. Last updated: 2026-12-10.
+> Complete machine-readable reference for https://brandbase.in. Last updated: 2026-12-20.
 > Concise index: https://brandbase.in/llms.txt
 
 ---
@@ -36,8 +36,8 @@ Every business runs its own way, so we build around yours. Clinics and restauran
 - **What it is**: MedBase, our own system for general, dental and skin clinics. The live queue, visit records, bills, medicine stock and a patient app, all in one place.
 - **What it fixes**: No paper registers, retyped bills or lost case files. Receipts, prescriptions and recalls go out on WhatsApp by themselves, and happy patients are sent to Google.
 - **Modules**: Live queue, Appointments, Visit records, Billing and accounts, Pharmacy stock, WhatsApp and reviews, Patient app
-- **Page**: https://brandbase.in/management-solutions/health
-- **Live Demo**: https://clinic.brandbase.in
+- **Page**: https://brandbase.in/medbase
+- **Live Demo**: https://medbase.brandbase.in
 
 ### Restaurants and cafés
 
@@ -45,8 +45,8 @@ Every business runs its own way, so we build around yours. Clinics and restauran
 - **What it is**: Foodbase, our own restaurant system. Table bookings, delivery and pickup orders, the kitchen screen and dine-in billing in one place.
 - **What it fixes**: No commission on your own online orders, and no paper slips between the floor and the kitchen. Dishes sell out on their own, and every new order pings you on Telegram.
 - **Modules**: Table bookings, Online orders, Kitchen display, Dine-in billing, Menu and stock, Sales reports
-- **Page**: https://brandbase.in/management-solutions/food-hospitality
-- **Live Demo**: https://table.brandbase.in
+- **Page**: https://brandbase.in/foodbase
+- **Live Demo**: https://foodbase.brandbase.in
 
 ### Custom systems
 
@@ -131,12 +131,12 @@ Yes. That’s what custom systems are for. Tell us how your day runs and we’ll
 
 # The front desk, without the register.
 
-> Canonical URL: https://brandbase.in/management-solutions/health
+> Canonical URL: https://brandbase.in/medbase
 > Summary: MedBase runs a general, dental or skin clinic from one place: live queue, visit records, bills, medicine stock, WhatsApp recalls and a patient app.
 
 MedBase runs the clinic from one place: the live queue, visit records, bills, medicine stock and WhatsApp messages. Made for general, dental and skin clinics, and fitted to how yours already works.
 
-- **Live Demo**: [clinic.brandbase.in](https://clinic.brandbase.in)
+- **Live Demo**: [medbase.brandbase.in](https://medbase.brandbase.in)
 
 ## One patient, one morning. Nothing written twice.
 
@@ -221,7 +221,7 @@ Nine parts on one database. Start with the ones you need and switch on the rest 
 
 ### Can I try it before we talk?
 
-Yes. Open the demo at clinic.brandbase.in and move a few patients through a sample clinic. Then call us with what yours does differently.
+Yes. Open the demo at medbase.brandbase.in and move a few patients through a sample clinic. Then call us with what yours does differently.
 
 ### Can you move our patient list over from Excel?
 
@@ -250,12 +250,12 @@ Your records sit in their own encrypted database, backed up every day. Each staf
 
 # The kitchen, without the paper slips.
 
-> Canonical URL: https://brandbase.in/management-solutions/food-hospitality
+> Canonical URL: https://brandbase.in/foodbase
 > Summary: Foodbase runs table bookings, commission-free delivery and pickup orders, a kitchen screen, dine-in billing and sales reports from one place. Built in Mumbai.
 
 Foodbase puts table bookings, your own delivery and pickup orders, the kitchen screen and dine-in billing in one place. No commission on orders, and the floor and the pass read from the same board.
 
-- **Live Demo**: [table.brandbase.in](https://table.brandbase.in)
+- **Live Demo**: [foodbase.brandbase.in](https://foodbase.brandbase.in)
 
 ## One Saturday night at the pass.
 
@@ -337,7 +337,7 @@ Six parts on one database. It runs on any tablet, laptop or phone your floor alr
 
 ### Can I try it before we talk?
 
-Yes. Open the demo at table.brandbase.in, take an order at a table and watch it reach the kitchen screen.
+Yes. Open the demo at foodbase.brandbase.in, take an order at a table and watch it reach the kitchen screen.
 
 ### Do you take a cut of online orders?
 
@@ -841,8 +841,8 @@ Every site here is live and run by a real business. Open any of them on your pho
 
 Some of these businesses run on systems we built too. These are the screens their staff open every morning.
 
-- **Clinics**: MedBase live queue: patients waiting, with the doctor and at checkout ([View](https://brandbase.in/management-solutions/health))
-- **Restaurants and cafés**: Foodbase POS and tables: which tables are free, in the kitchen or served, with open bills ([View](https://brandbase.in/management-solutions/food-hospitality))
+- **Clinics**: MedBase live queue: patients waiting, with the doctor and at checkout ([View](https://brandbase.in/medbase))
+- **Restaurants and cafés**: Foodbase POS and tables: which tables are free, in the kitchen or served, with open bills ([View](https://brandbase.in/foodbase))
 - **Custom systems**: DealPulse, a custom deal tracker: the gates a deal has passed, what is left for the next one, and the key numbers ([View](https://brandbase.in/contact))
 
 ## Built from a blank page.
