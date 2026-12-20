@@ -3,6 +3,7 @@ import { site, work } from "@/data/site";
 import {
   brand,
   clinic,
+  customSystems,
   customWeb,
   ecommerce,
   restaurant,
@@ -59,6 +60,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
         restaurant.demo?.screens.map((s) => s.src) ?? [
           restaurant.modules.screen.src,
         ],
+    },
+    {
+      path: customSystems.path,
+      priority: 0.9,
+      changeFrequency: "weekly",
+      lastModified: SITE_LAST_MOD,
+      images: customSystems.demo?.screens.map((s) => s.src) ?? [
+        customSystems.modules.screen.src,
+      ],
     },
     {
       path: staticSites.path,

@@ -402,6 +402,167 @@ export const restaurant: SystemPage = {
       { q: 'We run more than one outlet. Does that work?', a: 'Yes. Each outlet gets its own data and logins, and you see all of them from one dashboard.' },
     ],
   },
+  next: { label: 'Next counter', name: 'Custom systems', href: '/custom-systems' },
+};
+
+// ---------- Custom systems ----------
+
+const customSystem = systems.items.find((s) => s.id === 'custom')!;
+
+/** DealPulse, a custom system we built. Shown on the custom systems page and on Our work. */
+const dealPulseScreens: NonNullable<SystemPage['demo']>['screens'] = [
+  { ...customSystem.screen, name: 'One deal' },
+  { src: '/custom/board.png', alt: 'DealPulse board: deals sorted by gate, from pre-deal to post-M&A', width: 1378, height: 766, caption: 'DealPulse / My deals', name: 'All deals' },
+  { src: '/custom/conversation.png', alt: 'DealPulse conversation log with the assistant answering a question about a warning', width: 1381, height: 762, caption: 'DealPulse / Conversation', name: 'Conversation' },
+  { src: '/custom/assistant.png', alt: 'DealPulse direct messages, where the assistant answers the CFO', width: 1382, height: 763, caption: 'DealPulse / Assistant', name: 'Assistant' },
+];
+
+export const customSystems: SystemPage = {
+  path: '/custom-systems',
+  meta: {
+    title: 'Custom business software, built around your workflow | BrandBase',
+    description:
+      'Custom management systems for any business: approvals, dispatch, inventory or admissions, built around how your team works. From ₹15,000, no per-user fees.',
+  },
+  hero: {
+    where: 'Custom systems',
+    crumb: [{ label: 'Home', href: '/' }, { label: 'Back office' }, { label: 'Custom systems' }],
+    title: 'Your way of working, made into software.',
+    intro:
+      'Approvals, dispatch, inventory, admissions: if your team runs it on spreadsheets, WhatsApp groups and memory, we build it into one system. Designed from a blank page around how you already work, and the code and data are yours.',
+    slip: { said: 'Who signed off the vendor bill?', kind: 'Owner', via: 'WhatsApp, 16:48' },
+    record: { kind: 'Approvals', row: ['Bill 0412', 'Signed off', 'Paid'] },
+    token: { label: 'Starts at', value: '₹15k' },
+    variant: 'pipeline',
+    stages: ['Request', 'Approval', 'Sign-off', 'Done'],
+    ctas: [
+      { label: 'Book a call', href: '/contact', arrow: '→' },
+      { label: 'Follow one request', href: '#day', arrow: '↓' },
+    ],
+  },
+  day: {
+    title: 'One vendor bill. Nobody chasing anybody.',
+    intro:
+      'An example of the kind of workflow we build: a supplier’s bill, from the moment it arrives to the day it is paid. Above the line is what people hear. Below it is what the system keeps.',
+    clockLabel: 'Bill stage',
+    where: 'One request',
+    variant: 'pipeline',
+    moments: [
+      {
+        time: '09:15',
+        clock: '09:15',
+        title: 'The bill arrives. It is logged, not forwarded.',
+        heard: { text: 'Got it. Your bill is logged as 0412 and has gone for approval.', by: 'Sent to the supplier, WhatsApp' },
+        record: { kind: 'Bills', row: ['Bill 0412', 'Received', 'Logged'] },
+      },
+      {
+        time: '09:16',
+        clock: '09:16',
+        title: 'It goes to the right person, by your rules.',
+        heard: { text: 'A vendor bill from Shah Packaging needs your approval. The order and delivery note are attached.', by: 'Sent to the manager, WhatsApp' },
+        record: { kind: 'Approvals', row: ['Bill 0412', 'Above limit', 'To manager'] },
+      },
+      {
+        time: '11:10',
+        clock: '11:10',
+        title: 'The manager approves from her phone, with the paperwork beside it.',
+        heard: { text: 'Approved. The quantities match the delivery note.', by: 'Noted on the bill by the manager' },
+        record: { kind: 'Sign-off', row: ['Bill 0412', 'Approved', 'Order matched'] },
+      },
+      {
+        time: '15:30',
+        clock: '15:30',
+        title: 'Accounts pays it. The supplier hears back without asking.',
+        heard: { text: 'Payment for bill 0412 has been made. The receipt is attached.', by: 'Sent to the supplier, email' },
+        record: { kind: 'Payments', row: ['Bill 0412', 'Paid', 'Receipt sent'] },
+      },
+      {
+        time: '16:48',
+        clock: '16:48',
+        title: 'The owner asks who signed it off. The answer is already there.',
+        heard: { text: 'Approved by the purchase manager at 11:10, paid by accounts at 15:30.', by: 'Shown on the bill’s history' },
+        record: { kind: 'Audit trail', row: ['Bill 0412', '3 steps', 'Closed'] },
+      },
+      {
+        time: 'Month end',
+        clock: '+1 mo',
+        title: 'The month’s report is ready before anyone asks for it.',
+        heard: { text: 'This month’s payables are ready. Two suppliers are past their credit days.', by: 'Sent to the owner, email' },
+        record: { kind: 'Reports', row: ['Payables', 'Month closed', 'Sent'] },
+      },
+    ],
+  },
+  modules: {
+    title: 'What we build in.',
+    intro: 'Every system is different, but these are the parts most of them share. We build only the ones your work needs.',
+    items: [
+      { name: 'Your workflow, step by step', line: 'The stages your work really moves through, with what has to be true before it can move on.', inside: ['Your own statuses', 'Checks at each step'] },
+      { name: 'Roles and approvals', line: 'Who can see, change and approve what. Requests go to the right person by your rules, such as amount or branch.', inside: ['Approval limits', 'Per-role access'] },
+      { name: 'Files and sign-offs', line: 'Bills, orders, contracts and photos sit beside the record they belong to, with who signed off and when.', inside: ['Documents attached', 'Signed history'] },
+      { name: 'WhatsApp and email alerts', line: 'People hear what is waiting on them, and customers or suppliers hear back, without anyone typing it.', inside: ['Automatic messages', 'Reminders when stuck'] },
+      { name: 'Payments', line: 'Collect or record payments through Razorpay or Paytm, with receipts sent on their own.', inside: ['Razorpay or Paytm', 'Receipts sent'] },
+      { name: 'Dashboard and reports', line: 'What is next, what is stuck and who has it, on any phone or laptop, with reports at the end of the month.', inside: ['Works on phones', 'Monthly reports'] },
+      { name: 'Your existing tools', line: 'We connect the tools you already use instead of making you leave them.', inside: ['Stack integrations', 'Data brought across'] },
+      { name: 'An assistant, if you want one', line: 'Like the one in DealPulse: ask a question about any record and get an answer from what the system holds.', inside: ['Answers in plain words', 'Only your data'] },
+    ],
+    screen: customSystem.screen,
+    fitted: {
+      title: 'Workflows we can build',
+      items: [
+        { name: 'Approvals', line: 'Bills, leave, purchases, sign-offs' },
+        { name: 'Dispatch', line: 'Orders, deliveries and field teams' },
+        { name: 'Inventory', line: 'Stock across stores and godowns' },
+        { name: 'Admissions', line: 'Enquiries through to enrolment' },
+      ],
+    },
+  },
+  demo: {
+    title: 'One we built: DealPulse.',
+    intro:
+      'A deal tracker for teams running mergers and acquisitions. Every deal moves through five gates, the numbers sit beside their source files, and an assistant answers questions about any deal.',
+    href: '/contact',
+    cta: 'Tell us what you run',
+    host: 'A custom system',
+    screens: dealPulseScreens,
+  },
+  fit: {
+    title: 'Who it’s for.',
+    yesTitle: 'Built for',
+    yes: [
+      'Teams running their work across spreadsheets, WhatsApp groups and email',
+      'Work with approvals, handovers or sign-offs that get lost',
+      'Businesses that MedBase and Foodbase don’t fit',
+      'Owners who want to see what is stuck without chasing anyone',
+    ],
+    noTitle: 'Not built for',
+    no: ['Teams happy with an off-the-shelf tool that already fits', 'A website with no back office behind it (see our websites)'],
+  },
+  steps: {
+    title: 'From spreadsheet to system.',
+    facts: [
+      { k: 'We reply', v: 'Within 24 hours' },
+      { k: 'Builds start at', v: '₹15,000' },
+      { k: 'Price', v: 'Fixed, before work starts' },
+      { k: 'Staff logins', v: 'No per-user fees' },
+    ],
+    items: [
+      { name: 'Map', line: 'We sit with the people who do the work and write down how it really moves: who asks, who checks, who approves, what gets lost.' },
+      { name: 'Design', line: 'We lay out the screens, statuses and roles around those steps, and you see them before anything is built.' },
+      { name: 'Build', line: 'We build the system, then wire in WhatsApp and email alerts, payments and the tools you already use.' },
+      { name: 'Hand over', line: 'We bring your spreadsheets across, train your team and include two rounds of changes once you are using it.' },
+    ],
+  },
+  faq: {
+    title: 'Custom system questions.',
+    note: 'Not sure if what you run can be a system? Call us and describe a normal day.',
+    items: [
+      { q: 'How much does a custom system cost?', a: 'Builds start at ₹15,000. The price depends on your workflow, the data it holds and what it connects to. After a 15 minute call we give you a fixed price before any work starts.' },
+      { q: 'Do you charge per user?', a: 'No. Add as many staff logins as you need. Hosting and support are a separate monthly fee.' },
+      { q: 'Who owns the system?', a: 'You do. The code and the data are yours.' },
+      { q: 'Can you bring our spreadsheets over?', a: 'Yes. Send us what you use today. We clean it up and bring it into the system before your team starts on it.' },
+      { q: 'What if our process changes later?', a: 'Two rounds of changes are included after hand over. After that we keep building with you as the business changes.' },
+    ],
+  },
   next: { label: 'Now step round to the front', name: 'Websites', href: '/website-solutions/premium-static-websites' },
 };
 
@@ -1103,15 +1264,10 @@ export const workPage = {
   custom: {
     title: 'Built from a blank page.',
     intro: 'DealPulse is a deal tracker we built this way, for teams running mergers and acquisitions. Every deal moves through five gates, the numbers sit beside their source files, and an assistant answers questions about any deal.',
-    href: '/contact',
-    cta: 'Tell us what you run',
+    href: '/custom-systems',
+    cta: 'See custom systems',
     host: 'A custom system',
-    screens: [
-      { ...systems.items.find((s) => s.id === 'custom')!.screen, name: 'One deal' },
-      { src: '/custom/board.png', alt: 'DealPulse board: deals sorted by gate, from pre-deal to post-M&A', width: 1378, height: 766, caption: 'DealPulse / My deals', name: 'All deals' },
-      { src: '/custom/conversation.png', alt: 'DealPulse conversation log with the assistant answering a question about a warning', width: 1381, height: 762, caption: 'DealPulse / Conversation', name: 'Conversation' },
-      { src: '/custom/assistant.png', alt: 'DealPulse direct messages, where the assistant answers the CFO', width: 1382, height: 763, caption: 'DealPulse / Assistant', name: 'Assistant' },
-    ],
+    screens: dealPulseScreens,
   } satisfies NonNullable<SystemPage['demo']>,
 };
 

@@ -16,6 +16,7 @@ import {
   brand,
   clinic,
   contactPage,
+  customSystems,
   customWeb,
   ecommerce,
   legalMeta,
@@ -345,6 +346,8 @@ export function resolveRouteMarkdown(rawPath: string): MarkdownResolution {
       return { markdown: renderSystemPageMarkdown(clinic), found: true, noIndex: false };
     case restaurant.path:
       return { markdown: renderSystemPageMarkdown(restaurant), found: true, noIndex: false };
+    case customSystems.path:
+      return { markdown: renderSystemPageMarkdown(customSystems), found: true, noIndex: false };
     case staticSites.path:
       return { markdown: renderSystemPageMarkdown(staticSites), found: true, noIndex: false };
     case customWeb.path:
@@ -437,6 +440,7 @@ export function buildFullLlmsCompendium(): string {
     renderHomeMarkdown(),
     renderSystemPageMarkdown(clinic),
     renderSystemPageMarkdown(restaurant),
+    renderSystemPageMarkdown(customSystems),
     renderSystemPageMarkdown(staticSites),
     renderSystemPageMarkdown(customWeb),
     renderSystemPageMarkdown(ecommerce),

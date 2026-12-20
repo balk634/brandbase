@@ -68,7 +68,7 @@ export const nav = {
       items: [
         { label: 'MedBase', note: 'For clinics', href: '/medbase' },
         { label: 'Foodbase', note: 'For restaurants and cafés', href: '/foodbase' },
-        { label: 'Custom systems', note: 'For any other business', href: '/contact' },
+        { label: 'Custom systems', note: 'For any other business', href: '/custom-systems' },
       ],
     },
     {
@@ -90,7 +90,7 @@ export const nav = {
       links: [
         { label: 'MedBase, for clinics', href: '/medbase' },
         { label: 'Foodbase, for restaurants', href: '/foodbase' },
-        { label: 'Custom systems', href: '/contact' },
+        { label: 'Custom systems', href: '/custom-systems' },
       ],
     },
     {
@@ -204,7 +204,7 @@ export const hero = {
       name: 'Custom systems',
       forWho: 'For any other business',
       line: 'Approvals, dispatch, inventory, admissions. If your team runs it, we build it.',
-      href: '/#system-custom',
+      href: '/custom-systems',
       linkLabel: 'How it works',
     },
   ],
@@ -276,8 +276,8 @@ export const systems = {
       heardBy: 'What the team sees first thing',
       message: 'One thing is left for gate 1. Everything else on the deal is on track.',
       modules: ['Your workflow, step by step', 'Roles and approvals', 'Files and sign-offs in one place', 'WhatsApp and email alerts', 'Razorpay or Paytm payments'],
-      href: '/contact',
-      linkLabel: 'Tell us what you run',
+      href: '/custom-systems',
+      linkLabel: 'How a custom system works',
       screen: {
         src: '/custom/deal.png',
         alt: 'DealPulse, a custom deal tracker: the gates a deal has passed, what is left for the next one, and the key numbers',

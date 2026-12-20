@@ -12,7 +12,7 @@
 
 - [MedBase Clinic Management System](https://brandbase.in/medbase): Software for general, dental, and skin clinics. Includes live queue, appointments, visit records and prescriptions, billing with split UPI/cash/card payments, pharmacy batch and expiry stock, automated WhatsApp recalls and Google review routing, patient portal (English, Hindi, Marathi), staff attendance and payroll, and multi-branch permissions. Live demo: https://medbase.brandbase.in
 - [Foodbase Restaurant Management System](https://brandbase.in/foodbase): Software for independent restaurants, cafés, cloud kitchens, and bakeries. Includes online table bookings guests can modify from email, commission-free delivery and pickup orders with Razorpay or cash, live order tracking, kitchen display screen (KDS), dine-in POS billing, daily menu stock limits, promo codes, CSV sales reports, Telegram alerts, and multi-outlet control. Live demo: https://foodbase.brandbase.in
-- [Custom Business Systems](https://brandbase.in/contact): Bespoke workflow software built from scratch around how a team works (approvals, dispatch, inventory, admissions, or deal tracking such as DealPulse).
+- [Custom Business Systems](https://brandbase.in/custom-systems): Bespoke workflow software built from scratch around how a team works (approvals, dispatch, inventory, admissions, or deal tracking such as DealPulse). Roles and approval rules, files and sign-offs beside each record, WhatsApp and email alerts, Razorpay or Paytm payments, dashboards and reports. Builds start at ₹15,000 with a fixed price agreed before work starts and no per-user fees.
 
 ## Front of House: Websites & Brand Growth
 
