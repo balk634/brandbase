@@ -141,7 +141,7 @@ function renderHomeMarkdown(): string {
     `> Canonical URL: ${baseUrl}/`,
     `> Summary: ${site.description}`,
     "",
-    `## ${hero.titleLines.join(" ")}`,
+    `## ${hero.title}`,
     "",
     hero.intro,
     "",

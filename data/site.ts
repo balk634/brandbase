@@ -7,16 +7,7 @@
 // - work[]: taken from the existing Our Work page. Cities are only listed where the project
 //   itself states one. Live links point at the published *.vercel.app builds. The coaching
 //   centre and the second hotel are left off the homepage (they stay on /our-work).
-// - lane[]: the counter exchanges in the hero are illustrative scenes, not client data.
-//   Names and numbers in them are invented and never presented as results.
 // - The coaching centre system is retired. The third counter is custom systems.
-
-export type Exchange = {
-  kind: 'Clinic' | 'Restaurant' | 'Business';
-  said: string; // what the customer says, front of house (Switzer italic)
-  via: string; // where they said it
-  record: [string, string, string]; // the carbon copy the system keeps, back office (mono)
-};
 
 export type System = {
   id: string;
@@ -67,24 +58,43 @@ export const site = {
   ],
 };
 
+export type NavItem = { label: string; note: string; href: string };
+export type NavEntry = { label: string; href: string; items?: undefined } | { label: string; items: NavItem[]; href?: undefined };
+
 export const nav = {
   primary: [
-    { label: 'Systems', href: '/#systems' },
-    { label: 'Websites', href: '/#front' },
-    { label: 'Work', href: '/#work' },
-  ],
+    {
+      label: 'Systems',
+      items: [
+        { label: 'MedBase', note: 'For clinics', href: '/medbase' },
+        { label: 'Foodbase', note: 'For restaurants and cafés', href: '/foodbase' },
+        { label: 'Custom systems', note: 'For any other business', href: '/contact' },
+      ],
+    },
+    {
+      label: 'Websites',
+      items: [
+        { label: 'Premium static websites', note: 'Fast sites we host and keep up to date', href: '/website-solutions/premium-static-websites' },
+        { label: 'Custom web design', note: 'Bookings, logins and dashboards built in', href: '/website-solutions/custom-web-design' },
+        { label: 'eCommerce', note: 'Shopify or custom stores', href: '/website-solutions/ecommerce-development' },
+        { label: 'Brand management', note: 'Reels, visuals and social, every month', href: '/growth-solutions/brand-management' },
+      ],
+    },
+    { label: 'Work', href: '/our-work' },
+    { label: 'About', href: '/about' },
+  ] as NavEntry[],
   groups: [
     {
-      title: 'Back office',
+      title: 'Systems',
       note: 'Software your staff run on',
       links: [
-        { label: 'Clinic system', href: '/medbase' },
-        { label: 'Restaurant system', href: '/foodbase' },
+        { label: 'MedBase, for clinics', href: '/medbase' },
+        { label: 'Foodbase, for restaurants', href: '/foodbase' },
         { label: 'Custom systems', href: '/contact' },
       ],
     },
     {
-      title: 'Front of house',
+      title: 'Websites and brand',
       note: 'What your customers see',
       links: [
         { label: 'Premium static websites', href: '/website-solutions/premium-static-websites' },
@@ -111,25 +121,94 @@ export const nav = {
 };
 
 export const hero = {
-  kicker: 'Software for clinics, restaurants and any business that has outgrown its notebook.',
-  titleLines: ['Both sides', 'of the counter.'],
+  // Read whole by screen readers and search; on screen the last word cycles with the product beside it.
+  title: 'Software that runs your clinic, kitchen, business or restaurant.',
+  leadLines: ['Software that', 'runs your'],
+  // Not shown on the homepage (the cards below carry it); kept for the markdown version of the page.
   intro:
-    'Customers ask at the front. Somebody at the back has to remember. We build the software that remembers, and the website that brings the next customer in.',
-  secondary: { label: 'See the systems', href: '#systems' },
-  signage: { front: 'Front of house', back: 'Back office', serving: 'Now serving' },
-  cue: 'Step behind the counter',
+    'MedBase for clinics, Foodbase for restaurants, and custom systems for any other business. Plus the website your customers find you through. Built in Mumbai, and the code and data are yours.',
+  // A day at the counter: the countertop is a timeline of a business day in Mumbai. The day plays
+  // as a time-lapse from the real hour in Mumbai (so every visitor sees all four scenes); dragging
+  // along the counter stops on any hour. A fixed tick marks the real time.
+  // The inbox messages are illustrative (invented names and orders), not client data. Each
+  // arrives on the order rail when the day's clock passes its hour (`at`, in hours).
+  day: {
+    open: 8,
+    close: 23,
+    hint: 'One day in Mumbai, opening to close. Drag along the counter to stop on any hour.',
+    now: 'Now',
+    pause: 'Pause',
+    play: 'Play',
+    scenes: [
+      {
+        from: 8, to: 13, word: 'clinic', zone: 'Clinic hours',
+        inbox: [
+          { at: 8.1, via: 'WhatsApp', said: 'Can I get the 10 o’clock slot with Dr. Kulkarni?' },
+          { at: 9.6, via: 'Front desk', said: 'I’m here for my follow-up. What’s my token?' },
+          { at: 11.4, via: 'Phone', said: 'Is my blood report ready to collect?' },
+        ],
+        caption: 'MedBase / Live queue',
+        screen: { src: '/medbase/live-queue.png', alt: 'MedBase live queue: patients waiting, with the doctor and at checkout', width: 1381, height: 762 },
+      },
+      {
+        from: 13, to: 16, word: 'kitchen', zone: 'Lunch rush',
+        inbox: [
+          { at: 13.05, via: 'Table 6', said: 'One masala dosa, no onion.' },
+          { at: 13.9, via: 'Delivery', said: 'Rider is outside for order 4412.' },
+          { at: 14.9, via: 'Table 2', said: 'Can we get the bill, please?' },
+        ],
+        caption: 'Foodbase / Kitchen display',
+        screen: { src: '/foodbase/kitchen-display.png', alt: 'Foodbase kitchen display: orders by table, with what is cooking and what is ready', width: 1381, height: 762 },
+      },
+      {
+        from: 16, to: 19, word: 'business', zone: 'Afternoon admin',
+        inbox: [
+          { at: 16.05, via: 'Email', said: 'Who signed off the vendor bill?' },
+          { at: 17.0, via: 'WhatsApp', said: 'Has the Andheri site visit been approved?' },
+          { at: 18.1, via: 'Email', said: 'Need this month’s numbers before 7.' },
+        ],
+        caption: 'DealPulse / Deal tracker',
+        screen: { src: '/custom/deal.png', alt: 'DealPulse, a custom deal tracker: the gates a deal has passed, what is left for the next one, and the key numbers', width: 1381, height: 762 },
+      },
+      {
+        from: 19, to: 23, word: 'restaurant', zone: 'Dinner service',
+        inbox: [
+          { at: 19.05, via: 'Phone', said: 'Table for four, around 8:30?' },
+          { at: 20.4, via: 'Table 9', said: 'Two more butter naan, please.' },
+          { at: 21.8, via: 'Table 4', said: 'Can you split the bill three ways?' },
+        ],
+        caption: 'Foodbase / POS and tables',
+        screen: { src: '/foodbase/pos-tables.png', alt: 'Foodbase POS and tables: which tables are free, in the kitchen or served, with open bills', width: 1380, height: 762 },
+      },
+    ],
+  },
+  productsLabel: 'What we build',
+  products: [
+    {
+      name: 'MedBase',
+      forWho: 'For clinics',
+      line: 'Live queue, visit records, bills, pharmacy stock and WhatsApp reminders.',
+      href: '/medbase',
+      linkLabel: 'See MedBase',
+      demo: 'https://medbase.brandbase.in',
+    },
+    {
+      name: 'Foodbase',
+      forWho: 'For restaurants and cafés',
+      line: 'Table bookings, your own online orders, the kitchen screen and billing.',
+      href: '/foodbase',
+      linkLabel: 'See Foodbase',
+      demo: 'https://foodbase.brandbase.in',
+    },
+    {
+      name: 'Custom systems',
+      forWho: 'For any other business',
+      line: 'Approvals, dispatch, inventory, admissions. If your team runs it, we build it.',
+      href: '/#system-custom',
+      linkLabel: 'How it works',
+    },
+  ],
 };
-
-export const lane: Exchange[] = [
-  { kind: 'Clinic', said: 'Is Dr. Kulkarni in today?', via: 'WhatsApp, 10:02', record: ['Token 042', 'Dr Kulkarni', 'Waiting'] },
-  { kind: 'Restaurant', said: 'Table for four, around 8:30?', via: 'Phone, 11:15', record: ['T-12, 4 pax', '20:30', 'Held'] },
-  { kind: 'Business', said: 'Did the Pune order leave today?', via: 'Phone, 11:40', record: ['Order 2214', '40 cartons', 'Shipped'] },
-  { kind: 'Clinic', said: 'Can I move my cleaning to Saturday?', via: 'Reception, 12:05', record: ['Appt 0193', 'Sat 11:00', 'Moved'] },
-  { kind: 'Restaurant', said: 'One masala dosa, no onion.', via: 'Table 6, 13:20', record: ['KOT 318, T6', 'Dosa ×1', 'No onion'] },
-  { kind: 'Business', said: 'Who signed off the vendor bill?', via: 'Email, 15:48', record: ['Bill 0981', 'R. Mehta', 'Approved'] },
-  { kind: 'Clinic', said: 'Please send my prescription again.', via: 'WhatsApp, 17:10', record: ['Rx 2207', 'WhatsApp', 'Sent'] },
-  { kind: 'Restaurant', said: 'Any paneer tikka left tonight?', via: 'Counter, 20:05', record: ['Paneer', '4.2 kg', 'In stock'] },
-];
 
 export const behind = {
   title: 'Behind most counters, the system is still a notebook.',
@@ -144,9 +223,9 @@ export const behind = {
 };
 
 export const systems = {
-  title: 'Whatever your counter, we build the system behind it.',
+  title: 'What each system does.',
   intro:
-    'Every business runs its own way, so we build around yours. Clinics and restaurants start from two products of our own. For anything else, we map how your day runs and build for that. Either way, the code and the data are yours.',
+    'Clinics and restaurants start from our own products. For anything else, we map how your day runs and build for that.',
   items: [
     {
       id: 'clinic',
@@ -208,12 +287,6 @@ export const systems = {
       },
     },
   ] satisfies System[],
-};
-
-export const turn = {
-  up: 'Back office',
-  down: 'Front of house',
-  line: 'That was the back office. Now step round to the front.',
 };
 
 export const front = {

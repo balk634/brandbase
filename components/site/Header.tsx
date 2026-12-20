@@ -1,14 +1,14 @@
 'use client';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useEffect, useId, useRef } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { Logo } from './Logo';
 import { Button, Roll } from './Button';
-import { nav, site } from '@/data/site';
+import { nav, site, type NavEntry } from '@/data/site';
 import { onScroll, startScroll, stopScroll } from '@/engine';
 import { applyTone } from '@/motion/tone';
 
-/** Front-of-house signage: logo, where you are, three sections, the call. Steps aside on scroll down. */
+/** Header: logo, two dropdowns (Systems, Websites), Work, About and the call. Steps aside on scroll down. */
 export function Header() {
   const menu = useRef<HTMLDialogElement>(null);
   const opener = useRef<HTMLButtonElement>(null);
@@ -51,16 +51,7 @@ export function Header() {
         <Link prefetch={false} href="/" className="hdr__logo" aria-label="BrandBase, home" aria-current={home ? 'page' : undefined}>
           <Logo title={null} />
         </Link>
-        <p className="hdr__where" aria-hidden="true" data-where-label />
-        <nav className="hdr__nav" aria-label="Sections">
-          <ul>
-            {nav.primary.map((l) => (
-              <li key={l.href}>
-                <Link prefetch={false} href={l.href} data-sec={l.href.split('#')[1]}><Roll>{l.label}</Roll></Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
+        <NavBar key={pathname} entries={nav.primary} pathname={pathname} />
         <button ref={opener} type="button" className="hdr__menu" onClick={open} aria-haspopup="dialog">
           <Roll>Menu</Roll>
           <span className="bars" aria-hidden="true"><i /><i /></span>
@@ -72,7 +63,6 @@ export function Header() {
         ref={menu}
         className="menu"
         aria-labelledby={titleId}
-        data-lenis-prevent
         onClose={() => { startScroll(); }}
         onClick={onMenuClick}
       >
@@ -114,5 +104,103 @@ export function Header() {
         </div>
       </dialog>
     </>
+  );
+}
+
+/** Desktop navigation. Dropdowns open on hover (with a short grace period) or click, close on
+ *  Escape, outside click or scroll; keyed by pathname, so navigating resets it. Below 900px the Menu dialog takes over. */
+function NavBar({ entries, pathname }: { entries: NavEntry[]; pathname: string }) {
+  const [open, setOpen] = useState<string | null>(null);
+  const root = useRef<HTMLElement>(null);
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const baseId = useId();
+
+  const cancel = () => { if (timer.current) clearTimeout(timer.current); timer.current = null; };
+  const show = (key: string) => { cancel(); setOpen(key); };
+  const hideSoon = () => { cancel(); timer.current = setTimeout(() => setOpen(null), 160); };
+  const canHover = () => matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  useEffect(() => {
+    if (!open) return;
+    const onDown = (e: PointerEvent) => { if (!root.current?.contains(e.target as Node)) setOpen(null); };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return;
+      const btn = root.current?.querySelector<HTMLButtonElement>(`[data-dd="${open}"]`);
+      setOpen(null);
+      btn?.focus();
+    };
+    const startY = scrollY;
+    const onScrollAway = () => { if (Math.abs(scrollY - startY) > 40) setOpen(null); };
+    document.addEventListener('pointerdown', onDown);
+    document.addEventListener('keydown', onKey);
+    addEventListener('scroll', onScrollAway, { passive: true });
+    return () => {
+      document.removeEventListener('pointerdown', onDown);
+      document.removeEventListener('keydown', onKey);
+      removeEventListener('scroll', onScrollAway);
+    };
+  }, [open]);
+
+  useEffect(() => cancel, []);
+
+  return (
+    <nav className="hdr__nav" aria-label="Main" ref={root}>
+      <ul>
+        {entries.map((e) => {
+          if (!e.items) {
+            return (
+              <li key={e.label}>
+                <Link prefetch={false} href={e.href} aria-current={pathname === e.href ? 'page' : undefined}>
+                  <Roll>{e.label}</Roll>
+                </Link>
+              </li>
+            );
+          }
+          const isOpen = open === e.label;
+          const panelId = `${baseId}-${e.label}`;
+          const here = e.items.some((it) => it.href === pathname);
+          return (
+            <li
+              key={e.label}
+              className="hdr__dd"
+              data-open={isOpen || undefined}
+              onMouseEnter={() => { if (canHover()) show(e.label); }}
+              onMouseLeave={() => { if (canHover()) hideSoon(); }}
+            >
+              <button
+                type="button"
+                className="hdr__dd-btn"
+                data-dd={e.label}
+                data-here={here || undefined}
+                aria-expanded={isOpen}
+                aria-controls={panelId}
+                onClick={() => (isOpen ? setOpen(null) : show(e.label))}
+              >
+                <Roll>{e.label}</Roll>
+                <span className="hdr__chev" aria-hidden="true" />
+              </button>
+              <div className="dd" id={panelId}>
+                <ul>
+                  {e.items.map((it) => (
+                    <li key={it.href + it.label}>
+                      <Link
+                        prefetch={false}
+                        href={it.href}
+                        className="dd__item"
+                        aria-current={pathname === it.href ? 'page' : undefined}
+                        onClick={() => setOpen(null)}
+                      >
+                        <span className="dd__name">{it.label}</span>
+                        <span className="dd__note">{it.note}</span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
   );
 }

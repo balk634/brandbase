@@ -1,33 +1,23 @@
-// Smooth scroll on ONE clock: Lenis is driven by gsap.ticker, ScrollTrigger reads Lenis.
-// Reduced motion → native scroll, no Lenis.
-import Lenis from 'lenis';
-import { gsap } from 'gsap';
+// Native scroll. No smooth-scroll library: the page scrolls the way the visitor's phone or
+// trackpad already does, and ScrollTrigger reads window scroll directly.
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { gsap } from 'gsap';
 import { prefersReducedMotion } from './env';
 
 gsap.registerPlugin(ScrollTrigger);
 
-let lenis: Lenis | null = null;
+const HEADER_OFFSET = 72;
+let started = false;
 const listeners = new Set<(s: ScrollState) => void>();
 
 export type ScrollState = { y: number; velocity: number; progress: number };
 const state: ScrollState = { y: 0, velocity: 0, progress: 0 };
 
 export function initScroll() {
-  if (lenis || prefersReducedMotion()) {
-    if (!lenis) addEventListener('scroll', nativeTick, { passive: true });
-    return;
-  }
-  lenis = new Lenis({ lerp: 0.1, wheelMultiplier: 1, touchMultiplier: 1.2 });
-  lenis.on('scroll', (l: Lenis) => {
-    state.y = l.scroll;
-    state.velocity = l.velocity;
-    state.progress = l.limit > 0 ? l.scroll / l.limit : 0; // Lenis reports 1 on pages that cannot scroll
-    ScrollTrigger.update();
-    listeners.forEach((fn) => fn(state));
-  });
-  gsap.ticker.add((time) => lenis?.raf(time * 1000));
-  gsap.ticker.lagSmoothing(0);
+  if (started) return;
+  started = true;
+  addEventListener('scroll', nativeTick, { passive: true });
+  nativeTick();
 }
 
 function nativeTick() {
@@ -43,21 +33,25 @@ export const onScroll = (fn: (s: ScrollState) => void) => {
   return () => { listeners.delete(fn); };
 };
 export const scrollState = () => state;
-export const stopScroll = () => lenis?.stop();
-export const startScroll = () => lenis?.start();
+// Kept for callers that paused the smooth scroller (menu, transitions); native scroll needs nothing.
+export const stopScroll = () => {};
+export const startScroll = () => {};
+
+const behavior = (): ScrollBehavior => (prefersReducedMotion() ? 'instant' : 'smooth');
+
 export function resetScroll() {
-  if (lenis) lenis.scrollTo(0, { immediate: true, force: true });
-  else scrollTo(0, 0);
+  scrollTo({ top: 0, behavior: 'instant' });
   state.y = 0;
   state.velocity = 0;
 }
 export function scrollToTarget(target: string | HTMLElement | number) {
-  if (lenis) lenis.scrollTo(target, { duration: 1.4, offset: -72, easing: (t) => 1 - Math.pow(1 - t, 4) });
-  else if (typeof target === 'number') scrollTo({ top: target });
-  else (typeof target === 'string' ? document.querySelector(target) : target)?.scrollIntoView();
+  if (typeof target === 'number') { scrollTo({ top: target, behavior: behavior() }); return; }
+  const el = typeof target === 'string' ? document.querySelector<HTMLElement>(target) : target;
+  if (!el) return;
+  const top = el.getBoundingClientRect().top + scrollY - HEADER_OFFSET;
+  scrollTo({ top, behavior: behavior() });
 }
 /** Scroll the page to an absolute y, with no header offset (focus-driven moves inside pinned sections). */
 export function scrollToY(y: number, immediate = false) {
-  if (lenis) lenis.scrollTo(y, { immediate, force: true, duration: 0.9, easing: (t) => 1 - Math.pow(1 - t, 4) });
-  else scrollTo({ top: y, behavior: 'instant' });
+  scrollTo({ top: y, behavior: immediate ? 'instant' : behavior() });
 }

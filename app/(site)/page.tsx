@@ -3,7 +3,7 @@ import { faq, site, systems, work } from '@/data/site';
 import { buildSiteMetadata } from '@/lib/seoMetadata';
 import { PageSchema } from '@/components/seo/PageSchema';
 import { Hero } from '@/components/site/Hero';
-import { Behind, Compare, Front, Process, Questions, Systems, Turn } from '@/components/site/Sections';
+import { Behind, Compare, Front, Process, Questions, Systems } from '@/components/site/Sections';
 import { Work } from '@/components/site/Work';
 
 export const metadata: Metadata = buildSiteMetadata({
@@ -78,7 +78,6 @@ export default function Home() {
       <Hero />
       <Behind />
       <Systems />
-      <Turn />
       <Front />
       <Work />
       <Compare />

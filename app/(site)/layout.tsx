@@ -6,7 +6,6 @@ import { masterConfig } from '@/config/master';
 import { buildSiteMetadata } from '@/lib/seoMetadata';
 import { Header } from '@/components/site/Header';
 import { Shutter } from '@/components/site/Shutter';
-import { Logo } from '@/components/site/Logo';
 import { Frame } from '@/components/site/Frame';
 import { Motion } from '@/components/site/Motion';
 import { JsonLd } from '@/components/seo/JsonLd';
@@ -46,9 +45,8 @@ export const viewport: Viewport = {
   colorScheme: 'light',
 };
 
-// Runs before first paint: JS and motion flags (so hidden-before-reveal never flashes), and
-// skips the shutter on repeat visits in the same session.
-const flags = `(function(){var d=document.documentElement,c=d.classList;c.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)c.add('motion');try{if(sessionStorage.getItem('bb-shutter-opened')==='1')c.add('seen')}catch(e){}})();`;
+// Runs before first paint: JS and motion flags, so hidden-before-reveal never flashes.
+const flags = `(function(){var c=document.documentElement.classList;c.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)c.add('motion');})();`;
 
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -59,22 +57,8 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
       <body>
         <a className="skip-link" href="#main">Skip to content</a>
 
-        <div id="loader" className="rolling" aria-hidden="true">
-          <div className="loader__paint">
-            <Logo className="loader__mark" title={null} />
-            <p className="loader__clock label">
-              <span>Shutter up at 10:00</span>
-              <b data-loader-count>09:58:00</b>
-            </p>
-          </div>
-          <div className="loader__handle" />
-          <div className="loader__lip" />
-        </div>
-
         <div id="curtain" aria-hidden="true">
-          <div className="curtain__panel rolling">
-            <div className="loader__lip" />
-          </div>
+          <div className="curtain__panel" />
         </div>
 
         <Header />

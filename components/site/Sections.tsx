@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { behind, compare, faq, front, process, site, systems, turn, voices } from '@/data/site';
+import { behind, compare, faq, front, process, site, systems, voices } from '@/data/site';
 import { Button } from './Button';
 import { SectionsDriver } from './SectionsDriver';
 
@@ -41,7 +41,6 @@ export function Systems() {
         <div className="systems__chapters">
           {systems.items.map((s, i) => (
             <article className="chapter" key={s.id} id={`system-${s.id}`} data-chapter={i} aria-labelledby={`system-${s.id}-name`}>
-              <p className="chapter__index recorded" data-ch-part><b>{two(i + 1)}</b> of {two(systems.items.length)}</p>
               <h3 className="chapter__name" id={`system-${s.id}-name`} data-ch-part>{s.name}</h3>
               <p className="chapter__for" data-ch-part>{s.forWho}</p>
               <dl className="chapter__brief" data-ch-part>
@@ -54,10 +53,6 @@ export function Systems() {
                   <dd>{s.solves}</dd>
                 </div>
               </dl>
-              <figure className="chapter__message" data-ch-part>
-                <blockquote><p>{s.message}</p></blockquote>
-                <figcaption className="recorded">{s.heardBy}</figcaption>
-              </figure>
               <ul className="chapter__modules recorded" data-ch-part aria-label={`Inside the ${s.name.toLowerCase()} system`}>
                 {s.modules.map((m) => <li key={m}>{m}</li>)}
               </ul>
@@ -115,21 +110,6 @@ export function Screen({ s, sizes, state, stage }: { s: { screen: (typeof system
         <figcaption className="screen__ledge recorded"><span>{s.screen.caption}</span></figcaption>
       )}
     </figure>
-  );
-}
-
-/** 4 · The turn: a statement band on the countertop. Back office above, front of house below. */
-export function Turn() {
-  return (
-    <section className="turn" data-tone="counter" data-where="The counter" aria-label="From the back office to the front of house">
-      <div className="turn__signs counter" aria-hidden="true">
-        <p className="label"><i className="tri tri--up" />{turn.up}</p>
-        <p className="label"><i className="tri tri--down" />{turn.down}</p>
-      </div>
-      <div className="wrap">
-        <p className="turn__line" data-scrub-words>{turn.line}</p>
-      </div>
-    </section>
   );
 }
 

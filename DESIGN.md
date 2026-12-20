@@ -20,27 +20,37 @@ does not cover, extend the file first, then build.
 ## Concept card
 
 ```
-Idea:        Every business has two sides of one counter: what customers see and what staff
-             run. BrandBase builds both, and the whole site is composed across that counter.
-Metaphor:    The service counter of an Indian clinic, restaurant or shop: the countertop
-             that divides it, the rolling shutter that opens and closes it, the token, the
-             register, and the duplicate bill book whose pink carbon copy stays behind.
-Signature:   The live counter (hero). A heavy countertop spans the viewport. The headline rests
-             on it; scrolling lifts the counter through the headline, and every letter that
-             passes behind it is redrawn as an outline on the blue back office. Beside it,
-             customer requests keep arriving, cross the counter and come out the other side
-             as records. It never stops, because the business never stops.
-Emotion:     "That's my front desk." Recognition first, then calm competence.
-Motion verb: Pass across the counter. Things slide vertically through a line and come out
-             changed. Nothing fades in from nowhere.
-Screenshot:  Light front of house above, the near-black countertop, ultramarine back office
-             below; the headline cut in half by the counter, solid ink above and white outline
-             below; a customer's request half-way through, serif on top, mono underneath.
+Idea:        A day at the counter. The countertop is the business day in Mumbai, 08:00 to
+             23:00. Whatever hour you arrive, the site shows what that hour is like for one of
+             our customers, and the software that runs it.
+Anchor:      Our customers keep counter hours: a clinic's morning OPD, a kitchen's lunch rush,
+             the office's afternoon paperwork, dinner service. We are a Mumbai studio and the
+             clock is Mumbai's (Asia/Kolkata), not the visitor's.
+Driver:      One value, the time of day. It sets the headline's last word (clinic, kitchen,
+             business, restaurant), the real product screen, the messages on the order rail
+             and the marker on the countertop. They can never disagree.
+Order rail:  Above the screen, a steel bar like a kitchen's ticket rail. As the hour passes,
+             that scene's customer messages (WhatsApp, phone, a table) drop onto it and clip
+             on, up to three. Customer side above, the software that handles it below. Phones
+             show only the newest message.
+Signature:   The day plays as a time-lapse along the countertop, 08:00 to 23:00 in about 18 s,
+             starting from the real hour in Mumbai. Every visitor sees all four scenes; the
+             first one matches the moment they arrive. A dashed pink tick marks the real time.
+             Point at or drag along the counter to stop on any hour; let go and the day plays on.
+Idle state:  The time-lapse itself. It pauses off screen and in a hidden tab, has a Pause button
+             (WCAG 2.2.2), and does not run under reduced motion (the real hour is shown instead).
+Motion verb: Pass through a line. Words and screens rise through their line (the counter) and
+             the outgoing one is covered, never faded in from nowhere.
+Screenshot:  The line "Software that runs your clinic." on paper, the live MedBase queue resting
+             on a near-black countertop that bleeds off the right edge, the morning's messages
+             clipped to the rail above it, and the pink-digit token "CLINIC HOURS 10:24" riding the counter.
+Honesty:     Screens are real product screenshots. The chits are illustrative scenes (invented
+             names), not client data. No numbers.
 ```
 
-Concepts considered: *The Register* (paper becomes software) and *The Token* (queue board).
-The CEO chose The Counter. Stolen from the runners-up for details: the token number on the
-countertop ("Now serving") and the register-style records.
+Earlier concept: *The Counter* (a scroll-pinned hero where the counter lifts through the
+headline, a shutter loader, COPY / NOW SERVING labels). Retired on 2026-12-20 because it was hard
+to read. Kept from it: the countertop, the chits, the pink carbon, the token board.
 
 ## The one rule everything follows
 

@@ -40,8 +40,6 @@ export function Engine({ setup }: { setup?: () => void }) {
       e.preventDefault(); // next/link sees defaultPrevented and stands down
       if (mode.current !== 'idle') return;
       mode.current = 'push';
-      // Pages under the old root layout load fresh; this stamp tells them to open a shutter.
-      try { sessionStorage.setItem('bb-curtain', String(Date.now())); } catch { /* private mode */ }
       const href = url.pathname + url.search + url.hash;
       router.prefetch(href);
       await leave();

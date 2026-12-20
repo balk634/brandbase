@@ -9,13 +9,6 @@ const LINE = 34; // px from the top: the header's midline
 export function applyTone() {
   const tone = active?.dataset.tone || 'front';
   if (document.documentElement.dataset.tone !== tone) document.documentElement.dataset.tone = tone;
-  // "Where am I": the section name beside the logo, and the matching nav link.
-  const where = active?.dataset.where ?? '';
-  const label = document.querySelector('[data-where-label]');
-  if (label && label.textContent !== where) label.textContent = where;
-  document.querySelectorAll<HTMLElement>('[data-sec]').forEach((a) => {
-    a.classList.toggle('is-here', !!active && a.dataset.sec === active.id);
-  });
 }
 
 /** Call inside onPage/usePage so the triggers are reverted on navigation. */

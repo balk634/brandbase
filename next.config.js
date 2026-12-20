@@ -184,7 +184,8 @@ const nextConfig = {
     ];
 
     return [
-      ...staticAssetHeaders,
+      // In dev, chunk names repeat across edits: caching them as immutable serves stale code.
+      ...(isDev ? [] : staticAssetHeaders),
       {
         source: "/api/:path*",
         headers: [

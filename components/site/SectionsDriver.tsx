@@ -3,18 +3,16 @@
 // Every scroll effect lives inside gsap.matchMedia, so reduced motion gets the static page.
 //   Behind:   each old habit is struck through in carbon pink as you scroll past it (scrubbed).
 //   Systems:  the rail fills with scroll, the screen on the stage changes with the chapter.
-//   Turn:     the statement fills in word by word (scrubbed).
 //   Work:     the reel pins and travels sideways; images drift inside their frames.
 //   Compare:  the generic answer is struck out row by row (scrubbed).
 //   Process:  the line fills and each token is called as it passes.
 //   Footer:   the shutter comes down over the panel as it arrives (scrubbed).
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { SplitText } from 'gsap/SplitText';
 import { usePage } from '@/engine/next';
 import { ease, scrollToY } from '@/engine';
 
-gsap.registerPlugin(ScrollTrigger, SplitText);
+gsap.registerPlugin(ScrollTrigger);
 
 const $ = <T extends Element = HTMLElement>(s: string, root: ParentNode = document) => root.querySelector<T>(s);
 const $$ = <T extends Element = HTMLElement>(s: string, root: ParentNode = document) => [...root.querySelectorAll<T>(s)];
@@ -41,11 +39,7 @@ export function SectionsDriver() {
           if (!motion) return;
 
           const subTimers: ReturnType<typeof setTimeout>[] = [];
-          let ioTurn: IntersectionObserver | null = null;
-          offs.push(() => {
-            subTimers.forEach(clearTimeout);
-            ioTurn?.disconnect();
-          });
+          offs.push(() => { subTimers.forEach(clearTimeout); });
 
           const wireBehind = () => {
             if (cancelled) return;
@@ -122,42 +116,8 @@ export function SectionsDriver() {
             }
           };
 
-          const wireTurnAndFront = () => {
+          const wireFront = () => {
             if (cancelled) return;
-            // ---------- Turn: the line fills in word by word (split lazily near viewport) ----------
-            const line = $('[data-scrub-words]');
-            if (line) {
-              const mountTurn = () => {
-                if (cancelled || !line.isConnected) return;
-                const split = SplitText.create(line, {
-                  type: 'words',
-                  wordsClass: 'w',
-                  tag: 'span',
-                  aria: /^H[1-6]$/.test(line.tagName) ? 'auto' : 'none',
-                });
-                gsap.fromTo(split.words, { opacity: 0.14 }, {
-                  opacity: 1, ease: 'none', stagger: 0.12,
-                  scrollTrigger: { trigger: line, start: 'top 78%', end: 'bottom 52%', scrub: 0.5 },
-                });
-                offs.push(() => split.revert());
-              };
-              if (window.scrollY > 10 || window.location.hash || typeof IntersectionObserver === 'undefined') {
-                mountTurn();
-              } else {
-                ioTurn = new IntersectionObserver(
-                  (entries) => {
-                    if (entries.some((e) => e.isIntersecting)) {
-                      ioTurn?.disconnect();
-                      ioTurn = null;
-                      mountTurn();
-                      requestAnimationFrame(() => { if (!cancelled) ScrollTrigger.refresh(); });
-                    }
-                  },
-                  { rootMargin: '800px 0px' },
-                );
-                ioTurn.observe(line);
-              }
-            }
 
             // ---------- Front: the four signs come up in turn ----------
             const offers = $('[data-offers]');
@@ -276,14 +236,14 @@ export function SectionsDriver() {
           if (window.scrollY > 10 || window.location.hash) {
             wireBehind();
             wireSystems();
-            wireTurnAndFront();
+            wireFront();
             wireWork();
             wireProcessAndShutter();
           } else {
             const stepsQueue = [
               wireBehind,
               wireSystems,
-              wireTurnAndFront,
+              wireFront,
               wireWork,
               wireProcessAndShutter,
               () => ScrollTrigger.refresh(),
