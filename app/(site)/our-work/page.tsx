@@ -19,7 +19,7 @@ export const metadata: Metadata = buildSiteMetadata({
     'brandbase portfolio',
     'clinic website examples india',
     'restaurant website examples mumbai',
-    'dealpulse custom software',
+    'custom deal tracker software',
     'medbase live queue',
     'foodbase pos',
   ],
@@ -47,8 +47,8 @@ const portfolioListNode = {
 
 const customSystemNode = {
   '@type': 'SoftwareApplication',
-  '@id': `${baseUrl}/our-work#dealpulse`,
-  name: 'DealPulse',
+  '@id': `${baseUrl}/our-work#custom-system`,
+  name: 'Custom M&A deal tracker',
   applicationCategory: 'BusinessApplication',
   applicationSubCategory: 'M&A Deal Tracker',
   operatingSystem: 'Web',

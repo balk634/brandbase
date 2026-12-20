@@ -947,5 +947,5 @@
   .demo__tab[aria-selected='true'] { border-color: var(--c-line-back); }
   .demo__screen { grid-column: 4 / -1; }
 }
-/* On Our work the DealPulse tabs continue the back-office field straight after the list. */
+/* On Our work the custom system tabs continue the back-office field straight after the list. */
 .offices + .demo { padding-top: 0; }

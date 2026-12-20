@@ -74,7 +74,7 @@ Custom-built backend management systems tailored to your industry workflows. Bui
 - Features: Table bookings guests can modify from email, commission-free online delivery and pickup orders with Razorpay or cash, live order tracking, kitchen display screen (KDS), dine-in POS billing, daily menu stock limits, promo codes, CSV sales reports, Telegram alerts, multi-outlet control
 
 ### Custom Business Systems
-- Ideal for: Any business workflow (approvals, dispatch, inventory, admissions, deal tracking such as DealPulse)
+- Ideal for: Any business workflow (approvals, dispatch, inventory, admissions, deal tracking, or anything else)
 - Features: Custom workflow, personalised database, roles and approvals, WhatsApp and email alerts, Razorpay or Paytm payments
 
 ---

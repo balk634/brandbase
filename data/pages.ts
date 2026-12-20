@@ -409,12 +409,12 @@ export const restaurant: SystemPage = {
 
 const customSystem = systems.items.find((s) => s.id === 'custom')!;
 
-/** DealPulse, a custom system we built. Shown on the custom systems page and on Our work. */
-const dealPulseScreens: NonNullable<SystemPage['demo']>['screens'] = [
+/** A deal tracker we built, shown as an example (no client or product names). Used on custom systems and Our work. */
+const dealTrackerScreens: NonNullable<SystemPage['demo']>['screens'] = [
   { ...customSystem.screen, name: 'One deal' },
-  { src: '/images/products/custom/board.png', alt: 'DealPulse board: deals sorted by gate, from pre-deal to post-M&A', width: 1378, height: 766, caption: 'DealPulse / My deals', name: 'All deals' },
-  { src: '/images/products/custom/conversation.png', alt: 'DealPulse conversation log with the assistant answering a question about a warning', width: 1381, height: 762, caption: 'DealPulse / Conversation', name: 'Conversation' },
-  { src: '/images/products/custom/assistant.png', alt: 'DealPulse direct messages, where the assistant answers the CFO', width: 1382, height: 763, caption: 'DealPulse / Assistant', name: 'Assistant' },
+  { src: '/images/products/custom/board.png', alt: 'Custom deal tracker board: deals sorted by gate, from pre-deal to post-M&A', width: 1378, height: 766, caption: 'Deal tracker / All deals', name: 'All deals' },
+  { src: '/images/products/custom/conversation.png', alt: 'Custom deal tracker conversation log, with the assistant answering a question about a warning', width: 1381, height: 762, caption: 'Deal tracker / Conversation', name: 'Conversation' },
+  { src: '/images/products/custom/assistant.png', alt: 'Custom deal tracker messages, where the assistant answers the CFO', width: 1382, height: 763, caption: 'Deal tracker / Assistant', name: 'Assistant' },
 ];
 
 export const customSystems: SystemPage = {
@@ -518,15 +518,15 @@ export const customSystems: SystemPage = {
     },
   },
   demo: {
-    title: 'Two we built.',
+    title: 'Examples, not a menu.',
     intro:
-      'Hiring Board, for a recruitment firm: an assistant drafts messages to candidates, and a recruiter approves each one before it goes out. DealPulse, for teams running mergers and acquisitions: every deal moves through five gates, with an assistant that answers questions about any deal.',
+      'A recruiting desk where an assistant drafts candidate messages for a recruiter to approve, and a deal tracker that answers questions about any deal. They show the kind of work we do. Yours starts from how your business runs, whatever that is.',
     href: '/contact',
     cta: 'Tell us what you run',
     host: 'A custom system',
     screens: [
-      { src: '/images/products/custom/hiring-board.png', alt: 'Hiring Board, a custom recruiting system: hiring progress for a role, a chart comparing recruiters, and the candidate messages waiting for approval', width: 1826, height: 952, caption: 'Hiring Board / Overview', name: 'Hiring Board' },
-      ...dealPulseScreens,
+      { src: '/images/products/custom/hiring-board.png', alt: 'Custom recruiting system: hiring progress for a role, a chart comparing recruiters, and the candidate messages waiting for approval', width: 1826, height: 952, caption: 'Recruiting system / Overview', name: 'Recruiting desk' },
+      ...dealTrackerScreens,
     ],
   },
   fit: {
@@ -1268,11 +1268,11 @@ export const workPage = {
   },
   custom: {
     title: 'Built from a blank page.',
-    intro: 'DealPulse is a deal tracker we built this way, for teams running mergers and acquisitions. Every deal moves through five gates, the numbers sit beside their source files, and an assistant answers questions about any deal.',
+    intro: 'One example: a deal tracker we built this way, for teams running mergers and acquisitions. Every deal moves through five gates, the numbers sit beside their source files, and an assistant answers questions about any deal.',
     href: '/custom-systems',
     cta: 'See custom systems',
     host: 'A custom system',
-    screens: dealPulseScreens,
+    screens: dealTrackerScreens,
   } satisfies NonNullable<SystemPage['demo']>,
 };
 
