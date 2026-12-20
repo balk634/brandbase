@@ -38,10 +38,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       lastModified: SITE_LAST_MOD,
       images: [
-        "/og/home.png",
+        "/images/og/home.png",
         clinic.modules.screen.src,
         restaurant.modules.screen.src,
-        "/custom/deal.png",
+        "/images/products/custom/deal.png",
       ],
     },
     {
@@ -105,10 +105,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: SITE_LAST_MOD,
       images: [
         ...work.map((w) => w.image),
-        "/custom/deal.png",
-        "/custom/board.png",
-        "/custom/conversation.png",
-        "/custom/assistant.png",
+        "/images/products/custom/deal.png",
+        "/images/products/custom/board.png",
+        "/images/products/custom/conversation.png",
+        "/images/products/custom/assistant.png",
       ],
     },
     {

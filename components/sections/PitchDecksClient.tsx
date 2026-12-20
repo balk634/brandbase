@@ -5,21 +5,21 @@ import { IconX, IconExternalLink } from "@tabler/icons-react";
 import Image from "next/image";
 
 const pitchDecks = [
-    { id: 1, path: "/pitchdeck/1.pdf", thumb: "/pitchdeck/1_first_page.jpg" },
-    { id: 2, path: "/pitchdeck/2.pdf", thumb: "/pitchdeck/2_first_page.jpg" },
-    { id: 3, path: "/pitchdeck/3.pdf", thumb: "/pitchdeck/3_first_page.jpg" },
-    { id: 4, path: "/pitchdeck/4.pdf", thumb: "/pitchdeck/4_first_page.jpg" },
-    { id: 5, path: "/pitchdeck/5.pdf", thumb: "/pitchdeck/5_first_page.jpg" },
-    { id: 6, path: "/pitchdeck/6.pdf", thumb: "/pitchdeck/6_first_page.jpg" },
-    { id: 7, path: "/pitchdeck/7.pdf", thumb: "/pitchdeck/7_first_page.jpg" },
-    { id: 8, path: "/pitchdeck/8.pdf", thumb: "/pitchdeck/8_first_page.jpg" },
-    { id: 9, path: "/pitchdeck/9.pdf", thumb: "/pitchdeck/9_first_page.jpg" },
+    { id: 1, path: "/documents/pitchdecks/deck-1.pdf", thumb: "/images/pitchdecks/deck-1-cover.jpg" },
+    { id: 2, path: "/documents/pitchdecks/deck-2.pdf", thumb: "/images/pitchdecks/deck-2-cover.jpg" },
+    { id: 3, path: "/documents/pitchdecks/deck-3.pdf", thumb: "/images/pitchdecks/deck-3-cover.jpg" },
+    { id: 4, path: "/documents/pitchdecks/deck-4.pdf", thumb: "/images/pitchdecks/deck-4-cover.jpg" },
+    { id: 5, path: "/documents/pitchdecks/deck-5.pdf", thumb: "/images/pitchdecks/deck-5-cover.jpg" },
+    { id: 6, path: "/documents/pitchdecks/deck-6.pdf", thumb: "/images/pitchdecks/deck-6-cover.jpg" },
+    { id: 7, path: "/documents/pitchdecks/deck-7.pdf", thumb: "/images/pitchdecks/deck-7-cover.jpg" },
+    { id: 8, path: "/documents/pitchdecks/deck-8.pdf", thumb: "/images/pitchdecks/deck-8-cover.jpg" },
+    { id: 9, path: "/documents/pitchdecks/deck-9.pdf", thumb: "/images/pitchdecks/deck-9-cover.jpg" },
 ];
 
 const bonusItem = {
     images: [
-        "/pitchdeck/more work1.jpg",
-        "/pitchdeck/more work2.jpg",
+        "/images/pitchdecks/more-work-1.jpg",
+        "/images/pitchdecks/more-work-2.jpg",
     ]
 };
 

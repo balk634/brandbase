@@ -112,7 +112,7 @@ export function Navbar() {
                 {/* Logo */}
                 <Link href="/" className="mi-nav-item flex items-center gap-2" aria-label="Home" onClick={closeAllMenus}>
                     <Image
-                        src={isScrolled ? "/brand/logo-light.svg" : "/brand/logo-dark.svg"}
+                        src={isScrolled ? "/images/brand/logo-light.svg" : "/images/brand/logo-dark.svg"}
                         alt="BrandBase"
                         width={160}
                         height={24}

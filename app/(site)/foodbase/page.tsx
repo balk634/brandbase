@@ -7,7 +7,7 @@ export const metadata: Metadata = buildSiteMetadata({
   title: restaurant.meta.title,
   description: restaurant.meta.description,
   path: restaurant.path,
-  image: { url: '/og/foodbase.png', width: 1200, height: 630, alt: 'Foodbase restaurant software: table bookings, online orders, kitchen display and POS billing' },
+  image: { url: '/images/og/foodbase.png', width: 1200, height: 630, alt: 'Foodbase restaurant software: table bookings, online orders, kitchen display and POS billing' },
   keywords: [
     'foodbase restaurant system',
     'restaurant management software india',

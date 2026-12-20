@@ -62,7 +62,7 @@ export function PageSchema({
   description,
   pageType = "WebPage",
   crumbs,
-  imageUrl = "/og/home.png",
+  imageUrl = "/images/og/home.png",
   speakableSelectors = [".hero__title", ".hero__intro", ".ph__title", ".ph__intro", ".faq__a"],
   extra = [],
 }: PageSchemaProps) {

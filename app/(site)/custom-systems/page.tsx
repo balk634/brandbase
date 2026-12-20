@@ -7,7 +7,7 @@ export const metadata: Metadata = buildSiteMetadata({
   title: customSystems.meta.title,
   description: customSystems.meta.description,
   path: customSystems.path,
-  image: { url: '/og/custom-systems.png', width: 1200, height: 630, alt: 'BrandBase custom systems: management systems, CRMs, apps and B2B software' },
+  image: { url: '/images/og/custom-systems.png', width: 1200, height: 630, alt: 'BrandBase custom systems: management systems, CRMs, apps and B2B software' },
   keywords: [
     'custom business management software',
     'custom software development mumbai',

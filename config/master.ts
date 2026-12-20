@@ -39,7 +39,7 @@ export const masterConfig = {
       siteName: "BrandBase",
       images: [
         {
-          url: "/og/home.png",
+          url: "/images/og/home.png",
           width: 1200,
           height: 630,
           alt: "BrandBase: software for clinics, restaurants and growing businesses, built in Mumbai",
@@ -119,37 +119,37 @@ export const masterConfig = {
       {
         name: "Balkrishna",
         role: "Technical Lead",
-        image: "/team/balkrishna.jpg",
+        image: "/images/team/balkrishna.jpg",
         description: "Focuses on client acquisition, Brand strategy, and overseeing the creative vision."
       },
       {
         name: "Harshwardhan Pawar",
         role: "Head of Content",
-        image: "/team/harsh.jpg",
+        image: "/images/team/harsh.jpg",
         description: "Handles social media management, brand voice, and the shaping narraative of the brand."
       },
       {
         name: "Shweta Dwivedi",
         role: "Operations & Project Manager",
-        image: "/team/shweta.jpg",
+        image: "/images/team/shweta.jpg",
         description: "Keeps the team on schedule, manages client communication, and ensures seamless delivery."
       },
       {
         name: "Vinit Sen",
         role: "Lead UI/UX Designer",
-        image: "/team/vinit.jpg",
+        image: "/images/team/vinit.jpg",
         description: "Handles the visual identity, website interfaces, and pitch deck design."
       },
       {
         name: "Shivam Sawarn",
         role: "Strategy Consultant",
-        image: "/team/shivam.jpg",
+        image: "/images/team/shivam.jpg",
         description: "Focuses on building the server infrastructure, applications, and digital products."
       },
       {
         name: "Shivalay Rathore",
         role: "Head of Growth",
-        image: "/team/shivalay.jpg",
+        image: "/images/team/shivalay.jpg",
         description: "Focuses on running paid ads, performance marketing, and conversion rate optimization (CRO)."
       },
 
@@ -182,21 +182,6 @@ export const masterConfig = {
       height: 12,
     },
     // Hero image control:
-    heroImages: {
-      maxWidth: "440px",
-      aspectRatio: "4/5",
-      className: "relative mx-auto",
-      home: "home/JPG/Home hero.jpg",
-      websiteSolutions: "hero/website-solutions-hero.webp",
-      websiteSolutionsPremiumStatic: "hero/premium-static-hero.webp",
-      websiteSolutionsCustomEnterprise: "hero/custom-enterprise-hero.webp",
-      websiteSolutionsEcommerce: "hero/ecommerce-hero.webp",
-      brandManagement: "hero/social-management-hero.webp",
-      operatingSystems: "hero/website-solutions-hero.webp",
-      operatingSystemsHealth: "health/jpg/hero.jpg",
-      operatingSystemsEducation: "education/jpg/edu hero.jpg",
-      operatingSystemsFoodHospitality: "food-hospitality/jpg/hero res.jpg",
-    },
     cursor: {
       color: "#16A34A",
       size: 32,

@@ -4,7 +4,7 @@ import type { PlanOption, PlatformOption } from '@/components/site/SystemVariati
 import { site, systems } from './site';
 
 export const SITE_OG_IMAGES = [
-  { url: '/og/home.png', width: 1200, height: 630, alt: 'BrandBase: software for clinics, restaurants and growing businesses, built in Mumbai' },
+  { url: '/images/og/home.png', width: 1200, height: 630, alt: 'BrandBase: software for clinics, restaurants and growing businesses, built in Mumbai' },
 ];
 
 // ---------- Shared shapes ----------
@@ -196,9 +196,9 @@ export const clinic: SystemPage = {
     host: 'medbase.brandbase.in',
     screens: [
       { ...clinicSystem.screen, name: 'Live queue' },
-      { src: '/medbase/consultation.png', alt: 'MedBase consultation screen: patient details, medical history and allergies, prescribed medicines with intake timings, and a dental tooth chart', width: 1751, height: 953, caption: 'MedBase / Consultation', name: 'Consultation' },
-      { src: '/medbase/invoice.png', alt: 'MedBase invoice: medicines and procedures, totals, payment ledger, past bills and a QR code for the patient portal', width: 1743, height: 947, caption: 'MedBase / Invoice', name: 'Invoice' },
-      { src: '/medbase/patient-portal.png', alt: 'MedBase patient portal: past visits with doctor’s notes, prescriptions, services and the paid invoice', width: 1733, height: 952, caption: 'MedBase / Patient portal', name: 'Patient portal' },
+      { src: '/images/products/medbase/consultation.png', alt: 'MedBase consultation screen: patient details, medical history and allergies, prescribed medicines with intake timings, and a dental tooth chart', width: 1751, height: 953, caption: 'MedBase / Consultation', name: 'Consultation' },
+      { src: '/images/products/medbase/invoice.png', alt: 'MedBase invoice: medicines and procedures, totals, payment ledger, past bills and a QR code for the patient portal', width: 1743, height: 947, caption: 'MedBase / Invoice', name: 'Invoice' },
+      { src: '/images/products/medbase/patient-portal.png', alt: 'MedBase patient portal: past visits with doctor’s notes, prescriptions, services and the paid invoice', width: 1733, height: 952, caption: 'MedBase / Patient portal', name: 'Patient portal' },
     ],
   },
   fit: {
@@ -356,9 +356,9 @@ export const restaurant: SystemPage = {
     host: 'foodbase.brandbase.in',
     screens: [
       { ...restaurantSystem.screen, name: 'POS and tables' },
-      { src: '/foodbase/kitchen-display.png', alt: 'Foodbase kitchen display: tickets in prep with each dish, notes and timers', width: 1381, height: 762, caption: 'Foodbase / Kitchen display', name: 'Kitchen display' },
-      { src: '/foodbase/orders.png', alt: 'Foodbase orders list across dine-in, delivery and pickup, with payment and stage', width: 1382, height: 762, caption: 'Foodbase / Orders', name: 'Orders' },
-      { src: '/foodbase/analytics.png', alt: 'Foodbase analytics: revenue, orders per day, top dishes and bookings', width: 1382, height: 762, caption: 'Foodbase / Analytics', name: 'Analytics' },
+      { src: '/images/products/foodbase/kitchen-display.png', alt: 'Foodbase kitchen display: tickets in prep with each dish, notes and timers', width: 1381, height: 762, caption: 'Foodbase / Kitchen display', name: 'Kitchen display' },
+      { src: '/images/products/foodbase/orders.png', alt: 'Foodbase orders list across dine-in, delivery and pickup, with payment and stage', width: 1382, height: 762, caption: 'Foodbase / Orders', name: 'Orders' },
+      { src: '/images/products/foodbase/analytics.png', alt: 'Foodbase analytics: revenue, orders per day, top dishes and bookings', width: 1382, height: 762, caption: 'Foodbase / Analytics', name: 'Analytics' },
     ],
   },
   fit: {
@@ -412,9 +412,9 @@ const customSystem = systems.items.find((s) => s.id === 'custom')!;
 /** DealPulse, a custom system we built. Shown on the custom systems page and on Our work. */
 const dealPulseScreens: NonNullable<SystemPage['demo']>['screens'] = [
   { ...customSystem.screen, name: 'One deal' },
-  { src: '/custom/board.png', alt: 'DealPulse board: deals sorted by gate, from pre-deal to post-M&A', width: 1378, height: 766, caption: 'DealPulse / My deals', name: 'All deals' },
-  { src: '/custom/conversation.png', alt: 'DealPulse conversation log with the assistant answering a question about a warning', width: 1381, height: 762, caption: 'DealPulse / Conversation', name: 'Conversation' },
-  { src: '/custom/assistant.png', alt: 'DealPulse direct messages, where the assistant answers the CFO', width: 1382, height: 763, caption: 'DealPulse / Assistant', name: 'Assistant' },
+  { src: '/images/products/custom/board.png', alt: 'DealPulse board: deals sorted by gate, from pre-deal to post-M&A', width: 1378, height: 766, caption: 'DealPulse / My deals', name: 'All deals' },
+  { src: '/images/products/custom/conversation.png', alt: 'DealPulse conversation log with the assistant answering a question about a warning', width: 1381, height: 762, caption: 'DealPulse / Conversation', name: 'Conversation' },
+  { src: '/images/products/custom/assistant.png', alt: 'DealPulse direct messages, where the assistant answers the CFO', width: 1382, height: 763, caption: 'DealPulse / Assistant', name: 'Assistant' },
 ];
 
 export const customSystems: SystemPage = {
@@ -525,7 +525,7 @@ export const customSystems: SystemPage = {
     cta: 'Tell us what you run',
     host: 'A custom system',
     screens: [
-      { src: '/custom/hiring-board.png', alt: 'Hiring Board, a custom recruiting system: hiring progress for a role, a chart comparing recruiters, and the candidate messages waiting for approval', width: 1826, height: 952, caption: 'Hiring Board / Overview', name: 'Hiring Board' },
+      { src: '/images/products/custom/hiring-board.png', alt: 'Hiring Board, a custom recruiting system: hiring progress for a role, a chart comparing recruiters, and the candidate messages waiting for approval', width: 1826, height: 952, caption: 'Hiring Board / Overview', name: 'Hiring Board' },
       ...dealPulseScreens,
     ],
   },
@@ -687,7 +687,7 @@ export const staticSites: SystemPage = {
       { name: 'Ongoing upkeep', line: 'Security patches, maintenance and copy or photo updates handled when you reach out.', inside: ['Security patches', 'Direct support'] },
     ],
     screen: {
-      src: '/portfolio/cafe coffee.jpg',
+      src: '/images/work/cafe-coffee.jpg',
       alt: 'Make My Day Café static website built by BrandBase',
       width: 1920,
       height: 912,
@@ -836,7 +836,7 @@ export const customWeb: SystemPage = {
       { name: 'Hosting and care', line: 'Free hosting setup, branded email configuration, two free revisions and monthly support plans.', inside: ['Two free revisions', 'Support plans'] },
     ],
     screen: {
-      src: '/portfolio/clinic.jpg',
+      src: '/images/work/clinic.jpg',
       alt: 'Lumen Clinic custom website with online booking and patient portal',
       width: 1920,
       height: 912,
@@ -1008,7 +1008,7 @@ export const ecommerce: SystemPage = {
       { name: 'Security and backups', line: 'PCI-compliant checkout, SSL, automated backups, two free revisions and ongoing care.', inside: ['SSL and backups', 'Two free revisions'] },
     ],
     screen: {
-      src: '/portfolio/caelum.jpg',
+      src: '/images/work/caelum.jpg',
       alt: 'Caelum storefront and order management build by BrandBase',
       width: 1920,
       height: 912,
@@ -1175,7 +1175,7 @@ export const brand: SystemPage = {
       { name: 'Drive asset vault', line: 'All 4K MP4 masters, graphics and Figma files stored permanently in your Google Drive.', inside: ['100% client vault', 'Monthly report'] },
     ],
     screen: {
-      src: '/portfolio/barooq.jpg',
+      src: '/images/work/barooq.jpg',
       alt: 'Baaroq Café visual presence and website built by BrandBase',
       width: 1920,
       height: 912,

@@ -148,7 +148,7 @@ export const hero = {
           { at: 11.4, via: 'Phone', said: 'Is my blood report ready to collect?' },
         ],
         caption: 'MedBase / Live queue',
-        screen: { src: '/medbase/live-queue.png', alt: 'MedBase live queue: patients waiting, with the doctor and at checkout', width: 1742, height: 955 },
+        screen: { src: '/images/products/medbase/live-queue.png', alt: 'MedBase live queue: patients waiting, with the doctor and at checkout', width: 1742, height: 955 },
       },
       {
         from: 13, to: 16, word: 'kitchen', zone: 'Lunch rush',
@@ -158,7 +158,7 @@ export const hero = {
           { at: 14.9, via: 'Table 2', said: 'Can we get the bill, please?' },
         ],
         caption: 'Foodbase / Kitchen display',
-        screen: { src: '/foodbase/kitchen-display.png', alt: 'Foodbase kitchen display: orders by table, with what is cooking and what is ready', width: 1381, height: 762 },
+        screen: { src: '/images/products/foodbase/kitchen-display.png', alt: 'Foodbase kitchen display: orders by table, with what is cooking and what is ready', width: 1381, height: 762 },
       },
       {
         from: 16, to: 19, word: 'business', zone: 'Afternoon admin',
@@ -168,7 +168,7 @@ export const hero = {
           { at: 18.1, via: 'Field team', said: 'Site 12 is installed. Photos uploaded.' },
         ],
         caption: 'DealPulse / Deal tracker',
-        screen: { src: '/custom/deal.png', alt: 'DealPulse, a custom deal tracker: the gates a deal has passed, what is left for the next one, and the key numbers', width: 1381, height: 762 },
+        screen: { src: '/images/products/custom/deal.png', alt: 'DealPulse, a custom deal tracker: the gates a deal has passed, what is left for the next one, and the key numbers', width: 1381, height: 762 },
       },
       {
         from: 19, to: 23, word: 'restaurant', zone: 'Dinner service',
@@ -178,7 +178,7 @@ export const hero = {
           { at: 21.8, via: 'Table 4', said: 'Can you split the bill three ways?' },
         ],
         caption: 'Foodbase / POS and tables',
-        screen: { src: '/foodbase/pos-tables.png', alt: 'Foodbase POS and tables: which tables are free, in the kitchen or served, with open bills', width: 1380, height: 762 },
+        screen: { src: '/images/products/foodbase/pos-tables.png', alt: 'Foodbase POS and tables: which tables are free, in the kitchen or served, with open bills', width: 1380, height: 762 },
       },
     ],
   },
@@ -240,7 +240,7 @@ export const systems = {
       linkLabel: 'The clinic system',
       demo: 'https://medbase.brandbase.in',
       screen: {
-        src: '/medbase/live-queue.png',
+        src: '/images/products/medbase/live-queue.png',
         alt: 'MedBase live queue: patients waiting, with the doctor and at checkout',
         width: 1742,
         height: 955,
@@ -260,7 +260,7 @@ export const systems = {
       linkLabel: 'The restaurant system',
       demo: 'https://foodbase.brandbase.in',
       screen: {
-        src: '/foodbase/pos-tables.png',
+        src: '/images/products/foodbase/pos-tables.png',
         alt: 'Foodbase POS and tables: which tables are free, in the kitchen or served, with open bills',
         width: 1380,
         height: 762,
@@ -279,7 +279,7 @@ export const systems = {
       href: '/custom-systems',
       linkLabel: 'How a custom system works',
       screen: {
-        src: '/custom/deal.png',
+        src: '/images/products/custom/deal.png',
         alt: 'DealPulse, a custom deal tracker: the gates a deal has passed, what is left for the next one, and the key numbers',
         width: 1381,
         height: 762,
@@ -304,15 +304,15 @@ export const front = {
 };
 
 export const work: Work[] = [
-  { name: 'Lumen Clinic', kind: 'Clinics', sector: 'Dermatology clinic', city: 'Patna', built: ['Website', 'Bookings', 'Patient portal'], url: 'https://lumen-clinic.vercel.app/', image: '/portfolio/clinic.jpg' },
-  { name: 'Baaroq', kind: 'Food and cafés', sector: 'Café', city: 'Mumbai', built: ['Website', 'Table reservations', 'Dashboard'], url: 'https://baaroq-mumbai.vercel.app/', image: '/portfolio/barooq.jpg' },
-  { name: 'Caelum', kind: 'Food and cafés', sector: 'Fine dining', city: 'Patna', built: ['Website', 'Order management', 'Dashboard'], url: 'https://caelum-patna.vercel.app/', image: '/portfolio/caelum.jpg' },
-  { name: 'SunBliss Hotel', kind: 'Hotels', sector: 'Hotel', city: 'Patna', built: ['Website', 'Room booking', 'Dashboard'], url: 'https://sunblisspatna.vercel.app/', image: '/portfolio/sunbliss.jpg' },
-  { name: 'Make My Day Café', kind: 'Food and cafés', sector: 'Coffee shop', built: ['Static website', 'Menu updates', 'Local SEO'], url: 'https://make-my-day-cafe.vercel.app/', image: '/portfolio/cafe coffee.jpg' },
-  { name: 'Muscle Fitness Gym', kind: 'Fitness', sector: 'Fitness club', built: ['Website', 'Memberships', 'Class bookings'], url: 'https://muscle-fitness-gym.vercel.app/', image: '/portfolio/gym.jpg' },
-  { name: 'St. Karen’s School', kind: 'Schools', sector: 'Secondary school', built: ['Website', 'Gallery and news', 'School dashboard'], url: 'https://stkarens.vercel.app/', image: '/portfolio/stkarens.jpg' },
-  { name: 'SG International', kind: 'Hotels', sector: 'Hotel', built: ['Website', 'Room booking', 'Dashboard'], url: 'https://sg-international.vercel.app/', image: '/portfolio/sg inter.jpg' },
-  { name: 'EduRise', kind: 'Schools', sector: 'Coaching centre', built: ['Website', 'Admissions', 'Local SEO'], url: 'https://edurise-neon.vercel.app/', image: '/portfolio/edurise.jpg' },
+  { name: 'Lumen Clinic', kind: 'Clinics', sector: 'Dermatology clinic', city: 'Patna', built: ['Website', 'Bookings', 'Patient portal'], url: 'https://lumen-clinic.vercel.app/', image: '/images/work/clinic.jpg' },
+  { name: 'Baaroq', kind: 'Food and cafés', sector: 'Café', city: 'Mumbai', built: ['Website', 'Table reservations', 'Dashboard'], url: 'https://baaroq-mumbai.vercel.app/', image: '/images/work/barooq.jpg' },
+  { name: 'Caelum', kind: 'Food and cafés', sector: 'Fine dining', city: 'Patna', built: ['Website', 'Order management', 'Dashboard'], url: 'https://caelum-patna.vercel.app/', image: '/images/work/caelum.jpg' },
+  { name: 'SunBliss Hotel', kind: 'Hotels', sector: 'Hotel', city: 'Patna', built: ['Website', 'Room booking', 'Dashboard'], url: 'https://sunblisspatna.vercel.app/', image: '/images/work/sunbliss.jpg' },
+  { name: 'Make My Day Café', kind: 'Food and cafés', sector: 'Coffee shop', built: ['Static website', 'Menu updates', 'Local SEO'], url: 'https://make-my-day-cafe.vercel.app/', image: '/images/work/cafe-coffee.jpg' },
+  { name: 'Muscle Fitness Gym', kind: 'Fitness', sector: 'Fitness club', built: ['Website', 'Memberships', 'Class bookings'], url: 'https://muscle-fitness-gym.vercel.app/', image: '/images/work/gym.jpg' },
+  { name: 'St. Karen’s School', kind: 'Schools', sector: 'Secondary school', built: ['Website', 'Gallery and news', 'School dashboard'], url: 'https://stkarens.vercel.app/', image: '/images/work/stkarens.jpg' },
+  { name: 'SG International', kind: 'Hotels', sector: 'Hotel', built: ['Website', 'Room booking', 'Dashboard'], url: 'https://sg-international.vercel.app/', image: '/images/work/sg-inter.jpg' },
+  { name: 'EduRise', kind: 'Schools', sector: 'Coaching centre', built: ['Website', 'Admissions', 'Local SEO'], url: 'https://edurise-neon.vercel.app/', image: '/images/work/edurise.jpg' },
 ];
 
 export const compare = {

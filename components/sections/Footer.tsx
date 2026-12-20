@@ -27,7 +27,7 @@ export function Footer() {
                 <div className="w-full flex items-center justify-center py-16 sm:py-24 border-b border-white/10">
                     <Link href="/" className="w-full block hover:opacity-90 transition-opacity">
                         <Image
-                            src="/brand/logo-light.svg"
+                            src="/images/brand/logo-light.svg"
                             alt="BrandBase Logo"
                             width={1200}
                             height={300}

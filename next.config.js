@@ -77,6 +77,10 @@ const nextConfig = {
       { source: "/management-solutions/education", destination: "/", permanent: true },
       { source: "/management-solutions", destination: "/", permanent: true },
       { source: "/process", destination: "/#process", permanent: true },
+      // Files moved during the public/ reorganisation: keep old shared links working.
+      { source: "/pitchdeck/:n(\\d+).pdf", destination: "/documents/pitchdecks/deck-:n.pdf", permanent: true },
+      { source: "/og-image.png", destination: "/images/og/home.png", permanent: true },
+      { source: "/og-counter.png", destination: "/images/og/home.png", permanent: true },
       {
         source: "/:path*",
         has: [

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Renders the Open Graph share images (1200x630) into public/og/ with the site's own fonts and real
+// Renders the Open Graph share images (1200x630) into public/images/og/ with the site's own fonts and real
 // product screenshots. Run after changing a headline or a screenshot:  node scripts/og-images.mjs
 import fs from 'node:fs';
 import path from 'node:path';
@@ -8,7 +8,7 @@ import { launch } from '../.agents/skills/awwwards/scripts/browser.mjs';
 
 const root = process.cwd();
 const file = (p) => pathToFileURL(path.join(root, p)).href;
-const outDir = path.join(root, 'public', 'og');
+const outDir = path.join(root, 'public', 'images', 'og');
 fs.mkdirSync(outDir, { recursive: true });
 
 /** One card per page that has its own share image. Copy matches the page; no invented numbers. */
@@ -18,28 +18,28 @@ const cards = [
     kicker: 'Mumbai software studio',
     title: 'Software that runs your clinic, restaurant or business.',
     strip: ['MedBase', 'Foodbase', 'Custom systems', 'Websites'],
-    shot: 'public/medbase/live-queue.png',
+    shot: 'public/images/products/medbase/live-queue.png',
   },
   {
     slug: 'medbase',
     kicker: 'MedBase, for clinics',
     title: 'The front desk, without the register.',
     strip: ['Live queue', 'Visit records', 'Billing', 'WhatsApp recalls'],
-    shot: 'public/medbase/live-queue.png',
+    shot: 'public/images/products/medbase/live-queue.png',
   },
   {
     slug: 'foodbase',
     kicker: 'Foodbase, for restaurants and cafés',
     title: 'The kitchen, without the paper slips.',
     strip: ['Table bookings', 'Online orders', 'Kitchen display', 'POS billing'],
-    shot: 'public/foodbase/pos-tables.png',
+    shot: 'public/images/products/foodbase/pos-tables.png',
   },
   {
     slug: 'custom-systems',
     kicker: 'Custom systems',
     title: 'Software built around your business.',
     strip: ['Management systems', 'CRMs', 'Apps', 'B2B software'],
-    shot: 'public/custom/deal.png',
+    shot: 'public/images/products/custom/deal.png',
   },
 ];
 
@@ -80,6 +80,6 @@ for (const c of cards) {
   await page.evaluate(() => document.fonts.ready);
   await page.screenshot({ path: path.join(outDir, `${c.slug}.png`) });
   fs.rmSync(tmp);
-  console.log(`wrote public/og/${c.slug}.png`);
+  console.log(`wrote public/images/og/${c.slug}.png`);
 }
 await browser.close();

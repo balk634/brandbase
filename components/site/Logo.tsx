@@ -1,4 +1,4 @@
-// The BrandBase wordmark, from public/brand/logo-dark.svg. "Brand" and "Base" take their colours
+// The BrandBase wordmark, from public/images/brand/logo-dark.svg. "Brand" and "Base" take their colours
 // from --logo-a and --logo-b so the mark can sit on the front, the back office or the shutter.
 export function Logo({ className, title = 'BrandBase' }: { className?: string; title?: string | null }) {
   return (

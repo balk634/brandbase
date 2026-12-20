@@ -58,7 +58,7 @@ export function JsonLd() {
       height: 512,
       caption: "BrandBase Logo",
     },
-    image: `${baseUrl}/og/home.png`,
+    image: `${baseUrl}/images/og/home.png`,
     description: site.description,
     foundingLocation: {
       "@type": "Place",
