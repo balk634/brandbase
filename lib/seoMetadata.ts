@@ -101,10 +101,10 @@ export function buildPageMetadata({
 }
 
 const DEFAULT_SITE_OG_IMAGE = {
-  url: "/og-counter.png",
+  url: "/og/home.png",
   width: 1200,
   height: 630,
-  alt: "BrandBase: both sides of the counter",
+  alt: "BrandBase: software for clinics, restaurants and growing businesses, built in Mumbai",
 };
 
 export function buildSiteMetadata({

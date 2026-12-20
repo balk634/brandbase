@@ -19,8 +19,6 @@ const two = (n: number) => String(n).padStart(2, '0');
 export function SystemPage({ data }: { data: Data }) {
   const baseUrl = site.url.replace(/\/+$/, '');
   const pageUrl = `${baseUrl}${data.path}`;
-  const isClinic = data.path === '/medbase';
-  const isRestaurant = data.path === '/foodbase';
 
   const offerItems =
     data.modules.planOptions?.map((p) => ({
@@ -63,59 +61,58 @@ export function SystemPage({ data }: { data: Data }) {
     },
   };
 
-  const softwareNode: Record<string, unknown> | null = isClinic
+  // Products with their own name, demo and price range. Prices match the pricing page.
+  const products: Record<string, { name: string; sub: string; os: string; demo?: string; audience: string; min: number; max?: number }> = {
+    '/medbase': { name: 'MedBase', sub: 'Clinic Management Software', os: 'Web, Android, iOS', demo: 'https://medbase.brandbase.in', audience: 'General, dental and skin clinics', min: 18000, max: 32000 },
+    '/foodbase': { name: 'Foodbase', sub: 'Restaurant Management & POS Software', os: 'Web', demo: 'https://foodbase.brandbase.in', audience: 'Restaurants, cafés, cloud kitchens and bakeries', min: 18000, max: 30000 },
+    '/custom-systems': { name: 'BrandBase custom systems', sub: 'Custom Business Software, CRM and B2B Portals', os: 'Web', audience: 'Businesses that need software built around their own workflow', min: 15000 },
+  };
+  const product = products[data.path];
+  const screenshots = (data.demo?.screens.filter((x) => !x.placeholder) ?? [data.modules.screen]).map((x) => ({
+    '@type': 'ImageObject',
+    url: `${baseUrl}${x.src}`,
+    caption: x.caption,
+    description: x.alt,
+    width: x.width,
+    height: x.height,
+  }));
+
+  const softwareNode: Record<string, unknown> | null = product
     ? {
         '@type': 'SoftwareApplication',
         '@id': `${pageUrl}#software`,
-        name: 'MedBase',
+        name: product.name,
         applicationCategory: 'BusinessApplication',
-        applicationSubCategory: 'Clinic Management Software',
-        operatingSystem: 'Web, Android, iOS',
+        applicationSubCategory: product.sub,
+        operatingSystem: product.os,
         url: pageUrl,
-        sameAs: 'https://medbase.brandbase.in',
+        mainEntityOfPage: pageUrl,
+        ...(product.demo ? { sameAs: product.demo } : {}),
         description: data.meta.description,
+        inLanguage: 'en-IN',
         featureList: data.modules.items.map((m) => `${m.name}: ${m.line}`),
-        screenshot: `${baseUrl}${data.modules.screen.src}`,
+        screenshot: screenshots,
+        image: screenshots[0]?.url,
+        audience: { '@type': 'BusinessAudience', audienceType: product.audience },
+        countriesSupported: 'IN',
         provider: { '@id': `${baseUrl}/#organization` },
+        publisher: { '@id': `${baseUrl}/#organization` },
         offers: {
           '@type': 'Offer',
+          url: `${baseUrl}/contact`,
           priceCurrency: 'INR',
-          price: '18000',
+          price: String(product.min),
+          availability: 'https://schema.org/InStock',
+          seller: { '@id': `${baseUrl}/#organization` },
           priceSpecification: {
             '@type': 'PriceSpecification',
-            minPrice: 18000,
-            maxPrice: 32000,
+            minPrice: product.min,
+            ...(product.max ? { maxPrice: product.max } : {}),
             priceCurrency: 'INR',
           },
         },
       }
-    : isRestaurant
-      ? {
-          '@type': 'SoftwareApplication',
-          '@id': `${pageUrl}#software`,
-          name: 'Foodbase',
-          applicationCategory: 'BusinessApplication',
-          applicationSubCategory: 'Restaurant Management & POS Software',
-          operatingSystem: 'Web',
-          url: pageUrl,
-          sameAs: 'https://foodbase.brandbase.in',
-          description: data.meta.description,
-          featureList: data.modules.items.map((m) => `${m.name}: ${m.line}`),
-          screenshot: `${baseUrl}${data.modules.screen.src}`,
-          provider: { '@id': `${baseUrl}/#organization` },
-          offers: {
-            '@type': 'Offer',
-            priceCurrency: 'INR',
-            price: '18000',
-            priceSpecification: {
-              '@type': 'PriceSpecification',
-              minPrice: 18000,
-              maxPrice: 30000,
-              priceCurrency: 'INR',
-            },
-          },
-        }
-      : null;
+    : null;
 
   const faqNode: Record<string, unknown> = {
     '@type': 'FAQPage',

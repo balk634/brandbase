@@ -38,7 +38,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       lastModified: SITE_LAST_MOD,
       images: [
-        "/og-counter.png",
+        "/og/home.png",
         clinic.modules.screen.src,
         restaurant.modules.screen.src,
         "/custom/deal.png",
@@ -49,7 +49,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
       changeFrequency: "weekly",
       lastModified: SITE_LAST_MOD,
-      images: [clinic.modules.screen.src],
+      images: clinic.demo?.screens.map((s) => s.src) ?? [clinic.modules.screen.src],
     },
     {
       path: restaurant.path,

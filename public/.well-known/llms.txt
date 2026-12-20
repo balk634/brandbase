@@ -1,6 +1,6 @@
 # BrandBase | Clinic, Restaurant & Custom Business Software
 
-> BrandBase is a Mumbai software and web studio. We build the operational software ("back office") that clinics, restaurants, and growing businesses run on, paired with the websites and brand presence ("front of house") their customers find.
+> BrandBase is a Mumbai software and web studio. We build the software clinics, restaurants and growing businesses run on (MedBase, Foodbase and custom systems such as CRMs and B2B portals), and the websites and brand presence their customers find.
 
 - Website: https://brandbase.in
 - Full AI Compendium: https://brandbase.in/llms-full.txt
@@ -8,13 +8,13 @@
 - Contact: info@brandbase.in | +91 99391 46979 | https://brandbase.in/contact
 - Per-page Markdown: Send `Accept: text/markdown` to any page URL or request `/api/agent-markdown?path=/route`
 
-## Back Office: Business Management Systems
+## Business Management Systems
 
-- [MedBase Clinic Management System](https://brandbase.in/medbase): Software for general, dental, and skin clinics. Includes live queue, appointments, visit records and prescriptions, billing with split UPI/cash/card payments, pharmacy batch and expiry stock, automated WhatsApp recalls and Google review routing, patient portal (English, Hindi, Marathi), staff attendance and payroll, and multi-branch permissions. Live demo: https://medbase.brandbase.in
+- [MedBase Clinic Management System](https://brandbase.in/medbase): Software for general, dental, and skin clinics. Includes live queue, appointments, consultations with prescriptions and a dental tooth chart, printable invoices with a patient portal QR code, billing with split UPI/cash/card payments, pharmacy batch and expiry stock, automated WhatsApp recalls and Google review routing, patient portal (English, Hindi, Marathi), staff attendance and payroll, and multi-branch permissions. Live demo: https://medbase.brandbase.in
 - [Foodbase Restaurant Management System](https://brandbase.in/foodbase): Software for independent restaurants, cafés, cloud kitchens, and bakeries. Includes online table bookings guests can modify from email, commission-free delivery and pickup orders with Razorpay or cash, live order tracking, kitchen display screen (KDS), dine-in POS billing, daily menu stock limits, promo codes, CSV sales reports, Telegram alerts, and multi-outlet control. Live demo: https://foodbase.brandbase.in
 - [Custom Business Systems](https://brandbase.in/custom-systems): Tailored software built from scratch around how a business works: management systems (operations, stock, orders, dispatch, staff), CRMs (leads, follow-ups, quotes, pipeline), customer and staff apps that open on any phone, and B2B software such as dealer, distributor and client portals with per-client pricing, orders and invoices. Roles and approvals, WhatsApp and email alerts, Razorpay or Paytm payments, dashboards and integrations. Example build: DealPulse, a deal tracker. Builds start at ₹15,000 with a fixed price agreed before work starts and no per-user fees.
 
-## Front of House: Websites & Brand Growth
+## Websites & Brand Growth
 
 - [Premium Static Websites](https://brandbase.in/website-solutions/premium-static-websites): Fast custom static websites on a monthly or annual plan with zero upfront fee, logo and brand guidelines, local SEO schema, contact forms, managed hosting, and ongoing edits. Launch in under 14 business days; 12-month discounted code buyout option available.
 - [Custom Web Design](https://brandbase.in/website-solutions/custom-web-design): Bespoke Next.js websites with built-in appointment booking, client or patient login portals, dynamic headless CMS editing, structured search schema, and CRM-ready lead forwarding. Build time: 14 to 28 days.

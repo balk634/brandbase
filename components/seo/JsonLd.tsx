@@ -58,7 +58,7 @@ export function JsonLd() {
       height: 512,
       caption: "BrandBase Logo",
     },
-    image: `${baseUrl}/og-counter.png`,
+    image: `${baseUrl}/og/home.png`,
     description: site.description,
     foundingLocation: {
       "@type": "Place",
@@ -77,6 +77,9 @@ export function JsonLd() {
       "Restaurant management software",
       "Foodbase restaurant POS and KDS",
       "Custom business management systems",
+      "Custom CRM development",
+      "B2B portal and dealer software",
+      "Customer and staff apps",
       "Next.js web development",
       "eCommerce development",
       "Brand management",

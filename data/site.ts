@@ -45,7 +45,7 @@ export const site = {
   url: 'https://brandbase.in',
   title: 'BrandBase | Clinic, restaurant and custom business software',
   description:
-    'BrandBase builds the software clinics, restaurants and growing businesses run on, and the websites their customers find them through. Based in Mumbai.',
+    'Mumbai studio building MedBase for clinics, Foodbase for restaurants, and custom systems, CRMs and B2B software, plus the websites that bring customers in.',
   email: 'info@brandbase.in',
   phone: '+91 99391 46979',
   phoneHref: 'tel:+919939146979',
@@ -148,7 +148,7 @@ export const hero = {
           { at: 11.4, via: 'Phone', said: 'Is my blood report ready to collect?' },
         ],
         caption: 'MedBase / Live queue',
-        screen: { src: '/medbase/live-queue.png', alt: 'MedBase live queue: patients waiting, with the doctor and at checkout', width: 1381, height: 762 },
+        screen: { src: '/medbase/live-queue.png', alt: 'MedBase live queue: patients waiting, with the doctor and at checkout', width: 1742, height: 955 },
       },
       {
         from: 13, to: 16, word: 'kitchen', zone: 'Lunch rush',
@@ -242,8 +242,8 @@ export const systems = {
       screen: {
         src: '/medbase/live-queue.png',
         alt: 'MedBase live queue: patients waiting, with the doctor and at checkout',
-        width: 1381,
-        height: 762,
+        width: 1742,
+        height: 955,
         caption: 'MedBase / Live queue',
       },
     },

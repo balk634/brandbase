@@ -3,7 +3,7 @@ import assert from "node:assert";
 import fs from "node:fs";
 import path from "node:path";
 import { buildSiteMetadata, NON_INDEXABLE_ROUTES } from "@/lib/seoMetadata";
-import { prefersMarkdown, resolveRouteMarkdown } from "@/lib/agentMarkdown";
+import { buildFullLlmsCompendium, prefersMarkdown, resolveRouteMarkdown } from "@/lib/agentMarkdown";
 import { GET as getRobotsTxt } from "@/app/robots.txt/route";
 import { buildBreadcrumbNodes } from "@/components/seo/PageSchema";
 import { site } from "@/data/site";
@@ -108,10 +108,8 @@ test("AI discovery files exist and exclude retired URLs", () => {
     path.join(process.cwd(), "public", ".well-known", "llms.txt"),
     "utf8"
   );
-  const llmsFull = fs.readFileSync(
-    path.join(process.cwd(), "public", "llms-full.txt"),
-    "utf8"
-  );
+  // llms-full.txt is served by app/llms-full.txt/route.ts, built from the same data
+  const llmsFull = buildFullLlmsCompendium();
 
   assert.strictEqual(llms, wellKnownLlms, "llms.txt and .well-known/llms.txt must match");
   assert.ok(llmsFull.length > 10000, "llms-full.txt should be comprehensive");

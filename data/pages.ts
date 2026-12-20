@@ -4,7 +4,7 @@ import type { PlanOption, PlatformOption } from '@/components/site/SystemVariati
 import { site, systems } from './site';
 
 export const SITE_OG_IMAGES = [
-  { url: '/og-counter.png', width: 1200, height: 630, alt: 'BrandBase: both sides of the counter' },
+  { url: '/og/home.png', width: 1200, height: 630, alt: 'BrandBase: software for clinics, restaurants and growing businesses, built in Mumbai' },
 ];
 
 // ---------- Shared shapes ----------
@@ -88,9 +88,9 @@ const restaurantSystem = systems.items.find((s) => s.id === 'restaurant')!;
 export const clinic: SystemPage = {
   path: '/medbase',
   meta: {
-    title: 'MedBase clinic software: queue, records and billing | BrandBase',
+    title: 'MedBase clinic management software for India | BrandBase',
     description:
-      'MedBase runs a general, dental or skin clinic from one place: live queue, visit records, bills, medicine stock, WhatsApp recalls and a patient app.',
+      'MedBase runs a general, dental or skin clinic: live queue, consultations with tooth charts, invoices, medicine stock, WhatsApp recalls and a patient portal.',
   },
   hero: {
     where: 'Clinic system',
@@ -196,9 +196,9 @@ export const clinic: SystemPage = {
     host: 'medbase.brandbase.in',
     screens: [
       { ...clinicSystem.screen, name: 'Live queue' },
-      { src: '/medbase/patient-records.png', alt: 'MedBase patient record with past visits and prescriptions', width: 1381, height: 762, caption: 'MedBase / Visit records', name: 'Visit records', placeholder: true },
-      { src: '/medbase/billing.png', alt: 'MedBase billing desk with payments and dues', width: 1381, height: 762, caption: 'MedBase / Billing', name: 'Billing', placeholder: true },
-      { src: '/medbase/pharmacy.png', alt: 'MedBase pharmacy stock with batches and expiry dates', width: 1381, height: 762, caption: 'MedBase / Pharmacy stock', name: 'Pharmacy stock', placeholder: true },
+      { src: '/medbase/consultation.png', alt: 'MedBase consultation screen: patient details, medical history and allergies, prescribed medicines with intake timings, and a dental tooth chart', width: 1751, height: 953, caption: 'MedBase / Consultation', name: 'Consultation' },
+      { src: '/medbase/invoice.png', alt: 'MedBase invoice: medicines and procedures, totals, payment ledger, past bills and a QR code for the patient portal', width: 1743, height: 947, caption: 'MedBase / Invoice', name: 'Invoice' },
+      { src: '/medbase/patient-portal.png', alt: 'MedBase patient portal: past visits with doctor’s notes, prescriptions, services and the paid invoice', width: 1733, height: 952, caption: 'MedBase / Patient portal', name: 'Patient portal' },
     ],
   },
   fit: {
@@ -247,7 +247,7 @@ export const clinic: SystemPage = {
 export const restaurant: SystemPage = {
   path: '/foodbase',
   meta: {
-    title: 'Foodbase restaurant POS, bookings and kitchen screen | BrandBase',
+    title: 'Foodbase restaurant POS and management software | BrandBase',
     description:
       'Foodbase runs table bookings, commission-free delivery and pickup orders, a kitchen screen, dine-in billing and sales reports from one place. Built in Mumbai.',
   },
@@ -420,7 +420,7 @@ const dealPulseScreens: NonNullable<SystemPage['demo']>['screens'] = [
 export const customSystems: SystemPage = {
   path: '/custom-systems',
   meta: {
-    title: 'Custom software: management systems, CRMs, apps and B2B software | BrandBase',
+    title: 'Custom software, CRMs and B2B systems | BrandBase',
     description:
       'Management systems, CRMs, customer and staff apps, and B2B software, built from a blank page around how your business works. From ₹15,000, no per-user fees.',
   },
