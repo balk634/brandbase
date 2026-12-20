@@ -50,10 +50,10 @@ Every business runs its own way, so we build around yours. Clinics and restauran
 
 ### Custom systems
 
-- **For**: For any business, any workflow. Approvals, dispatch, inventory, admissions: if your team runs it, we can build it.
+- **For**: For any business. Management systems, CRMs, apps for customers and staff, and B2B software for the businesses you sell to.
 - **What it is**: Built from a blank page around how your team already works. DealPulse, shown here, is a deal tracker we made this way, with an assistant that answers questions about each deal.
 - **What it fixes**: Work that lives in spreadsheets, WhatsApp groups and one person’s memory moves into one place. Everyone sees what’s next, what’s stuck and who has it.
-- **Modules**: Your workflow, step by step, Roles and approvals, Files and sign-offs in one place, WhatsApp and email alerts, Razorpay or Paytm payments
+- **Modules**: Management systems, CRM and sales pipeline, Customer and staff apps, B2B and dealer portals, WhatsApp and email alerts, Razorpay or Paytm payments
 - **Page**: https://brandbase.in/custom-systems
 
 ## The side your customers see.

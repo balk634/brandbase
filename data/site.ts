@@ -68,7 +68,7 @@ export const nav = {
       items: [
         { label: 'MedBase', note: 'For clinics', href: '/medbase' },
         { label: 'Foodbase', note: 'For restaurants and cafés', href: '/foodbase' },
-        { label: 'Custom systems', note: 'For any other business', href: '/custom-systems' },
+        { label: 'Custom systems', note: 'CRMs, apps and B2B software', href: '/custom-systems' },
       ],
     },
     {
@@ -163,9 +163,9 @@ export const hero = {
       {
         from: 16, to: 19, word: 'business', zone: 'Afternoon admin',
         inbox: [
-          { at: 16.05, via: 'Email', said: 'Who signed off the vendor bill?' },
-          { at: 17.0, via: 'WhatsApp', said: 'Has the Andheri site visit been approved?' },
-          { at: 18.1, via: 'Email', said: 'Need this month’s numbers before 7.' },
+          { at: 16.05, via: 'Email', said: 'Can you send the revised quote today?' },
+          { at: 17.0, via: 'Dealer', said: 'Need 40 more cartons at our usual rate.' },
+          { at: 18.1, via: 'Field team', said: 'Site 12 is installed. Photos uploaded.' },
         ],
         caption: 'DealPulse / Deal tracker',
         screen: { src: '/custom/deal.png', alt: 'DealPulse, a custom deal tracker: the gates a deal has passed, what is left for the next one, and the key numbers', width: 1381, height: 762 },
@@ -202,8 +202,8 @@ export const hero = {
     },
     {
       name: 'Custom systems',
-      forWho: 'For any other business',
-      line: 'Approvals, dispatch, inventory, admissions. If your team runs it, we build it.',
+      forWho: 'Tailored to your business',
+      line: 'Management systems, CRMs, apps and B2B software, built around how you work.',
       href: '/custom-systems',
       linkLabel: 'How it works',
     },
@@ -270,12 +270,12 @@ export const systems = {
     {
       id: 'custom',
       name: 'Custom systems',
-      forWho: 'For any business, any workflow. Approvals, dispatch, inventory, admissions: if your team runs it, we can build it.',
+      forWho: 'For any business. Management systems, CRMs, apps for customers and staff, and B2B software for the businesses you sell to.',
       what: 'Built from a blank page around how your team already works. DealPulse, shown here, is a deal tracker we made this way, with an assistant that answers questions about each deal.',
       solves: 'Work that lives in spreadsheets, WhatsApp groups and one person’s memory moves into one place. Everyone sees what’s next, what’s stuck and who has it.',
       heardBy: 'What the team sees first thing',
       message: 'One thing is left for gate 1. Everything else on the deal is on track.',
-      modules: ['Your workflow, step by step', 'Roles and approvals', 'Files and sign-offs in one place', 'WhatsApp and email alerts', 'Razorpay or Paytm payments'],
+      modules: ['Management systems', 'CRM and sales pipeline', 'Customer and staff apps', 'B2B and dealer portals', 'WhatsApp and email alerts', 'Razorpay or Paytm payments'],
       href: '/custom-systems',
       linkLabel: 'How a custom system works',
       screen: {
