@@ -15,7 +15,7 @@ const TERMS_TOC = [
   { id: 'term-3', label: '3. User representations' },
   { id: 'term-4', label: '4. Data privacy' },
   { id: 'term-5', label: '5. Payment terms' },
-  { id: 'term-6', label: '6. Ownership transfer' },
+  { id: 'term-6', label: '6. Ownership' },
   { id: 'term-7', label: '7. Third-party services' },
   { id: 'term-8', label: '8. Prohibited uses' },
   { id: 'term-9', label: '9. Liability limits' },
@@ -44,7 +44,7 @@ export default function TermsPage() {
     <dl aria-label="Engagement summary">
       <div>
         <dt>Custom builds</dt>
-        <dd>Code, assets and domain transfer on final payment</dd>
+        <dd>Client owns the code, assets and domain from day one</dd>
       </div>
       <div>
         <dt>Pay monthly</dt>
@@ -79,7 +79,7 @@ export default function TermsPage() {
       aside={clausesAside}
       next={{ label: 'Questions about any of this', name: 'Talk to us', href: '/contact' }}
     >
-      <p className="lg__lead">Last updated: 6 December 2026</p>
+      <p className="lg__lead">Last updated: 23 December 2026</p>
 
       <h2 id="term-1">1. Agreement to terms</h2>
       <p>
@@ -109,7 +109,7 @@ export default function TermsPage() {
 
       <h2 id="term-6">6. Intellectual property and ownership</h2>
       <p>
-        <strong>For Custom Builds:</strong> Full ownership of the website&apos;s frontend code, design assets, and domain transfers to the client <em>only after</em> the final invoice is paid in full.
+        <strong>For Custom Builds:</strong> The client has full ownership of the project&apos;s code, design assets, and domain from day one.
       </p>
       <p>
         <strong>For Pay Monthly Plans:</strong> BrandBase retains ownership of the codebase and infrastructure. The client retains ownership of their brand assets, logos, and provided text.

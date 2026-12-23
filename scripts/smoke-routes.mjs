@@ -59,7 +59,6 @@ try {
   await assertResponse("/our-work", 200, "Lumen Clinic");
   await assertResponse("/about", 200, "BrandBase");
   await assertResponse("/contact", 200, "Contact");
-  await assertResponse("/pitchdecks", 200, "Pitch decks an investor can follow");
   await assertResponse("/pricing", 200, "noindex", {
     requiredHeader: { "x-robots-tag": "noindex" },
   });
@@ -104,6 +103,8 @@ try {
   await assertRedirect("/operating-systems/food-hospitality", "/foodbase");
   await assertRedirect("/social-media-growth", "/growth");
   await assertRedirect("/digital-marketing", "/");
+  await assertRedirect("/pitchdecks", "/");
+  await assertRedirect("/documents/pitchdecks/deck-1.pdf", "/");
   await assertRedirect("/website-solutions/website-redesign", "/website-solutions/custom-web-design");
 
   console.log("Legacy redirects OK -> /");

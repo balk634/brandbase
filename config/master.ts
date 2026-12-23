@@ -140,7 +140,7 @@ export const masterConfig = {
         name: "Vinit Sen",
         role: "Lead UI/UX Designer",
         image: "/images/team/vinit.jpg",
-        description: "Handles the visual identity, website interfaces, and pitch deck design."
+        description: "Handles the visual identity and website interfaces."
       },
       {
         name: "Shivam Sawarn",
@@ -289,7 +289,7 @@ export const masterConfig = {
       },
       {
         q: "Do I own my website and data?",
-        a: "100%. Once your custom project is paid, or your initial monthly contract matures, you own the domain, the code, and all database records. No hostage situations.",
+        a: "100%. On a custom project you own the domain, the code, and all database records from day one. On a monthly plan, you own them once your initial contract matures. No hostage situations.",
       },
       {
         q: "Can I start small and scale up?",

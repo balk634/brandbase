@@ -143,7 +143,7 @@ export const home = {
     oursLine: '1 hosting fee, every month',
     facts: [
       { name: 'Your data', line: 'It sits in your own private database. Nobody else can sell it, lock it or lose it.' },
-      { name: 'Your code', line: 'Once it’s paid for, it belongs to you. Any good developer can pick it up after us.' },
+      { name: 'Your code', line: 'It belongs to you from day one. Any good developer can pick it up after us.' },
       { name: 'Your first day', line: 'We train your staff and set up their logins, so they start on the day it goes live.' },
     ],
   },

@@ -25,11 +25,11 @@
 ## Portfolio & Studio
 
 - [Our Work](https://brandbase.in/our-work): 9 live client shopfronts across clinics, cafés, restaurants, hotels, schools, and fitness (Lumen Clinic, Baaroq, Caelum, SunBliss Hotel, Make My Day Café, Muscle Fitness Gym, St. Karen's School, SG International, EduRise), plus MedBase, Foodbase, and a custom system shown as an example.
-- [About BrandBase](https://brandbase.in/about): Studio story, house rules (no per-seat login fees, client owns code and data once paid, milestone delivery), and technology stack (PostgreSQL, Appwrite, Next.js, WhatsApp Business API, Razorpay, Paytm, Cal.com).
+- [About BrandBase](https://brandbase.in/about): Studio story, house rules (no per-seat login fees, client owns code and data from day one, milestone delivery), and technology stack (PostgreSQL, Appwrite, Next.js, WhatsApp Business API, Razorpay, Paytm, Cal.com).
 - [Contact](https://brandbase.in/contact): Book a 15-to-30-minute call, send a scoping slip, or message on WhatsApp. Replies within 24 hours.
 
 ## Legal & Policies
 
 - [Legal Notice](https://brandbase.in/legal-notice): Registered entity details (Sole Proprietorship, Mumbai, Maharashtra, India; GSTIN: 10DHEPB0541R1ZN).
 - [Privacy Policy](https://brandbase.in/privacy-policy): GDPR, CCPA, and India DPDP Act compliance details.
-- [Terms of Service](https://brandbase.in/terms): Payment milestones, code and domain ownership transfer terms, and Mumbai jurisdiction.
+- [Terms of Service](https://brandbase.in/terms): Payment milestones, code and domain ownership terms, and Mumbai jurisdiction.

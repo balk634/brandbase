@@ -812,7 +812,7 @@ export const customWeb: SystemPage = {
   },
   modules: {
     title: 'What’s inside.',
-    intro: 'Custom UI, clean Next.js code and real business plumbing, all owned by you once the final invoice is cleared.',
+    intro: 'Custom UI, clean Next.js code and real business plumbing, all owned by you from day one.',
     variant: 'anatomy',
     items: [
       { name: 'Brand and UI design', line: 'Logo, brand guidelines and bespoke interface design built around your goals.', inside: ['Logo and kit', 'Custom UI design'] },
@@ -845,7 +845,7 @@ export const customWeb: SystemPage = {
     yes: [
       'Established businesses, clinics and agencies scaling operations',
       'Teams needing custom bookings, portals or dynamic portfolios',
-      'Owners wanting full code and domain ownership once paid',
+      'Owners wanting full code and domain ownership from day one',
       'Brands looking for one long-term partner across site and systems',
     ],
     noTitle: 'Not built for',
@@ -1278,7 +1278,7 @@ export const aboutPage = {
     items: [
       { rule: 'The software fits the business. Never the other way round.', why: 'We map how your day runs before we design a single screen.' },
       { rule: 'No fee for every login.', why: 'Add staff whenever you like. Hosting is one flat fee.' },
-      { rule: 'Your code. Your data.', why: 'Once the work is paid for, the code, the domain and every record are yours to keep.' },
+      { rule: 'Your code. Your data.', why: 'The code, the domain and every record are yours from day one.' },
       { rule: 'Faster than the register, or it isn’t done.', why: 'If the desk needs more than a few taps to log a visit, they’ll go back to paper. We redesign until they don’t.' },
       { rule: 'You see it working before we move on.', why: 'We build in milestones and show each one live before the next begins.' },
     ],

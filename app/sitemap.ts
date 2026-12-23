@@ -24,7 +24,6 @@ type SitemapEntryConfig = {
 
 const SITE_LAST_MOD = "2026-12-20";
 const GROWTH_LAST_MOD = "2026-12-22";
-const PITCHDECKS_LAST_MOD = "2026-12-07";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = site.url.replace(/\/+$/, "");
@@ -130,12 +129,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
       changeFrequency: "monthly",
       lastModified: SITE_LAST_MOD,
-    },
-    {
-      path: "/pitchdecks",
-      priority: 0.7,
-      changeFrequency: "monthly",
-      lastModified: PITCHDECKS_LAST_MOD,
     },
     {
       path: "/legal-notice",

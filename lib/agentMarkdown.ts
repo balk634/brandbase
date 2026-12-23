@@ -417,26 +417,6 @@ export function resolveRouteMarkdown(rawPath: string): MarkdownResolution {
       return { markdown: renderAboutMarkdown(), found: true, noIndex: false };
     case "/contact":
       return { markdown: renderContactMarkdown(), found: true, noIndex: false };
-    case "/pitchdecks":
-      return {
-        markdown: [
-          "# Investor Pitch Deck Design",
-          "",
-          `> Canonical URL: ${site.url}/pitchdecks`,
-          "> Summary: Narrative-driven pitch deck design services for startups and growth companies seeking institutional capital.",
-          "",
-          "A curated gallery of narrative-driven presentations designed by BrandBase to communicate complex business models, secure institutional capital, and command the room.",
-          "",
-          "## Contact BrandBase",
-          "",
-          `- Book a call: ${site.url}/contact`,
-          `- Email: ${site.email}`,
-          `- Phone: ${site.phone}`,
-          `- Location: ${site.city}, India`,
-        ].join("\n"),
-        found: true,
-        noIndex: false,
-      };
     case "/legal-notice":
       return {
         markdown: `# ${legalMeta.legalNotice.hero.title}\n\n> Canonical URL: ${site.url}/legal-notice\n\n${legalMeta.legalNotice.hero.intro}\n\n- Trade Name: BrandBase (Sole Proprietorship, India)\n- GSTIN: 10DHEPB0541R1ZN\n- Location: Mumbai, Maharashtra, India\n- Email: ${site.email}\n- Phone: ${site.phone}`,

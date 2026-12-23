@@ -77,9 +77,12 @@ const nextConfig = {
       { source: "/management-solutions/food-hospitality", destination: "/foodbase", permanent: true },
       { source: "/management-solutions/education", destination: "/", permanent: true },
       { source: "/management-solutions", destination: "/", permanent: true },
+      // The pitch decks are retired, page and PDFs.
+      { source: "/pitchdecks", destination: "/", permanent: true },
+      { source: "/pitchdeck/:path*", destination: "/", permanent: true },
+      { source: "/documents/pitchdecks/:path*", destination: "/", permanent: true },
       { source: "/process", destination: "/#process", permanent: true },
       // Files moved during the public/ reorganisation: keep old shared links working.
-      { source: "/pitchdeck/:n(\\d+).pdf", destination: "/documents/pitchdecks/deck-:n.pdf", permanent: true },
       { source: "/og-image.png", destination: "/images/og/home.png", permanent: true },
       { source: "/og-counter.png", destination: "/images/og/home.png", permanent: true },
       {

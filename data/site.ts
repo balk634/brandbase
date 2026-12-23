@@ -154,7 +154,7 @@ export const faq = {
     },
     {
       q: 'Do I own my website and data?',
-      a: 'Yes. Once the project is paid for, or your monthly contract completes its term, the domain, the code and every database record are yours.',
+      a: 'Yes. On a custom project, the domain, the code and every database record are yours from day one. On a monthly plan, they are yours once the contract completes its term.',
     },
     {
       q: 'Can we start small?',

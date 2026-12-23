@@ -85,7 +85,6 @@ test("resolveRouteMarkdown - returns page-specific markdown for every indexable 
     "/our-work",
     "/about",
     "/contact",
-    "/pitchdecks",
   ];
 
   for (const route of routes) {

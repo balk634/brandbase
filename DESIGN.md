@@ -4,8 +4,7 @@ Source of truth for how brandbase.in looks, moves and reads. `app/(site)/site.cs
 code. When something new is needed, write it here first, then build it.
 
 December 2026: this replaces the earlier system ("The Counter": shutters, slips, carbon copies, a day clock,
-mono labels). None of that comes back. Every page on the site now runs on this system, `/calc` and `/pitchdecks`
-included.
+mono labels). None of that comes back. Every page on the site now runs on this system, `/calc` included.
 
 ## Who it is for
 
@@ -195,9 +194,6 @@ Our work, About, Contact, Pricing, the legal pages and the 404. White or paper t
 - **404:** says so, and offers the five places people usually want, each with its object.
 - **Error** (`app/(site)/error.tsx`): says it broke, offers another try and WhatsApp. It switches the animations off, so
   nothing on a half-loaded page stays hidden.
-- **Pitch decks** (`/pitchdecks`, `data/decks.ts`): three covers dealt out like slides, all nine as PDFs with their
-  length and size, then two slide sets. The decks carry the name NodeCraft, so the page calls them samples, never
-  client work.
 - **Quote tool** (`/calc`, `components/site/calc/`): our own MedBase calculator, `noindex` and out of the menus. The
   prices, discounts and the text it copies live in `Calculator.tsx` only.
 
