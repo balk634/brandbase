@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256"><title>Foodbase</title><g transform="translate(-13.06 -13.91) scale(1.102)">
+  <title id="title">Foodbase logo (small-size cut)</title>
+  <g id="symbol" fill="#DC2626">
+    <circle cx="89.9" cy="33.9" r="19"/>
+    <path d="M 67.4 181.0 L 208.3 124.1 A 8 8 0 0 0 212.8 113.6 A 82 82 0 0 0 57.0 176.6 A 8 8 0 0 0 67.4 181.0 Z"/>
+    <path d="M 28 204 L 228 204 A 10 10 0 0 1 238 214 C 238 228 220 238 196 238 L 60 238 C 36 238 18 228 18 214 A 10 10 0 0 1 28 204 Z"/>
+  </g>
+</g></svg>

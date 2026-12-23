@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">Foodbase app icon</title>
+  <defs>
+    <linearGradient id="app-bg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="256" y2="256">
+      <stop offset="0%" stop-color="#DC2626"/>
+      <stop offset="52%" stop-color="#B91C1C"/>
+      <stop offset="100%" stop-color="#7F1D1D"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="256" height="256" rx="56" fill="url(#app-bg)"/>
+  <g transform="translate(46 43) scale(0.64)">
+    <path d="M 89.1 56.4 L 109.8 48.8 Q 117.1 63.2 127.8 72.1 L 90.2 85.7 Q 92.7 72.1 89.1 56.4 Z" fill="#FFFFFF"/>
+    <circle cx="96.0" cy="43.2" r="16.5" fill="#FFFFFF"/>
+    <path d="M 67.5 181.3 L 206.6 130.6 A 8 8 0 0 0 211.4 120.4 A 82 82 0 0 0 57.3 176.5 A 8 8 0 0 0 67.5 181.3 Z" fill="#FFFFFF"/>
+    <path d="M 31 196 L 225 196 A 7 7 0 0 1 232 203 C 232 215 216 224 196 224 L 60 224 C 40 224 24 215 24 203 A 7 7 0 0 1 31 196 Z" fill="#FFFFFF"/>
+  </g>
+</svg>

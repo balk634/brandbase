@@ -2,9 +2,12 @@ import type { Metadata } from 'next';
 import { faq, site, systems, work } from '@/data/site';
 import { buildSiteMetadata } from '@/lib/seoMetadata';
 import { PageSchema } from '@/components/seo/PageSchema';
-import { Hero } from '@/components/site/Hero';
-import { Behind, Compare, Front, Process, Questions, Systems } from '@/components/site/Sections';
-import { Work } from '@/components/site/Work';
+import { Faq } from '@/components/site/Page';
+import { Hero } from '@/components/site/home/Hero';
+import { HomeDriver } from '@/components/site/home/HomeDriver';
+import { Clinics, Fees, Growth, How, Office, Restaurants, Websites } from '@/components/site/home/Sections';
+import './growth/posts.css';
+import './home.css';
 
 export const metadata: Metadata = buildSiteMetadata({
   title: site.title,
@@ -79,19 +82,21 @@ export default function Home() {
   return (
     <>
       <Hero />
-      <Behind />
-      <Systems />
-      <Front />
-      <Work />
-      <Compare />
-      <Process />
-      <Questions />
+      <Clinics />
+      <Restaurants />
+      <Office />
+      <Fees />
+      <Websites />
+      <Growth />
+      <How />
+      <Faq title={faq.title} note={faq.note} items={faq.items} />
       <PageSchema
         path="/"
         title={site.title}
         description={site.description}
         extra={[systemsListNode, portfolioListNode, faqNode]}
       />
+      <HomeDriver />
     </>
   );
 }

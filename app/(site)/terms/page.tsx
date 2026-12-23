@@ -41,29 +41,29 @@ export default function TermsPage() {
     .join(', ');
 
   const summaryStrip = (
-    <dl className="doc-strip" aria-label="Engagement summary">
+    <dl aria-label="Engagement summary">
       <div>
-        <dt className="label">Custom builds</dt>
+        <dt>Custom builds</dt>
         <dd>Code, assets and domain transfer on final payment</dd>
       </div>
       <div>
-        <dt className="label">Pay monthly</dt>
+        <dt>Pay monthly</dt>
         <dd>Client owns brand assets; BrandBase runs code and hosting</dd>
       </div>
       <div>
-        <dt className="label">Jurisdiction</dt>
+        <dt>Jurisdiction</dt>
         <dd>Mumbai, Maharashtra, India</dd>
       </div>
     </dl>
   );
 
   const clausesAside = (
-    <nav className="doc-toc slip" aria-label="Terms clauses">
-      <p className="label doc-toc__title">Clauses</p>
+    <nav className="lg__toc" aria-label="Terms clauses">
+      <p>Clauses</p>
       <ol>
         {TERMS_TOC.map((item) => (
           <li key={item.id}>
-            <a className="doc-toc__link recorded" href={`#${item.id}`} data-toc-link={item.id}>
+            <a href={`#${item.id}`}>
               {item.label}
             </a>
           </li>
@@ -75,13 +75,11 @@ export default function TermsPage() {
   return (
     <LegalPage
       hero={m.hero}
-      where="Terms"
-      variant="clauses"
       summary={summaryStrip}
       aside={clausesAside}
-      next={{ label: 'Ready to talk?', name: 'Book a call', href: '/contact' }}
+      next={{ label: 'Questions about any of this', name: 'Talk to us', href: '/contact' }}
     >
-      <p className="prose__lead">Last updated: 6 December 2026</p>
+      <p className="lg__lead">Last updated: 6 December 2026</p>
 
       <h2 id="term-1">1. Agreement to terms</h2>
       <p>

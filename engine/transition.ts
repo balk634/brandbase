@@ -1,37 +1,30 @@
 // Page transitions. Adapters run leave() while the next page loads, so a transition adds
-// little or no latency. The look is set per project with setTransition() (motion/setup.ts).
+// little or no latency. The look is a quick fade through white, set in motion/setup.ts.
 import { gsap } from 'gsap';
-import { ease, prefersReducedMotion } from './env';
 
 export type Transition = {
-  leave: (curtain: HTMLElement) => Promise<unknown> | gsap.core.Animation;
-  enter: (curtain: HTMLElement) => Promise<unknown> | gsap.core.Animation;
+  leave: (fade: HTMLElement) => Promise<unknown> | gsap.core.Animation;
+  enter: (fade: HTMLElement) => Promise<unknown> | gsap.core.Animation;
 };
 
 let current: Transition = {
-  leave: (c) => gsap.timeline()
-    .set(c, { autoAlpha: 1 })
-    .fromTo(c.querySelector('.curtain__panel'), { yPercent: -100 }, { yPercent: 0, duration: 0.8, ease: ease.inOut }),
-  enter: (c) => gsap.timeline()
-    .to(c.querySelector('.curtain__panel'), { yPercent: -100, duration: 0.9, ease: ease.inOut })
-    .set(c, { autoAlpha: 0 }),
-};
-
-const reduced: Transition = {
-  leave: (c) => gsap.timeline().set(c, { autoAlpha: 1 }).set(c.querySelector('.curtain__panel'), { yPercent: 0 }).fromTo(c, { opacity: 0 }, { opacity: 1, duration: 0.2 }),
-  enter: (c) => gsap.to(c, { autoAlpha: 0, duration: 0.2 }),
+  leave: (el) => gsap.fromTo(el, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.2 }),
+  enter: (el) => gsap.to(el, { autoAlpha: 0, duration: 0.2 }),
 };
 
 export const setTransition = (t: Transition) => { current = t; };
-const pick = () => (prefersReducedMotion() ? reduced : current);
-const curtain = () => document.getElementById('curtain') as HTMLElement;
+const layer = () => document.getElementById('fade') as HTMLElement;
 
-export const playLeave = () => Promise.resolve(pick().leave(curtain()));
-export const playEnter = () => Promise.resolve(pick().enter(curtain()));
-/** Snap the curtain away with no animation (bfcache restores, aborted navigations). */
-export const resetCurtain = () => {
-  const c = curtain();
-  if (!c) return;
-  gsap.killTweensOf([c, c.querySelector('.curtain__panel')]);
-  gsap.set(c, { autoAlpha: 0 });
+// While the white layer is up the next page holds its CSS opening (.is-turning in site.css).
+const turning = (on: boolean) => document.documentElement.classList.toggle('is-turning', on);
+
+export const playLeave = () => Promise.resolve(current.leave(layer())).then(() => turning(true));
+export const playEnter = () => Promise.resolve(current.enter(layer())).finally(() => turning(false));
+/** Clear the fade with no animation (bfcache restores, aborted navigations). */
+export const resetFade = () => {
+  turning(false);
+  const el = layer();
+  if (!el) return;
+  gsap.killTweensOf(el);
+  gsap.set(el, { autoAlpha: 0 });
 };

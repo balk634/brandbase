@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">MedBase symbol, small-size cut (16-24 px)</title>
+  <path id="symbol" fill="#069494" fill-rule="evenodd" d="M104 16 H152 A20 20 0 0 1 172 36 V84 H220 A20 20 0 0 1 240 104 V152 A20 20 0 0 1 220 172 H172 V220 A20 20 0 0 1 152 240 H104 A20 20 0 0 1 84 220 V172 H36 A20 20 0 0 1 16 152 V104 A20 20 0 0 1 36 84 H84 V36 A20 20 0 0 1 104 16 Z M128 78 A50 50 0 1 1 127.99 78 Z M128 102 A26 26 0 1 1 127.99 102 Z"/>
+</svg>

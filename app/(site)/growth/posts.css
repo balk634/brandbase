@@ -1,0 +1,48 @@
+/* ==========================================================================
+   The example posts, used on /growth and the homepage.
+   Every post is a size container, so all of this scales with the frame.
+   ========================================================================== */
+.post {
+  --p-bg: #ffc62b; --p-ink: #3d0a2c;
+  position: relative; container-type: inline-size; overflow: clip;
+  width: 100%; aspect-ratio: 4 / 5;
+  background: var(--p-bg); color: var(--p-ink);
+}
+.post__big { font-family: var(--f-display); line-height: 0.9; letter-spacing: -0.01em; }
+.post__mid { font-weight: 500; line-height: 1.12; letter-spacing: -0.015em; }
+.post__sign { font-weight: 600; font-size: 4.4cqw; line-height: 1; letter-spacing: -0.01em; }
+
+/* Product shots: transparent pictures with their own shadow, placed in cqw */
+.shot { position: absolute; max-width: none; height: auto; user-select: none; }
+.post > p, .post__say, .cut__bar, .cut__icons, .cut__play, .cut__time { z-index: 1; }
+
+/* 1 · Bakery */
+.post--bakery .post__big { position: absolute; left: 6.4cqw; top: 6cqw; font-size: 17.2cqw; }
+.post--bakery .post__pic { position: absolute; width: 122cqw; aspect-ratio: 1; left: 4cqw; top: 28cqw; rotate: -7deg; }
+.post--bakery .shot { inset: 0; width: 100%; }
+.post--bakery .post__sign { position: absolute; left: 6.6cqw; bottom: 7cqw; writing-mode: vertical-rl; rotate: 180deg; }
+
+/* 2 · Dental */
+.post--dental, .redo { --p-bg: #0a4a3f; --p-ink: #c6f7e1; }
+.post__say { position: absolute; left: 7cqw; top: 6.5cqw; }
+.post--dental .post__big, .redo .post__big { font-size: 14.4cqw; white-space: nowrap; margin-left: -0.04em; }
+.post--dental .post__mid, .redo .post__mid { font-size: 7.6cqw; margin-top: 3.4cqw; }
+.oclock { position: absolute; aspect-ratio: 1; display: block; }
+.oclock .shot { inset: 0; width: 100%; }
+.oclock__hand, .oclock .shot--hand { transform-origin: 50% 48.1%; } /* where the pin sits in the picture */
+.oclock__hand { position: absolute; inset: 0; filter: drop-shadow(1.2cqw 1.4cqw 0.9cqw rgb(4 30 25 / 0.42)); }
+.oclock [data-orange] {
+  --sweep: 360deg;
+  -webkit-mask-image: conic-gradient(at 50% 49%, #000 var(--sweep), transparent calc(var(--sweep) + 0.2deg));
+  mask-image: conic-gradient(at 50% 49%, #000 var(--sweep), transparent calc(var(--sweep) + 0.2deg));
+}
+.post--dental .oclock, .redo__photo { width: 122cqw; left: 15cqw; top: 36cqw; }
+.post--dental .post__sign { position: absolute; left: 7cqw; bottom: 7cqw; }
+
+/* 3 · Gym */
+.post--gym { --p-bg: #ff4b23; --p-ink: #17090a; }
+.post--gym .post__big { position: absolute; left: 6.6cqw; top: 7cqw; width: 88cqw; font-family: var(--f-text); font-weight: 600; font-size: 16.4cqw; line-height: 0.86; letter-spacing: -0.055em; }
+.post--gym .post__mid { position: absolute; left: 7cqw; top: 56cqw; font-size: 7cqw; }
+.post--gym .post__sign { position: absolute; left: 7cqw; bottom: 7cqw; }
+.post--gym .shot--plate { width: 104cqw; left: 29cqw; top: 50cqw; rotate: -12deg; }
+

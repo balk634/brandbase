@@ -1,0 +1,35 @@
+{
+  "brand": "MedBase",
+  "tagline": "Health OS for clinics",
+  "brief": "One system for the whole clinic: front desk, doctor, pharmacy and billing, plus a patient portal in English, Hindi and Marathi. It should feel clearly medical, calm, organised and trustworthy.",
+  "adjectives": ["medical", "organised", "connected", "trustworthy"],
+  "criteria": "Reads as health care at a glance, stays clear at 16 px, works in one colour and reversed, and carries the idea of one connected clinic.",
+  "mockups": ["website", "app-icon", "signage", "badge", "business-card", "favicon-tab"],
+  "nav": ["Features", "For clinics", "Patient portal", "Pricing"],
+  "brand_color": "#069494",
+  "greyscale": false,
+  "final": true,
+  "round": 3,
+  "designer": "MedBase",
+  "concepts": [
+    {
+      "name": "Patient at the Centre",
+      "symbol": "svg/medbase-symbol-color.svg",
+      "lockup": "svg/medbase-horizontal-color.svg",
+      "stacked": "svg/medbase-stacked-color.svg",
+      "lockup_on_dark": "svg/medbase-horizontal-on-dark.svg",
+      "stacked_on_dark": "svg/medbase-stacked-on-dark.svg",
+      "symbol_on_dark": "svg/medbase-symbol-color.svg",
+      "symbol_on_tile": "svg/medbase-symbol-white.svg",
+      "stacked_on_tile": "svg/medbase-stacked-white.svg",
+      "lockup_on_tile": "svg/medbase-horizontal-white.svg",
+      "idea": "A medical cross whose four arms are the clinic's four counters, with the patient held at the centre.",
+      "rationale": [
+        "Unmistakably medical, in a teal that avoids the protected red cross",
+        "Front desk, doctor, pharmacy and billing connected around one patient",
+        "Built on one radius and one arm width; a pixel-fitted cut keeps it crisp at 16 px"
+      ]
+    }
+  ],
+  "recommendation": "Patient at the Centre: medical at a glance, calm in teal and ink, and simple enough for a favicon or a clinic signboard."
+}

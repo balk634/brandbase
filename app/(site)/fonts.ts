@@ -1,7 +1,6 @@
 import localFont from 'next/font/local';
-import { JetBrains_Mono } from 'next/font/google';
 
-// Display: Chubbo (Fontshare, FFL). Headlines and anything set big. Self-hosted, weight 400 only.
+// Chubbo (Fontshare, FFL). Headlines and anything set big. Self-hosted, weight 400 only.
 export const chubbo = localFont({
   src: [{ path: './fonts/chubbo-400-normal.woff2', weight: '400', style: 'normal' }],
   variable: '--font-chubbo',
@@ -9,11 +8,10 @@ export const chubbo = localFont({
   fallback: ['Georgia', 'Times New Roman', 'serif'],
 });
 
-// Spoken: Switzer (Fontshare, FFL). Body, UI, and customer speech in italic.
+// Switzer (Fontshare, FFL). Everything that is read: body, buttons, labels, forms.
 export const switzer = localFont({
   src: [
     { path: './fonts/switzer-400-normal.woff2', weight: '400', style: 'normal' },
-    { path: './fonts/switzer-400-italic.woff2', weight: '400', style: 'italic' },
     { path: './fonts/switzer-500-normal.woff2', weight: '500', style: 'normal' },
     { path: './fonts/switzer-600-normal.woff2', weight: '600', style: 'normal' },
   ],
@@ -22,13 +20,13 @@ export const switzer = localFont({
   fallback: ['system-ui', 'Segoe UI', 'Helvetica', 'Arial', 'sans-serif'],
 });
 
-// Recorded: JetBrains Mono (Google, OFL). Records, tokens, signage, data.
-export const jetbrains = JetBrains_Mono({
-  subsets: ['latin'],
-  weight: 'variable',
-  variable: '--font-jetbrains',
+// The italic is used in three small places, all far down their pages, so it is fetched when one of them needs it.
+export const switzerItalic = localFont({
+  src: [{ path: './fonts/switzer-400-italic.woff2', weight: '400', style: 'italic' }],
+  variable: '--font-switzer-italic',
   display: 'swap',
-  fallback: ['ui-monospace', 'Menlo', 'Consolas', 'monospace'],
+  preload: false,
+  fallback: ['system-ui', 'Segoe UI', 'Helvetica', 'Arial', 'sans-serif'],
 });
 
-export const fontVars = `${chubbo.variable} ${switzer.variable} ${jetbrains.variable}`;
+export const fontVars = `${chubbo.variable} ${switzer.variable} ${switzerItalic.variable}`;

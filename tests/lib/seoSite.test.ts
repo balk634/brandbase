@@ -81,6 +81,7 @@ test("resolveRouteMarkdown - returns page-specific markdown for every indexable 
     "/website-solutions/custom-web-design",
     "/website-solutions/ecommerce-development",
     "/growth-solutions/brand-management",
+    "/growth",
     "/our-work",
     "/about",
     "/contact",

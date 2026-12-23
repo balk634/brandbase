@@ -1,288 +1,328 @@
-# BrandBase design system: The Counter
+# BrandBase design system
 
-Source of truth for the 2026 redesign. The homepage is built on it first; every inner page
-migrates into `app/(site)` and follows the same rules. If a page needs something this file
-does not cover, extend the file first, then build.
+Source of truth for how brandbase.in looks, moves and reads. `app/(site)/site.css` holds the same tokens in
+code. When something new is needed, write it here first, then build it.
 
-## Brief
+December 2026: this replaces the earlier system ("The Counter": shutters, slips, carbon copies, a day clock,
+mono labels). None of that comes back. Every page on the site now runs on this system, `/calc` and `/pitchdecks`
+included.
 
-- **Who:** BrandBase, a Mumbai studio. Builds management systems for clinics and
-  restaurants, custom systems for any other business, plus websites, eCommerce and brand
-  management. (The coaching centre system was retired in December 2026.)
-- **Audience:** owners and managers of those businesses across India, mostly on Android
-  phones; secondarily founders who want a website or brand partner.
-- **Job of the site:** make an owner recognise their own front desk, trust that BrandBase
-  understands it, and book a 30 minute call.
-- **Lead offer:** systems first; websites and brand second (CEO decision).
-- **Kept from the old identity:** the serif wordmark and ballpoint blue `#3436C6`.
-  Retired: the torn-paper illustrations, the anonymous testimonials and unverified numbers.
+## Who it is for
 
-## Concept card
+- **BrandBase** is a small studio in Mumbai. It makes the software a business runs on (MedBase for clinics,
+  Foodbase for restaurants, custom systems for anyone else), the websites its customers find, and the posts
+  they scroll past.
+- **Readers** are owners and managers across India, mostly on Android phones, often between two customers.
+- **The job of every page:** the owner sees their own day, understands what we would change in it, and books a call.
+- **Weight:** half of what we say is about systems, a quarter about websites, a quarter about growth.
 
-```
-Idea:        A day at the counter. The countertop is the business day in Mumbai, 08:00 to
-             23:00. Whatever hour you arrive, the site shows what that hour is like for one of
-             our customers, and the software that runs it.
-Anchor:      Our customers keep counter hours: a clinic's morning OPD, a kitchen's lunch rush,
-             the office's afternoon paperwork, dinner service. We are a Mumbai studio and the
-             clock is Mumbai's (Asia/Kolkata), not the visitor's.
-Driver:      One value, the time of day. It sets the headline's last word (clinic, kitchen,
-             business, restaurant), the real product screen, the messages on the order rail
-             and the marker on the countertop. They can never disagree.
-Order rail:  Above the screen, a steel bar like a kitchen's ticket rail. As the hour passes,
-             that scene's customer messages (WhatsApp, phone, a table) drop onto it and clip
-             on, up to three. Customer side above, the software that handles it below. Phones
-             show only the newest message.
-Signature:   The day plays as a time-lapse along the countertop, 08:00 to 23:00 in about 18 s,
-             starting from the real hour in Mumbai. Every visitor sees all four scenes; the
-             first one matches the moment they arrive. A dashed pink tick marks the real time.
-             Point at or drag along the counter to stop on any hour; let go and the day plays on.
-Idle state:  The time-lapse itself. It pauses off screen and in a hidden tab, has a Pause button
-             (WCAG 2.2.2), and does not run under reduced motion (the real hour is shown instead).
-Motion verb: Pass through a line. Words and screens rise through their line (the counter) and
-             the outgoing one is covered, never faded in from nowhere.
-Screenshot:  The line "Software that runs your clinic." on paper, the live MedBase queue resting
-             on a near-black countertop that bleeds off the right edge, the morning's messages
-             clipped to the rail above it, and the pink-digit token "CLINIC HOURS 10:24" riding the counter.
-Honesty:     Screens are real product screenshots. The chits are illustrative scenes (invented
-             names), not client data. No numbers.
-```
+## Five principles
 
-Earlier concept: *The Counter* (a scroll-pinned hero where the counter lifts through the
-headline, a shutter loader, COPY / NOW SERVING labels). Retired on 2026-12-20 because it was hard
-to read. Kept from it: the countertop, the chits, the pink carbon, the token board.
+1. **Say it plainly.** A headline says what happens for the owner. If a label, symbol or metaphor needs
+   explaining, take it out.
+2. **One subject, one colour.** Each offer owns a colour and one picture. Yellow is MedBase in the hero, the
+   menu, the band at the foot of a page, the contact form and the share image.
+3. **Show it working.** A small, real version of the product beats a paragraph about it. Press a button, and the
+   thing you would expect happens.
+4. **Real objects.** A bowl, a parcel, a strip of capsules, a set of keys. Rendered in one light with their own
+   shadows. No stock photos, no abstract shapes, no icon rows.
+5. **Nothing hidden, nothing empty.** Everything a page has to say can be read without pressing or hovering. A demo
+   adds to the page; it never holds the only copy of a fact. It also starts with something in it: a soap in the box, an
+   earlier exchange in the chat. No frame is ever a blank panel with a caption.
 
-## The one rule everything follows
+## Colour
 
-**Spoken in Chubbo (display) + Switzer (text). Recorded in JetBrains Mono.**
+| Token | Hex | Belongs to | Text on it | Contrast (text, quiet text) |
+|---|---|---|---|---|
+| `--c-yellow` | `#ffd161` | MedBase | ink | 13.0, 7.0 |
+| `--c-red` | `#b91c1c` | Foodbase | cream `#fff3e0` | 5.9, 5.0 |
+| `--c-blue` | `#3436c6` | Custom systems, and the wordmark | white | 8.4, 5.9 |
+| `--c-mint` | `#a9e8c8` | Websites | ink | 13.4, 6.9 |
+| `--c-pink` | `#ffb8ca` | Growth, and the arrow of the main button | ink | 11.6, 6.4 |
+| `--c-lilac` | `#cdc6ff` | Brand management | ink | 11.7, 5.8 |
+| `--c-paper` | `#f3f4f8` | Studio pages, questions | ink | 17.0, 6.1 |
+| `--c-ink` | `#0e0f2b` | Text, main button, footer | white | 18.7, 13.1 |
+| `--c-white` | `#ffffff` | Open ground | ink | 18.7, 6.7 |
 
-Anything said by a person (BrandBase talking to the visitor, a customer asking at the
-counter) is set in Chubbo (display) + Switzer (text). Anything a system writes down (records, tokens, statuses, data,
-labels on the back office) is set in JetBrains Mono. Customer speech is Chubbo (display) + Switzer (text) italic.
-
-**Above the counter is front of house. Below it is the back office.** Light ground and ink
-above; ballpoint blue and white below; the countertop between them is near-black. Anything
-that crosses the counter is redrawn for the other side: solid and spoken above, outlined and
-recorded below.
-
-## Palette
-
-The palette is a **duplicate bill book**: a white original for the customer, a pink carbon copy
-that stays with the shop, written in ballpoint blue. (Marigold was dropped in December 2026: it
-fought the blue.)
-
-| Role | Token | Hex | Notes |
-|---|---|---|---|
-| Front ground | `--c-front` | `#F3F4F8` | Cool paper white, leans to the blue (not cream) |
-| Card | `--c-card` | `#FFFFFF` | The white original: chits, offer panels, message bubbles |
-| Ink | `--c-ink` | `#0E0F2B` | Blue-black, all front text |
-| Muted | `--c-muted` | `#575A78` | Secondary text on front, 6:1 |
-| Back ground | `--c-back` | `#3436C6` | The brand blue: the back office field |
-| Back ink | `--c-back-ink` | `#FFFFFF` | 8.4:1 on back |
-| Back muted | `--c-back-muted` | `#D4D5F7` | Secondary text on back, 5.7:1 |
-| Counter | `--c-counter` | `#0E0F2B` | The countertop, the shutter, dark sections |
-| Copy | `--c-copy` | `#FFB8CA` | The pink carbon copy. 5.2:1 on blue, 11.6:1 on ink. Only on blue or ink grounds, or as a highlight *under* ink text on paper. Never as text on paper |
-| Carbon | `--c-carbon` | `#2A2CB0` | Carbon ink printed on the pink copy, 6.2:1 |
-| Lines | `--c-line`, `--c-line-back`, `--c-line-counter` | 12%, 22%, 13% | Hairlines only where something is ruled (the notebook, the table, the FAQ) |
-
-Selection: pink copy under ink. Focus ring: `currentColor` 2px, offset 3px. On paper the
-accent is the blue itself (numbers, the reel's index); pink appears there only as a highlight.
+- Colour comes in full panels, edge to edge, flat. No gradients, no tints, no glows.
+- Put `data-subject="medbase"` (or `foodbase`, `custom`, `websites`, `growth`, `brand`, `studio`) on an element
+  and use `--s-bg`, `--s-fg` and `--s-2` inside it. Don't write a subject's hex by hand.
+- An offer's colour never decorates another offer. Two places use all of them on purpose, because what they say
+  is true of every offer: the house rules on About and the five links on the 404.
+- A page may add colours of its own when they mean something (MedBase's three queue stages, a client's own
+  colour on Our work). They stay in that page's stylesheet.
+- Every section names its ground with `data-tone="…"`, and the header takes that colour as it passes over.
 
 ## Type
 
-| Role | Family | Source | Use |
+- **Chubbo** 400 for anything set big: headlines, names, prices, large numbers. Its own spacing, never tightened.
+- **Switzer** 400, 500 and 600 for everything that is read: text, buttons, labels, forms, tables.
+- No third face. No mono, no italics for effect, no capitals for labels. The few words that are italic by nature
+  (a map's place names, a joke in a post) use `--f-italic`, a separate file that is only fetched where it appears.
+
+| Token | Size | Used for |
+|---|---|---|
+| `--t-hero` | 44 to 104 px | The page's first line |
+| `--t-xl` | 40 to 100 px | A section's headline |
+| `--t-l` | 28 to 48 px | Names, prices, sub-heads |
+| `--t-m` | 19 to 26 px | The lead beside a headline |
+| `--t-body` | 17 to 20 px | Text |
+| `--t-small` | 16 px | The smallest text we set. Only a drawn product screen goes under it |
+
+Headlines are balanced and everything else is `text-wrap: pretty`, so no line is left with one word on it. Both are set
+once, in `site.css`.
+
+## Space and shape
+
+- 12 columns from 768 px, 4 below. `.wrap` gives the page edge, `.grid` the columns.
+- A section opens with `.head`: the headline on eight columns, one short paragraph on the last four, sharing a
+  bottom line. Not every section needs the paragraph.
+- Panels are square and touch each other. What sits on a panel (cards, inputs, screens) has round corners,
+  0.6 to 1.1 rem. Buttons are 0.7 rem. No pills.
+- Lists are separated by a hairline, not boxed. No card inside a card.
+
+## Parts
+
+| Part | Where | Notes |
+|---|---|---|
+| Button | `Button.tsx`, `.btn` | Two panels: the label, and the arrow on its own colour. On hover the arrow's colour takes the whole button. `ink` by default, `pink` on dark grounds, `ghost` (1.5 px outline) for the second choice. One main button in a view. |
+| Link on its own line | `Go`, `.go` | Underlined text and the same drawn arrow. ↗ means it leaves the site. |
+| Choice | `.pick` | A small rounded button. The chosen one is solid ink, or white on a dark ground. |
+| Header | `Header.tsx` | Systems, Websites and Growth open full panels in their subject's colour. Click, hover and keyboard all work. |
+| Phone menu | `Header.tsx` | Every page at once, no second level, as coloured bands. |
+| Questions | `Faq` in `Page.tsx` | White rows on paper, native `<details>`, with the phone number beside them. |
+| Next page | `NextPage` in `Page.tsx` | One band in the next page's colour, with its picture. Words and pictures come from `data/subjects.ts`. |
+| Footer | `Footer.tsx` | Asks for the call, lists every page, and ends on the wordmark. The contact page leaves out the ask. |
+| Demo | `useDemo.ts` | See Motion. |
+
+## Motion
+
+- **Arriving:** headlines rise line by line (`data-split="lines"`), blocks come up a little
+  (`data-reveal="up"`), pictures open (`data-reveal="clip"`). Once each, on the way down.
+- **The top of a page opens in CSS, not in script.** `data-intro` on a headline or block, or the page's own keyframes
+  behind `.motion`. It starts with the first paint, so nobody on a slow phone waits for the scripts to see the page.
+- **Working:** a demo plays one move by itself when it comes into view, so it is clear that it works. After the
+  first touch it belongs to the visitor and never moves on its own again. Use `useDemo`. It never plays off screen:
+  a demo that changes height there would push the page someone is reading.
+- **Moving things:** when something changes place (a patient, a card, a dish) it travels there. Use `useFlip` and
+  `flip()` from `engine/flip.ts` (Flip is fetched once the page is quiet; without it the change is instant), and
+  reserve the height first so the page below never jumps.
+- Three eases, in `engine/env.ts`: `out` for arriving, `inOut` for changing place, `soft` for hovers.
+- No intro screen, no smooth-scroll library, no custom cursor, no pinned sections that hold the page.
+- With reduced motion everything is simply there, demos still answer to a press, and nothing plays by itself.
+- `ScrollTrigger.refresh()` runs when the page changes height and strands any `from()` still waiting. For
+  something that waits below the fold, set its start state and animate from a trigger's `onEnter`.
+
+## Pictures
+
+- Objects are path-traced renders with transparent grounds and soft shadows, in `public/images/objects`,
+  `medbase`, `foodbase`, `growth` and `websites`. Check the shadow fades out before the edge of the file.
+- Every page a menu can lead to has one object, set in `data/subjects.ts`. The header panels, the phone menu, the
+  homepage cards, the band at the foot of each page and the 404 all read it from there. Change it once.
+- An object proves the line beside it: a tape for "fits the business", staff badges for "no fee for every login",
+  a stopwatch for "faster than the register". If it only decorates, leave it out.
+- An object that is cut by its frame has to be cut by the edge of a panel, not in the middle of one.
+- Product screens are real captures of the sample clinic, the sample restaurant and tools we built. Client sites
+  are captures of the live sites, on a desktop and on a phone.
+- Every image says how wide it is really drawn, in `sizes`, for a phone and for a desktop. Use one answer per picture
+  on a page, or the browser downloads it twice. Only the picture seen first is `eager` with `fetchPriority="high"`.
+- New PNGs: `node scripts/squeeze-images.mjs --write` repacks them without changing a pixel.
+- Share images: `node scripts/og-images.mjs`. One colour, one headline, one object, like the page they lead to.
+
+## Logos
+
+- **BrandBase:** the wordmark in `Logo.tsx`, coloured through `--logo-a` and `--logo-b`.
+- **MedBase:** full colour on white or `#E6F4F4`, white on deep teal or near-black. At least 120 px wide. Never a
+  red cross.
+- **Foodbase:** full colour on `#FFFFFF`, `#FEF2F2` or `#18181B`; white on `#B91C1C`, `#DC2626` or `#18181B`. At
+  least 120 px wide.
+- Other companies' marks are used as they are. Never put a drawn symbol beside a name in place of a logo.
+
+## Words
+
+- Sentence case. Indian English (centre, enquiry). No em or en dashes.
+- Short words, active verbs, the owner as the subject. Read it aloud; if it sounds like a brochure, start again.
+- The main action is **Book a call**, everywhere.
+- Never publish a number, result or quote we can't show. Sample names and prices inside demos are labelled as samples.
+- MedBase is for general, skin, hair and dental clinics. No page leans on dental.
+- Two examples on the custom systems page stay unnamed: say what they do, not who they were for.
+
+## Home
+
+`/` is one sentence, then the business in panels.
+
+- **The sentence** is the hero and the menu: "We make the software that runs clinics, restaurants and any other
+  business, and the websites and posts that bring people in." Each coloured word is a link in its offer's colour,
+  with its object standing before it.
+- **Systems, about half the page:** MedBase (send the next patient in), Foodbase (table 6, seen from above, with
+  the kitchen screen and the bill), custom systems (pick a business and see its screen), and what it costs to add
+  staff (nothing: add ten logins and the bill stays put).
+- **Websites, about a quarter:** a booking made on a site lands in the owner's list, then the live client sites.
+- **Growth, about a quarter:** three posts wait for a yes; approve one and it takes its place in the feed.
+- **How it goes** is a flight of steps, the last one in ink. Then questions.
+- St Karen's is on Our work but not among the phones: its phone screen shows children.
+
+Files: `data/home.ts` (copy), `components/site/home/`, `app/(site)/home.css`.
+
+## Brand management
+
+`/growth-solutions/brand-management` belongs to Growth, in lilac. One idea: six things a bakery owns that don't
+match, then the same six as one brand.
+
+- The kit switches between before and after, piece by piece. "Before" is drawn from what is really on the street
+  and is never cruel. The page opens on before, changes once, and then belongs to the visitor.
+- The reel is 45 seconds of phone clips cut down to 15: the dull ones close up and the good ones move together. Every
+  clip shows what was filmed, the bad ones too (a fridge, the ceiling fan, a scooter, a thumb), on grey instead of yellow.
+- Subah Bakery is invented, and the page says so. Its yellow, plum and cream stay inside its own pieces.
+
+Files: `data/brand.ts`, `components/site/brand/`, `app/(site)/growth-solutions/brand-management/brand.css`. FAQ, fit
+and metadata stay in `brand` in `data/pages.ts`.
+
+## Studio pages
+
+Our work, About, Contact, Pricing, the legal pages and the 404. White or paper to open, one stylesheet
+(`app/(site)/studio.css`), copy in `data/pages.ts`.
+
+- **Our work:** each client gets a panel in a colour from their own site, with the site on a desktop and a phone. A
+  screen that is half blank is cut to the half with something on it (`strip` on a screen in `data/pages.ts`).
+  One wide, two narrow, and so on. The filter moves the panels and says how many are showing.
+- **About:** a row of things from our clients' desks slides past, then why we started, then five house rules on
+  five sheets that slide over each other, each with the object that shows it (tape, badges, keys, stopwatch, switch).
+- **Contact:** the form is the page. Say what you run and the whole page takes that offer's colour and object. The
+  enquiry still sends without choosing.
+- **Pricing:** four panels, each in its offer's colour with its object in the free corner, price first. `noindex`, but linked from the site.
+- **Legal:** plain columns, a short summary on top, the clauses beside the text. The wording is the lawyer's.
+- **404:** says so, and offers the five places people usually want, each with its object.
+- **Error** (`app/(site)/error.tsx`): says it broke, offers another try and WhatsApp. It switches the animations off, so
+  nothing on a half-loaded page stays hidden.
+- **Pitch decks** (`/pitchdecks`, `data/decks.ts`): three covers dealt out like slides, all nine as PDFs with their
+  length and size, then two slide sets. The decks carry the name NodeCraft, so the page calls them samples, never
+  client work.
+- **Quote tool** (`/calc`, `components/site/calc/`): our own MedBase calculator, `noindex` and out of the menus. The
+  prices, discounts and the text it copies live in `Calculator.tsx` only.
+
+## Systems pages
+
+MedBase, Foodbase and custom systems are different products for different people, so each page has its own composition, grounds and signature. They share the tokens, the type, the buttons, the FAQ and the footer. If two of them start to look alike, that is a bug.
+
+| Page | What it is built from | Grounds | Signature |
 |---|---|---|---|
-| Spoken | **Chubbo (display) + Switzer (text)** 400, 400 italic, 800 | Fontshare (FFL), self-hosted via `next/font/local` | Display, headings, body copy, nav, buttons, customer speech (italic), painted shutter lettering (800) |
-| Recorded | **JetBrains Mono** variable | Google (OFL) via `next/font/google`, latin + latin-ext (for ₹) | Records, tokens, labels, data, counter signage, back office small print |
+| MedBase | One patient's visit, in order | White, then the queue's amber, blue and green, ink for the evening at home, pink for getting started | A queue you can work, and a doctor's record that writes the bill |
+| Foodbase | One Saturday evening in a restaurant | Red, sand, night, rice paper, delivery orange, bottle green | Food and tables seen from above, and one order that shows on the waiter's phone, the kitchen screen and the bill |
+| Custom systems | The spreadsheet a business runs on today, and the tool that replaces it | White with thin rules, then full panels of blue, pink, teal and lilac once the software arrives | The headline sits in a real sheet as one merged cell, and six messy rows sort themselves into a day |
 
-Both carry the rupee sign; that decided the shortlist (JetBrains, Martian and DM Mono don't).
+### MedBase
 
-Scale (rem clamps, maximum at most about 2.6 times the minimum so 200% zoom still works):
+- The page goes in the order a patient does: waiting, with the doctor, checkout, at home. The three queue colours in the hero are the grounds of those sections, and the patient's card (Ananya Verma) opens each one, so it is always clear where she is.
+- `--wait #ffd161`, `--doc #a8c8ff`, `--pay #8fe0b5`, with deep partners `#9c4300`, `#1c4fc4`, `#04633f` for buttons and status text. These colours mean a stage. Don't use them as decoration on this page.
+- The demos work: queue buttons move patients, the record writes the bill and the phone, the patient's page changes language. The record has four forms, one for each kind of clinic (general readings, skin and hair plans in sessions, the dental tooth chart), and opens on General. MedBase serves all four, so never let the page lean on dental, even though the captures come from a dental sample clinic. Each has a plain instruction beside it. The queue moves twice on its own after load, then never again. Prices and names are samples, and the bill says so.
+- Objects (register, capsule strip, stethoscope, cream jar, comb, mouth mirror) are path-traced renders with transparent grounds in `public/images/medbase/`. The real product screens come after the demos, as themselves.
+- The MedBase logo (full colour, on white) opens the page above the headline. Its teal belongs to the logo, so don't use it for the page's own parts. Never put the cross in red.
 
-| Token | Value | px at 390 / 1440 | Leading | Tracking |
-|---|---|---|---|---|
-| `--t-mega` | `clamp(3.5rem, 1rem + 9vw, 9rem)` | 56 / 144 | 0.88 | -0.045em |
-| `--t-xl` | `clamp(2.5rem, 1.1rem + 4.6vw, 6.25rem)` | 40 / 84 | 0.95 | -0.035em |
-| `--t-l` | `clamp(1.75rem, 1.2rem + 1.9vw, 3rem)` | 28 / 46 | 1.05 | -0.02em |
-| `--t-m` | `clamp(1.1875rem, 1.05rem + 0.55vw, 1.625rem)` | 19 / 24 | 1.3 | -0.01em |
-| `--t-body` | `clamp(1.0625rem, 1rem + 0.25vw, 1.25rem)` | 17 / 20 | 1.55 | 0 |
-| `--t-mono` | `0.9375rem` | 15 | 1.55 | 0 |
-| `--t-label` | `0.75rem` | 12 | 1.2 | +0.06em, uppercase, mono only. **Signage and data only**: the countertop, the token, records, the menu group names. Every other small line is spoken: Chubbo (display) + Switzer (text) italic (`hdr__where`, `chapter__for`, footer column titles) or lowercase mono for captions |
+Files: `data/medbase.ts` (page copy; facts, FAQ, steps, metadata stay in `clinic` in `data/pages.ts`), `components/site/medbase/`, `app/(site)/medbase/medbase.css`, `components/site/systemSchema.ts` (structured data for every system page).
 
-Details: tabular figures in every mono string; real quotes and apostrophes; `&nbsp;`
-between numbers and units and at the end of display lines; no em or en dashes anywhere in
-visible copy ("10:00 to 21:00", never a dash).
+### Foodbase
 
-## Grid and rhythm
+- The page follows the evening: the food, the room filling up, one order, a dish running out, delivery, the owner at home.
+- The demos work: pick a time and the room changes, add a dish and it lands on the kitchen screen and the bill, mark it ready, settle it, move the commission sliders. The room and the order each play one move on their own when they come into view, then belong to the visitor.
+- The Foodbase logo opens the page in white. The kit allows white only on `#B91C1C`, `#DC2626` or `#18181B`, so `--red` is `#b91c1c`. Don't shift it.
+- `--red` is the hero, getting started and "In the kitchen". Green means served or paid. The veg and non-veg marks follow the Indian standard, so keep them on every dish.
+- Food, tables, chopsticks and the paper bag are path-traced renders in `public/images/foodbase/`, all lit from the same side. Small plates are clipped to a circle so their shadows don't end in a box, and the big dishes have their shadow faded in a circle for the same reason.
+- Commission maths uses the visitor's own numbers and says gateway charges still apply. Never state a saving we can't show.
 
-- 12 columns, gutter `clamp(1.25rem, 0.35rem + 3.4vw, 4.5rem)` (20 px on a phone, 54 px at
-  1440). Content is capped at `--max: 108rem`; `.wrap` pads with `--edge`, the larger of the
-  gutter and the leftover width. Phones: 4 columns.
-- **Space is the luxury.** `--s-section` `clamp(7rem, 3.5rem + 11vw, 15rem)` between sections,
-  `--s-block` `clamp(3.5rem, 2rem + 5vw, 7.5rem)` between a heading and its content, `--s-gap`
-  inside a block. A section head is always a title on the left and an intro on columns 9 to 12.
-- Grounds alternate with meaning: paper (front of house), blue (back office), ink (the counter).
-  Order on the homepage: paper/blue hero, blue, blue, ink, paper, paper, ink, blue, paper, ink.
-- Every change between front and back grounds is a countertop: a near-black bar with its mono
-  signage, or a whole ink section. Never a hard cut from paper to blue.
+Files: `data/foodbase.ts`, `components/site/foodbase/`, `app/(site)/foodbase/foodbase.css`. Facts, FAQ, steps and metadata stay in `restaurant` in `data/pages.ts`.
 
-## Shape
+### Custom systems
 
-**Spoken things are round, recorded things are square.** Buttons are pills, the customer's
-message is a bubble (one tight corner), the offer arrow is a circle, process tokens are discs.
-Records, screens, panels, sections and tables are square. Nothing else gets a radius.
+- Before is a spreadsheet: black on white, 1px rules, no colour. After is colour. Don't put colour in the sheet or sheet rules in the finished tools.
+- The four tools (stock, CRM, app, B2B portal) are drawn differently on purpose: other shapes, corners and colours. If two start to look alike, change one.
+- The sheet is edited by two people for about five seconds after load, then rests. The six orders sort themselves once when they come into view. The block keeps its finished height from the start, so nothing below it moves.
+- The four steps are drawn as one card growing up: a note with the broken step circled, an outline, the built card, the card in use.
+- The two real examples stay unnamed. Say what they do, not who they were for.
 
-## Motion language
+Files: `data/custom.ts`, `components/site/custom/`, `app/(site)/custom-systems/custom.css`. Facts, FAQ, fit, steps and metadata stay in `customSystems` in `data/pages.ts`.
 
-- Eases (engine `ease`): `out` = expo.out for anything arriving, `inOut` = expo.inOut for the
-  shutter and the counter, `soft` = power3.out for hovers.
-- Durations: hover 0.35 to 0.5 s, crossings 0.9 s, shutter 0.9 s each way, line reveals 1.1 s.
-- The verb in practice: reveals are masks that open from a horizontal line (lines rise out of
-  their baseline); the counter crosses things; the shutter rolls; a pen strikes things out.
-  The one sideways movement is the work reel, which travels with the scroll.
-- Scroll-linked (scrubbed) by section, all in `SectionsDriver.tsx` inside one `gsap.matchMedia`:
-  the notebook strikes (Behind) and the CRM strikes (Compare) draw with the scroll; the systems
-  rail fills from chapter to chapter; the turn line fills in word by word (SplitText words);
-  the reel pins and travels (`containerAnimation` drifts each screenshot inside its frame);
-  the process line fills and calls each token; the footer shutter comes down as it arrives.
-- Arrival: on a first visit (under the loader) or a client-side navigation (under the
-  curtain), the countertop rises from below the fold and settles under the headline, then the
-  lane starts.
-- One clock: GSAP ticker drives Lenis, ScrollTrigger and the lane.
-- Idle: the lane keeps running (a new request crosses about every 2.8 s) and the token on
-  the countertop ticks up. It pauses off screen, under reduced motion it is a still frame,
-  and the countertop carries a visible Pause button (WCAG 2.2.2).
+## Website pages
 
-### One treatment per role
+Three offers, three kinds of business, three objects. They share mint in the menus, the type, the buttons, "What's
+included", the fit lists, the questions and the footer. Everything else is their own.
 
-| Role | Treatment |
-|---|---|
-| Primary buttons (pills) | A fill rises from the bottom edge and the label rolls up through the midline: the button "crosses the counter" |
-| Nav links | Label rolls up through its baseline |
-| Offer panels | The blue floods up from the bottom edge, text turns white, the arrow disc fills pink and turns to point out |
-| Work cards | The screenshot leans in (scale 1.035), the name steps right, "Open the live site" fills pink |
-| Inline links | Pen underline at rest, floods into a pink highlight under ink text |
-| FAQ rows | Question steps right, the plus disc fills pink |
-| Utility links (legal, social) | Colour only |
+| Page | What it is built from | Grounds | Signature |
+|---|---|---|---|
+| Premium static websites | A small shop whose site stays right | Mint, chalk, indigo, white, then thread orange | A shop sign that turns from Open to Closed. A WhatsApp message changes the site while you watch |
+| Custom web design | A guesthouse whose site does the front desk's work | Mint, then sand, deep teal, brass and ink | A desk bell you can ring, and nine room keys that leave their hooks when a room is booked |
+| eCommerce | A soap maker packing orders | Mint and plum, then lather, deep green, white, plum and coral | A working shop: bars drop into the box, paying closes it, and the shelf counts down |
 
-## Continuity moments
+- **Kaaj** (tailor), **Nine Rooms** (guesthouse) and **Jhaag** (soap) are made up, and each page says so. The real sites
+  (Make My Day Café, Lumen, Baaroq, SunBliss, Muscle Fitness, Caelum) are shown as themselves, with links.
+- The demos each play once when they come into view and then belong to the visitor. Nothing on the page depends on them.
+- The bell makes a sound, softly, and only when the visitor presses it. It never rings by itself. It is the only sound
+  on the site.
+- The PIN box on eCommerce finds the state from the first digits (`PIN_STATES`). It doesn't look up the address, and
+  the page doesn't say it does.
+- Page-only colours (indigo, thread, teal, brass, plum, leaf) are defined in each page's stylesheet, along with their header tones.
 
-- **Loader: shutter up.** First visit per session only. A rolling shutter (counter colour,
-  horizontal ribs) covers the page with the wordmark painted on it and a mono clock running
-  09:58 to 10:00 as real assets load. Then it rolls up. Under 2.6 s total; reduced motion: a
-  short fade; repeat visits: skipped.
-- **Page transition: shutter down, shutter up.** Leaving pulls the shutter down; the next
-  page opens it.
-- **Footer: the closed shutter.** Mumbai shopkeepers paint their name and phone number on the
-  shutter so the shop still advertises at night. The footer is that shutter.
-- **404: shutter's down on this one.** A closed shutter with a way back to the main counter.
+Files: `data/websites.ts` (page copy; facts, FAQ, fit, plans, steps and metadata stay in `staticSites`, `customWeb` and
+`ecommerce` in `data/pages.ts`), `components/site/websites/`, `app/(site)/website-solutions/` (`shared.css`, `static.css`,
+`bespoke.css`, `store.css`), `public/images/websites/`.
 
-## Composition plan (homepage)
-
-Each section uses a different layout family.
+## Growth
+`/growth` sells social media management. The systems pages show a working day; this one shows a feed.
 
 ```
-0  LOADER     shutter, painted wordmark, mono clock                                (loader)
-1  HERO       split frame on the counter, sticky 200svh, chits above, pink copies below (split frame)
-2  BEHIND     the notebook: five habits struck through in pink, rewritten beside   (ledger)
-3  SYSTEMS    sticky chapters (clinic, restaurant, custom) + stage with rail       (sticky narrative)
-4  TURN       ink statement band, signage strip, line fills word by word           (statement)
-5  FRONT      four white shop-sign panels, 2 x 2, blue floods on hover             (panels)
-6  WORK       pinned horizontal reel of live sites, progress bar                   (reel)
-7  COMPARE    generic CRM struck out row by row, on ink                            (data table)
-8  PROCESS    five tokens on one line, called in order, on blue                    (timeline)
-9  QUESTIONS  sticky title + phone left, FAQ right (voices join once verified)     (asymmetric pair)
-10 SHUTTER    the shutter comes down: line, call, phone, painted wordmark          (footer finale)
+Idea:        A thumb flicking through a feed. The usual posts go by in grey. The designed one stops it.
+Anchor:      What the client buys is the stop. Everyone in India knows the grey posts (Good morning,
+             Best quality best service, Mega offer), so the page can show them instead of explaining.
+Signature:   The hero feed. Two quick flicks past grey posts, then a stop on a designed one, which
+             grows to full size and wakes up (a bun slides off, a clock hand sweeps and uncovers an
+             orange, a gym plate rolls in). The like, comment, send and save icons react. Loops, with Pause.
+Grey posts:  Drawn edge to edge (`Usual.tsx`), so no frame ever looks empty, even mid-flick.
+Pictures:    Product shots rendered for this page in one light, with transparent grounds and their own
+             shadows, so parts can move apart: pav, chai, orange clock, gym plate, brush, ice.
+             No stock photos. A new post needs a new render in the same light, not a found picture.
+Second beat: The clinic post from the hero is rebuilt in five steps, one design principle each. A strip
+             of small versions keeps every step in view, and five more posts for the same clinic follow.
+Tests:       Two cards per test. The dropped one is flicked off the better one and stays beside it.
+Logos:       Channels carry their real logos (`Logos.tsx`), never invented shapes.
+Your part:   A sample month for the bakery, one column per channel, every post with its date and a plain
+             title. "Say yes" ticks every post. It works by keyboard and is
+             announced, and nothing on the page depends on pressing it.
+Motion verb: Flick and stop. Quick, decelerating, then completely still.
+Ground:      Pink for the hero. Then paper, ink, blue, paper, paper, ink.
+Post colour: The posts bring their own palettes (turmeric and aubergine, green and orange, vermilion
+             and black). They belong to the made-up clients, never to BrandBase UI.
+Honesty:     Subah Bakery, Tara Dental and Loha Gym are invented and the page says so. No follower counts,
+             no reach numbers, no promised results. The struck-out tests are marked as an example.
 ```
 
-Phones (390): the counter stays horizontal (it suits a tall screen). Headline 3 lines, lane
-runs full width with one chit and one copy, systems chapters stack with inline screens, the reel
-is a native swipe row with snap points, the comparison becomes stacked pairs, the process line
-runs down the left edge.
-
-## Genericness test (what changed)
-
-- A split hero alone is common. Made specific: the headline physically rests on and passes
-  behind the countertop and is redrawn in outline; the lane shows real counter exchanges in
-  the customer's words and the system's records.
-- "Mono labels everywhere" is an AI tell. Here mono appears only where a system records
-  something, and never on the front of house.
-- The loader, transition, footer and 404 come from Mumbai shopfront shutters, not engine
-  defaults.
-- The accent is the pink carbon copy of an Indian duplicate bill book, not a trend colour.
-  It only appears on blue or ink, or as a highlight under ink.
-- Template chrome removed: no eyebrow labels above headings, no "A · B" meta strings, no arrow
-  appended to every link (arrows live on the primary pill and the offer disc only).
-
-## Content rules
-
-- Sentence case. Indian English (centre, enquiry). No em or en dashes. No filler verbs.
-- Never publish an unverified number or quote. Proof slots are placeholders until the CEO
-  supplies verified quotes (`placeholder: true` in `data/site.ts`). Placeholder voices are
-  not rendered at all; the section appears once one quote is verified.
-- One action, one name: the call to action is **Book a call** everywhere.
+Files: `data/growth.ts` (all page copy; the words inside the example posts are in `Posts.tsx` and `Usual.tsx`), `public/images/growth/` (renders), `components/site/growth/` (Posts, Usual, Logos, Feed, MonthSheet, GrowthDriver), `app/(site)/growth/`.
+Reduced motion: the feed rests on the bakery post, frames are already dealt, the redesign still
+changes state with the scroll but without tweening.
 
 ## Files
 
 ```
-app/(site)/layout.tsx       root layout for redesigned pages (fonts, flags, loader, curtain)
-app/(site)/page.tsx         homepage
-app/(site)/site.css         tokens, engine foundation, components
-app/(site)/fonts.ts         Chubbo (display) + Switzer (text) (local) + JetBrains Mono (google)
-app/(legacy)/...            pages not yet redesigned, untouched, old layout
-app/global-not-found.tsx    designed 404
-engine/                     motion engine (one clock, page lifecycle, loader, transitions)
-motion/                     site motion: setup, hero counter driver, lane, shutter
-components/site/            header, menu, logo, sections
-data/site.ts                every visible string on the redesigned pages
+app/(site)/layout.tsx        root layout: fonts, header, footer, motion, structured data
+app/(site)/site.css          tokens and shared parts
+app/(site)/home.css          home
+app/(site)/studio.css        work, about, contact, pricing
+app/(site)/error.tsx         when a page fails to load
+app/(site)/<page>/*.css      a page's own stylesheet
+app/global-not-found.tsx     404
+components/site/             Button, Header, Footer, Page (questions, next page), LegalPage, Logo, Frame, useDemo
+components/site/<page>/      a page's demos and its driver
+data/subjects.ts             each offer's colour, name and picture
+data/shell.ts                contact details, navigation, error text: all the browser needs on every page. Keep it small
+data/site.ts                 systems, client list, questions, footer, 404; re-exports shell.ts
+data/home.ts, medbase.ts, foodbase.ts, custom.ts, websites.ts, growth.ts, brand.ts, decks.ts   page copy
+data/pages.ts                metadata, FAQ, fit and steps of every page; copy of the studio pages
+engine/                      page lifecycle, reveals, transitions, eases, Flip on demand
+motion/                      header tone
 ```
 
-## Build decisions (homepage, December 2026)
+## Before a page ships
 
-Things settled while building that every later page should follow.
-
-- **Idle state.** The hero lane is the concept's idle motion: a request crosses the counter
-  every 2.8 s and its record slides out underneath. It runs on GSAP's ticker, pauses off screen,
-  has a visible Pause control on the countertop (WCAG 2.2.2), and is static under reduced motion.
-  Everything else is still at rest by decision; hovers and the scroll scrub carry the life.
-- **One driver.** `components/site/HeroDriver.tsx` maps one value, the countertop's y, to the
-  front mask, back mask, countertop, both lanes and the header tone. Masks are wrapper/inner
-  translate pairs written to `style.translate`, never layout properties.
-- **Header tone.** `motion/tone.ts`: every section declares `data-tone` (front, back, counter)
-  and `data-where` (the label beside the logo). Only elements inside `<body>` count. Once you
-  are past the top, the returning header gets a ground in the tone's colour.
-- **Loader.** It never waits for JavaScript. CSS rolls the shutter up by itself (1.2 s delay on
-  desktop, 0.6 s on phones). If the bundle boots before 0.8 s, JS takes over (`html.loader-js`)
-  and the clock follows real font and image loading. Repeat visits in a session skip it
-  (`html.seen`), reduced motion never shows it. Budget: gone by 2.6 s from navigation.
-- **Short screens.** The hero headline is capped at 16svh, the counter sits higher under
-  720 px of height, and under 544 px of height the stage stops being sticky and the poster
-  scrolls as a normal block. Small phones drop the record strip so the copy and buttons fit.
-- **Links to the old site.** Inner pages still run the previous layout (another root layout),
-  so internal links use `prefetch={false}`: prefetching them pulled the old fonts and CSS into
-  the homepage.
-- **Contrast.** Pink copy passes as text on blue (5.2:1) and ink (11.6:1) but never sits as
-  text on paper (1.4:1); there it is only a fill under ink text.
-- **Ledges carry the caption.** Every screenshot sits on a small countertop (`.screen__ledge`,
-  with the caption printed on it in JetBrains Mono after a glowing pink dot. No caption above or
-  below a frame. Stage screens keep their own aspect ratios and stand on a shared ledge line.
-- **Screens change like a shutter.** On the systems stage the next screen rises in with a
-  `clip-path` wipe from the bottom while the old one rolls up out of view. Nothing slides in
-  from below, so a neighbour never peeks. The captures carry a browser scrollbar on the right
-  edge; frames are `overflow: clip` and the image is set to 101.6% width to crop it.
-- **Records stay where they were written.** On every size the hero's record lane stays at the
-  starting counter line while the countertop rises past it, so the back office keeps its ledger
-  on screen in the end state. An arriving record fades in as it slides under the counter.
-- **Into the old pages.** Before a full load into the previous layout the engine stamps
-  `sessionStorage['bb-curtain']`. The old layout's first inline script reads it (within 10 s),
-  puts a pseudo-element shutter on `<html>` and rolls it up, so the shutter that came down here
-  goes up there. No node is added to the tree React hydrates; reduced motion skips it.
-- **Hover by role.** CTAs roll their label inside a rising fill; header nav and Menu get the
-  pink marker fill with the label roll inside it; inline links flood pink under the word; the
-  logo draws a pink rule under itself; the Pause chip floods white. Utility links (footer legal, social) only change colour. The roll mask
-  carries 0.12em/0.22em of padding so Chubbo (display) + Switzer (text)'s descenders never clip.
-
-## Inner pages (2026-12)
-- Kit: `components/site/Page.tsx` (PageHero, Steps, Faq, NextCounter), `SystemPage.tsx` (one template for every service page, fed by `data/pages.ts`), `PagesDriver.tsx` (hero slip and record entrance, the day clock), styles in `app/(site)/pages.css`.
-- Signature of a service page: **the day**. One customer, moment by moment. What they hear sits above a strip of countertop, the pink copy the system keeps sits below it, and a sticky token-board clock keeps time on desktop.
-- Reference pages: clinic system, our work, about, contact. Handoff for the rest: `docs/HANDOFF-REMAINING-PAGES.md`.
+- 390, 820, 1440 and 1920 px: no sideways scroll, no headline with one word left over, nothing empty.
+- Keyboard only, reduced motion, and 200% zoom.
+- `npx tsc --noEmit`, `npm run test:unit`, `npm run build`, `npm run check:sitemap`, `npm run check:smoke`.
+- axe finds nothing, apart from the deliberately bad post on Growth. LCP under 2.5 s and CLS under 0.05 on a phone.

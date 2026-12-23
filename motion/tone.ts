@@ -1,13 +1,13 @@
-// Header tone: one variable on <html> (data-tone = front | back | counter) that every piece of
-// fixed UI reads. Each section declares the ground it paints with data-tone; whichever section
-// sits under the header wins. The hero changes its own data-tone as the counter rises.
+// Header tone: one variable on <html> (data-tone) that the header reads for its colour.
+// Each section names the ground it paints with data-tone="…"; whichever section sits under the header wins.
+// The colours themselves are in site.css (shared tones) and in each page's stylesheet (its own).
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 let active: HTMLElement | null = null;
 const LINE = 34; // px from the top: the header's midline
 
 export function applyTone() {
-  const tone = active?.dataset.tone || 'front';
+  const tone = active?.dataset.tone || 'white';
   if (document.documentElement.dataset.tone !== tone) document.documentElement.dataset.tone = tone;
 }
 
@@ -35,8 +35,8 @@ export function initTone() {
   return () => { active = null; };
 }
 
-/** The hero calls this when its own tone changes while it is under the header. */
-export function setSectionTone(el: HTMLElement, tone: 'front' | 'back' | 'counter') {
+/** For a section that changes its own ground while it is under the header (the contact form does). */
+export function setSectionTone(el: HTMLElement, tone: string) {
   if (el.dataset.tone === tone) return;
   el.dataset.tone = tone;
   if (active === el) applyTone();

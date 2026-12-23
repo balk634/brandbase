@@ -55,7 +55,9 @@ export const masterConfig = {
   // X. ANALYTICS & TRACKING
   // ==========================================
   analytics: {
-    microsoftClarityId: "w7u3ctuvjz",
+    // Off since 23 Dec 2026: Clarity's session recorder took more processing while scrolling than the rest of the site.
+    // To turn it back on, put the project ID here: "w7u3ctuvjz".
+    microsoftClarityId: "",
   },
 
 

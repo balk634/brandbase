@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">Foodbase logo (white, thinned)</title>
+  <g id="symbol">
+    <path d="M 89.1 56.4 L 109.8 48.8 Q 117.1 63.2 127.8 72.1 L 90.2 85.7 Q 92.7 72.1 89.1 56.4 Z" fill="#FFFFFF"/>
+    <circle cx="96.0" cy="43.2" r="16.5" fill="#FFFFFF"/>
+    <path d="M 67.5 181.3 L 206.6 130.6 A 8 8 0 0 0 211.4 120.4 A 82 82 0 0 0 57.3 176.5 A 8 8 0 0 0 67.5 181.3 Z" fill="#FFFFFF"/>
+    <path d="M 31 196 L 225 196 A 7 7 0 0 1 232 203 C 232 215 216 224 196 224 L 60 224 C 40 224 24 215 24 203 A 7 7 0 0 1 31 196 Z" fill="#FFFFFF"/>
+  </g>
+</svg>

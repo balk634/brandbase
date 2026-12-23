@@ -46,8 +46,9 @@ const nextConfig = {
     minimumCacheTTL: 31536000,
     // All quality values used across the codebase must be listed here.
     qualities: [40, 55, 70, 75],
-    deviceSizes: [384, 640, 750, 828, 1080, 1200, 1920],
-    imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
+    // Steps close enough together that a phone never fetches a picture much larger than it shows.
+    deviceSizes: [384, 512, 640, 750, 828, 1080, 1200, 1600, 1920],
+    imageSizes: [64, 128, 192, 256, 320],
     unoptimized: false,
     localPatterns: [
       {
@@ -99,7 +100,7 @@ const nextConfig = {
       },
       {
         source: "/social-media",
-        destination: "/growth-solutions/brand-management",
+        destination: "/growth",
         permanent: true,
       },
       {
@@ -109,12 +110,12 @@ const nextConfig = {
       },
       {
         source: "/growth-solutions/social-media",
-        destination: "/growth-solutions/brand-management",
+        destination: "/growth",
         permanent: true,
       },
       {
         source: "/social-media-growth/:path*",
-        destination: "/growth-solutions/brand-management",
+        destination: "/growth",
         permanent: true,
       },
       {

@@ -61,11 +61,6 @@ export const viewport: Viewport = {
   colorScheme: "light",
 };
 
-// Arriving from the new homepage: its shutter came down before this full page load, so this
-// page opens with the same shutter rolling up. A pseudo-element on <html> carries it, so no
-// node is added to the tree React hydrates. Skipped under reduced motion.
-const curtainIn = `(function(){try{var t=+sessionStorage.getItem('bb-curtain');sessionStorage.removeItem('bb-curtain');if(!t||Date.now()-t>10000||matchMedia('(prefers-reduced-motion: reduce)').matches)return;var d=document.documentElement,s=document.createElement('style');s.textContent="html[data-curtain]::after{content:'';position:fixed;inset:0;z-index:2147483647;pointer-events:none;background:repeating-linear-gradient(to bottom,transparent 0 30px,rgb(255 255 255/.05) 30px 31px,rgb(0 0 0/.3) 31px 33px),#12132b;box-shadow:inset 0 -.9rem 0 #0b0c1f;animation:bb-curtain-up .7s cubic-bezier(.87,0,.13,1) .02s both}@keyframes bb-curtain-up{to{translate:0 -100%}}";document.head.appendChild(s);d.setAttribute('data-curtain','');setTimeout(function(){d.removeAttribute('data-curtain');s.remove()},1000)}catch(e){}})();`;
-
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -113,7 +108,6 @@ export default function RootLayout({
           } as React.CSSProperties
         }
       >
-        <script dangerouslySetInnerHTML={{ __html: curtainIn }} />
         {/* Pre-flight connection signals for 3rd party origins */}
         <link rel="dns-prefetch" href="https://app.cal.com" />
         <link rel="preconnect" href="https://static.cloudflareinsights.com" crossOrigin="anonymous" />

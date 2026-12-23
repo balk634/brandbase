@@ -10,8 +10,8 @@ const HEADER_OFFSET = 72;
 let started = false;
 const listeners = new Set<(s: ScrollState) => void>();
 
-export type ScrollState = { y: number; velocity: number; progress: number };
-const state: ScrollState = { y: 0, velocity: 0, progress: 0 };
+export type ScrollState = { y: number; velocity: number };
+const state: ScrollState = { y: 0, velocity: 0 };
 
 export function initScroll() {
   if (started) return;
@@ -21,10 +21,9 @@ export function initScroll() {
 }
 
 function nativeTick() {
-  const max = document.documentElement.scrollHeight - innerHeight;
+  // Nothing here measures the page: a height read on every scroll event would force a layout.
   state.velocity = scrollY - state.y;
   state.y = scrollY;
-  state.progress = max > 0 ? scrollY / max : 0;
   listeners.forEach((fn) => fn(state));
 }
 

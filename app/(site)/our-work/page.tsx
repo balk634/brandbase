@@ -1,15 +1,16 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import Link from 'next/link';
 import { workPage } from '@/data/pages';
 import { site, work } from '@/data/site';
+import { subjects } from '@/data/subjects';
 import { buildSiteMetadata } from '@/lib/seoMetadata';
 import { PageSchema } from '@/components/seo/PageSchema';
-import { DemoScreens } from '@/components/site/DemoScreens';
-import { NextCounter, PageHero } from '@/components/site/Page';
-import { Screen } from '@/components/site/Sections';
-import { WorkIndex } from '@/components/site/WorkIndex';
-import { SectionsDriver } from '@/components/site/SectionsDriver';
-import { PagesDriver } from '@/components/site/PagesDriver';
+import { Arrow, Button } from '@/components/site/Button';
+import { NextPage } from '@/components/site/Page';
+import { StudioDriver } from '@/components/site/studio/StudioDriver';
+import { WorkList } from '@/components/site/studio/WorkList';
+import '../studio.css';
 
 export const metadata: Metadata = buildSiteMetadata({
   title: workPage.meta.title,
@@ -58,27 +59,55 @@ const customSystemNode = {
 };
 
 export default function WorkPage() {
-  const b = workPage.backOffices;
+  const { hero, backOffices, custom } = workPage;
   return (
     <>
-      <PageHero hero={{ ...workPage.hero, ctas: [{ label: 'Book a call', href: '/contact', arrow: '→' }, { label: 'See the list', href: '#shopfronts', arrow: '↓' }] }} />
-      <WorkIndex />
-      <section className="offices wrap" id="back-offices" data-tone="back" data-where="Back offices" aria-labelledby="offices-title">
-        <div className="grid offices__head">
-          <h2 className="offices__title h-xl" id="offices-title" data-split="lines">{b.title}</h2>
-          <p className="offices__intro" data-reveal="up">{b.intro}</p>
+      <section className="top" id="top" data-tone="white" aria-labelledby="page-title">
+        <div className="top__in wrap grid head">
+          <h1 className="h-hero" id="page-title" data-split="lines" data-intro>{hero.title}</h1>
+          <p className="lead" data-reveal="up" data-intro data-delay="0.2">{hero.intro}</p>
         </div>
-        <ul className="offices__list">
-          {b.screens.map((s, i) => (
-            <li key={s.src} className="office" data-reveal="up" data-delay={String(i * 0.08)}>
-              <Screen s={{ screen: s }} sizes="(min-width: 1024px) 33vw, 100vw" />
-              <Link prefetch={false} className="office__link link" href={s.href}>{s.name}</Link>
+      </section>
+      <section aria-label={hero.where}><WorkList /></section>
+
+      <section className="behind" id="systems" data-tone="white" aria-labelledby="behind-title">
+        <div className="behind__head wrap grid head">
+          <h2 className="h-xl" id="behind-title" data-split="lines">{backOffices.title}</h2>
+          <p className="lead" data-reveal="up">{backOffices.intro}</p>
+        </div>
+        <ul className="behind__all">
+          {backOffices.screens.map((s) => (
+            <li key={s.src} data-subject={subjects[s.href].id}>
+              <Link prefetch={false} href={s.href}>
+                <span className="behind__name">{s.name}<Arrow /></span>
+                <span className="behind__pic"><Image src={s.src} alt={s.alt} width={s.width} height={s.height} sizes="(min-width: 900px) 49vw, (min-width: 600px) 96vw, 120vw" /></span>
+              </Link>
             </li>
           ))}
         </ul>
       </section>
-      <DemoScreens demo={workPage.custom} />
-      <NextCounter label="See typical ranges" name="Pricing" href="/pricing" />
+
+      <section className="blank" data-subject="custom" data-tone="blue" aria-labelledby="blank-title">
+        <div className="wrap">
+          <div className="grid head">
+            <h2 className="h-xl" id="blank-title" data-split="lines">{custom.title}</h2>
+            <div data-reveal="up">
+              <p>{custom.intro}</p>
+              <Button href={custom.href} arrow="→">{custom.cta ?? 'See custom systems'}</Button>
+            </div>
+          </div>
+          <ul className="blank__all">
+            {custom.screens.map((s) => (
+              <li key={s.src} data-strip={s.strip || undefined}>
+                <span><Image src={s.src} alt={s.alt} width={s.width} height={s.height} sizes={s.strip ? '(min-width: 900px) 91vw, 160vw' : '(min-width: 900px) 44vw, 91vw'} /></span>
+                <p>{s.name}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <NextPage label="What it costs" name="Pricing" href="/pricing" />
       <PageSchema
         path="/our-work"
         title={workPage.meta.title}
@@ -87,8 +116,7 @@ export default function WorkPage() {
         crumbs={workPage.hero.crumb}
         extra={[portfolioListNode, customSystemNode]}
       />
-      <SectionsDriver />
-      <PagesDriver />
+      <StudioDriver />
     </>
   );
 }

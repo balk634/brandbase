@@ -5,7 +5,7 @@ import { site } from '@/data/site';
 import { masterConfig } from '@/config/master';
 import { buildSiteMetadata } from '@/lib/seoMetadata';
 import { Header } from '@/components/site/Header';
-import { Shutter } from '@/components/site/Shutter';
+import { Footer } from '@/components/site/Footer';
 import { Frame } from '@/components/site/Frame';
 import { Motion } from '@/components/site/Motion';
 import { JsonLd } from '@/components/seo/JsonLd';
@@ -51,27 +51,29 @@ export const viewport: Viewport = {
 // Runs before first paint: JS and motion flags, so hidden-before-reveal never flashes.
 const flags = `(function(){var c=document.documentElement.classList;c.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)c.add('motion');})();`;
 
+// Runs as soon as the page's sections are there: the header takes the first one's colour without waiting for the scripts.
+const firstTone = `(function(){var s=document.querySelector('main [data-tone]');if(s)document.documentElement.dataset.tone=s.dataset.tone;})();`;
+
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-IN" className={fontVars} data-tone="front" suppressHydrationWarning>
+    <html lang="en-IN" className={fontVars} data-tone="white" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: flags }} />
       </head>
       <body>
         <a className="skip-link" href="#main">Skip to content</a>
 
-        <div id="curtain" aria-hidden="true">
-          <div className="curtain__panel" />
-        </div>
+        <div id="fade" aria-hidden="true" />
 
         <Header />
         <main id="main">{children}</main>
-        <Shutter />
+        <script dangerouslySetInnerHTML={{ __html: firstTone }} />
+        <Footer />
 
         <JsonLd />
-        <ConsentAwareAnalytics
-          microsoftClarityId={masterConfig.analytics?.microsoftClarityId}
-        />
+        {masterConfig.analytics.microsoftClarityId ? (
+          <ConsentAwareAnalytics microsoftClarityId={masterConfig.analytics.microsoftClarityId} />
+        ) : null}
         <Frame />
         <Motion />
       </body>

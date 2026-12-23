@@ -1,5 +1,5 @@
 // The BrandBase wordmark, from public/images/brand/logo-dark.svg. "Brand" and "Base" take their colours
-// from --logo-a and --logo-b so the mark can sit on the front, the back office or the shutter.
+// from --logo-a and --logo-b so the mark can sit on any ground.
 export function Logo({ className, title = 'BrandBase' }: { className?: string; title?: string | null }) {
   return (
     <svg className={className} viewBox="3.71 24.22 1024.26 138.77" role={title ? 'img' : undefined} aria-label={title ?? undefined} aria-hidden={title ? undefined : true} focusable="false">

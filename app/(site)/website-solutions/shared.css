@@ -1,0 +1,26 @@
+/* ==========================================================================
+   BrandBase · what the three website pages share
+   Only the plain parts: what is in it, who it is for, and the small print under a demo.
+   Everything else belongs to the page it is on. See DESIGN.md, "Website pages".
+   ========================================================================== */
+.wb-note { margin-top: 1.25rem; font-size: 1rem; line-height: 1.4; opacity: 0.8; }
+
+.wb-in { padding-block: var(--s-section) var(--s-block); background: var(--c-white); }
+.wb-in .grid { row-gap: var(--s-gap); }
+.wb-in__title, .wb-in__list { grid-column: 1 / -1; }
+.wb-in__list { display: grid; column-gap: var(--gutter); }
+.wb-in__list > div { padding-block: 1.35rem 1.5rem; border-top: 1px solid var(--c-line); }
+.wb-in__list dt { font-family: var(--f-display); font-size: clamp(1.5rem, 1.2rem + 0.9vw, 2.125rem); line-height: 1.1; }
+.wb-in__list dd { margin-top: 0.5rem; max-width: 42ch; line-height: 1.45; color: var(--c-muted); }
+@media (min-width: 640px) { .wb-in__list { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1100px) {
+  .wb-in__title { grid-column: 1 / span 4; position: sticky; top: calc(var(--hdr-h) + 2rem); align-self: start; }
+  .wb-in__list { grid-column: 5 / -1; }
+}
+
+.wb-fit { padding-block: 0 var(--s-section); background: var(--c-white); }
+.wb-fit__cols { display: grid; gap: 2.5rem var(--gutter); }
+.wb-fit h2 { font-size: var(--t-l); line-height: 1.05; }
+.wb-fit li { padding-block: 0.8rem 0.9rem; border-bottom: 1px solid var(--c-line); line-height: 1.4; }
+.wb-fit ul { margin-top: 0.8rem; }
+@media (min-width: 768px) { .wb-fit__cols { grid-template-columns: 1.4fr 1fr; } }

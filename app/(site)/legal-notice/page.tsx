@@ -21,41 +21,41 @@ export default function LegalNoticePage() {
     : `${addr.city}, ${addr.country}`;
 
   const registerCard = (
-    <div className="legal-card slip" aria-label="Company register card">
-      <p className="label legal-card__head">Official entity register</p>
-      <dl className="legal-card__rows">
+    <div className="lg__card">
+      <h2>Company details</h2>
+      <dl>
         <div>
-          <dt className="label">Trade name</dt>
+          <dt>Trade name</dt>
           <dd>BrandBase</dd>
         </div>
         <div>
-          <dt className="label">Entity type</dt>
+          <dt>Entity type</dt>
           <dd>Sole Proprietorship, India</dd>
         </div>
         <div>
-          <dt className="label">Signatory</dt>
+          <dt>Signatory</dt>
           <dd>The Proprietor</dd>
         </div>
         <div>
-          <dt className="label">GSTIN</dt>
-          <dd className="recorded">10DHEPB0541R1ZN</dd>
+          <dt>GSTIN</dt>
+          <dd>10DHEPB0541R1ZN</dd>
         </div>
         <div>
-          <dt className="label">Registered office</dt>
+          <dt>Registered office</dt>
           <dd>{formattedAddress}</dd>
         </div>
         <div>
-          <dt className="label">Phone</dt>
+          <dt>Phone</dt>
           <dd>
-            <a className="link recorded" href={`tel:${masterConfig.contact.phone.replace(/\s+/g, '')}`}>
+            <a className="link" href={`tel:${masterConfig.contact.phone.replace(/\s+/g, '')}`}>
               {site.phone}
             </a>
           </dd>
         </div>
         <div>
-          <dt className="label">Email</dt>
+          <dt>Email</dt>
           <dd>
-            <a className="link recorded" href={`mailto:${masterConfig.contact.email}`}>
+            <a className="link" href={`mailto:${masterConfig.contact.email}`}>
               {masterConfig.contact.email}
             </a>
           </dd>
@@ -67,12 +67,10 @@ export default function LegalNoticePage() {
   return (
     <LegalPage
       hero={m.hero}
-      where="Legal notice"
-      variant="register"
       aside={registerCard}
-      next={{ label: 'Read next', name: 'Privacy policy', href: '/privacy-policy' }}
+      next={{ label: 'Next', name: 'Privacy policy', href: '/privacy-policy' }}
     >
-      <p className="prose__lead">Legal Disclosure according to international requirements.</p>
+      <p className="lg__lead">Legal Disclosure according to international requirements.</p>
 
       <h2>Dispute resolution</h2>
       <p>

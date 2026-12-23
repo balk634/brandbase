@@ -35,7 +35,12 @@ export function ConsentAwareAnalytics({
       if (triggered) return;
       triggered = true;
       cleanupListeners();
-      setShouldLoad(true);
+      // The first interaction is usually a scroll. Wait for a quiet moment, so the recorder never starts up under a swipe.
+      if ("requestIdleCallback" in window) {
+        idleId = window.requestIdleCallback(() => setShouldLoad(true), { timeout: 3000 });
+      } else {
+        fallbackTimer = setTimeout(() => setShouldLoad(true), 1500);
+      }
     };
 
     const cleanupListeners = () => {

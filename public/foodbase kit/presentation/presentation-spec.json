@@ -1,0 +1,61 @@
+{
+  "brand": "Foodbase",
+  "tagline": "Every restaurant, one base",
+  "brief": "Foodbase is an all-in-one restaurant operations app combining table bookings, pickup and delivery ordering, live order tracking, a kitchen display screen, dine-in billing, menu and stock updates, instant order alerts, and simple sales reports — for single or multi-site restaurants.",
+  "adjectives": [
+    "reliable",
+    "appetizing",
+    "unified",
+    "crisp"
+  ],
+  "criteria": "Distinct from plain delivery-red clichés and flat hotel-bell icons; rich medium-to-dark crimson gradient depth; unmistakable food & hospitality cue; crisp flat/one-colour fallback for thermal receipts and embroidery; legible down to 16 px via dedicated small-size cut.",
+  "industry": "food",
+  "mockups": [
+    "app-icon",
+    "website",
+    "bag",
+    "box",
+    "signage",
+    "favicon-tab"
+  ],
+  "nav": [
+    "Menu",
+    "Bookings",
+    "Kitchen",
+    "Reports"
+  ],
+  "brand_color": "#DC2626",
+  "tile_color": "#18181B",
+  "greyscale": false,
+  "final": true,
+  "designer": "Identity Design",
+  "round": 3,
+  "concepts": [
+    {
+      "name": "Service Reveal (Sculpted)",
+      "symbol": "../digital/foodbase-symbol-color.svg",
+      "symbol_on_tile": "../digital/foodbase-symbol-color.svg",
+      "symbol_on_dark": "../digital/foodbase-symbol-color.svg",
+      "lockup": "../digital/foodbase-horizontal-color.svg",
+      "lockup_on_dark": "../digital/foodbase-horizontal-dark.svg",
+      "stacked": "../digital/foodbase-stacked-color.svg",
+      "stacked_on_tile": "../digital/foodbase-stacked-dark.svg",
+      "stacked_on_dark": "../digital/foodbase-stacked-dark.svg",
+      "avatar": "../digital/foodbase-symbol-small.svg",
+      "idea": "A serving cloche lifted open at -20° over a clean sculpted platter base — with joined knob collar, satin sheen arc, rim flange, and rich medium-to-dark crimson gradients.",
+      "rationale": [
+        "Lifted -20° dome evokes 'order up' and instant alerts while staying simpler and bolder than complex 3D vessel renders",
+        "Disciplined 6-stop crimson palette anchored on #DC2626 (#EF4444 → #DC2626 → #B91C1C → #991B1B → #7F1D1D → #450A0A)",
+        "Joined flared knob collar, soft upper-left sheen, dark rim flange, and flush lit platter lip add sculptural warmth without clutter",
+        "Paired with IBM Plex Sans Bold (SIL OFL) converted to pure outlined SVG paths — zero live <text>, zero external font dependencies",
+        "Ships with a flat #DC2626 master, black & thinned white one-colour cuts, and a simplified 16–24 px favicon cut"
+      ]
+    }
+  ],
+  "recommendation": "Use the Sculpted Crimson gradient master on digital screens, apps, signage, and colour print. Use the flat #DC2626 or one-colour black master for thermal receipts, embroidery, and stamps, and the simplified small-size cut below 24 px.",
+  "next_steps": [
+    "Review mockups and brand guidelines",
+    "Drop web/ icons and head-snippet.html into the app",
+    "Run a formal trademark & reverse-image search before launch"
+  ]
+}

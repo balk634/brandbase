@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256"><title>MedBase Health OS</title><rect width="256" height="256" rx="57.6" fill="#069494"/><g transform="translate(37.25 37.25) scale(0.709)" fill="#ffffff">
+  <title id="title">MedBase symbol</title>
+  <path id="symbol" fill="#ffffff" fill-rule="evenodd" d="M108 16 H148 A20 20 0 0 1 168 36 V88 H220 A20 20 0 0 1 240 108 V148 A20 20 0 0 1 220 168 H168 V220 A20 20 0 0 1 148 240 H108 A20 20 0 0 1 88 220 V168 H36 A20 20 0 0 1 16 148 V108 A20 20 0 0 1 36 88 H88 V36 A20 20 0 0 1 108 16 Z M128 82 A46 46 0 1 1 127.99 82 Z M128 98 A30 30 0 1 1 127.99 98 Z"/>
+</g></svg>

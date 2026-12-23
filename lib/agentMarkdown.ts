@@ -1,16 +1,15 @@
 import fs from "fs";
 import path from "path";
 import {
-  behind,
   compare,
   faq as homeFaq,
-  front,
-  hero,
   process as homeProcess,
   site,
   systems,
   work,
 } from "@/data/site";
+import { home } from "@/data/home";
+import { growth } from "@/data/growth";
 import {
   aboutPage,
   brand,
@@ -142,17 +141,9 @@ function renderHomeMarkdown(): string {
     `> Canonical URL: ${baseUrl}/`,
     `> Summary: ${site.description}`,
     "",
-    `## ${hero.title}`,
+    `## ${home.hero.parts.map((p) => (typeof p === "string" ? p : p.word)).join("")}`,
     "",
-    hero.intro,
-    "",
-    `## ${behind.title}`,
-    "",
-    "| Old Way | BrandBase System |",
-    "|---|---|",
-    ...behind.rows.map((r) => `| ${r.was} | ${r.now} |`),
-    "",
-    behind.close,
+    home.hero.note,
     "",
     `## ${systems.title}`,
     "",
@@ -174,13 +165,25 @@ function renderHomeMarkdown(): string {
     );
   }
 
-  lines.push(`## ${front.title}`, "", front.intro, "");
-  for (const offer of front.offers) {
-    lines.push(`- **[${offer.name}](${baseUrl}${offer.href})**: ${offer.line}`);
+  lines.push(`## ${home.logins.title}`, "", home.logins.line, "");
+  for (const fact of home.logins.facts) {
+    lines.push(`- **${fact.name}**: ${fact.line}`);
   }
   lines.push("");
 
-  lines.push(`## ${front.workTitle}`, "", front.workNote, "");
+  lines.push(`## ${home.websites.title}`, "", home.websites.line, "");
+  for (const kind of home.websites.kinds) {
+    lines.push(`- **[${kind.name}](${baseUrl}${kind.href})**: ${kind.line}`);
+  }
+  lines.push("");
+
+  lines.push(`## ${home.growth.title}`, "", home.growth.line, "");
+  for (const way of home.growth.ways) {
+    lines.push(`- **[${way.name}](${baseUrl}${way.href})**: ${way.line}`);
+  }
+  lines.push("");
+
+  lines.push(`## ${home.websites.shopsTitle}`, "");
   for (const w of work) {
     lines.push(
       `- **${w.name}** (${w.sector}${w.city ? `, ${w.city}` : ""}): ${w.built.join(", ")} — ${w.url}`
@@ -217,6 +220,56 @@ function renderHomeMarkdown(): string {
     `- WhatsApp: ${site.whatsapp}`
   );
 
+  return lines.join("\n");
+}
+
+function renderGrowthMarkdown(): string {
+  const baseUrl = site.url.replace(/\/+$/, "");
+  const { hero: top, channels, design, tests, split, faq } = growth;
+  const lines: string[] = [
+    `# ${top.title.join(" ")}`,
+    "",
+    `> Canonical URL: ${baseUrl}${growth.path}`,
+    `> Summary: ${growth.meta.description}`,
+    "",
+    top.intro,
+    "",
+    `## ${channels.title}`,
+    "",
+    channels.intro,
+    "",
+  ];
+  for (const c of channels.items) {
+    lines.push(
+      `### ${c.name}`,
+      "",
+      c.job,
+      "",
+      `- **${channels.makeLabel}**: ${c.make}`,
+      `- **${channels.watchLabel}**: ${c.watch}`,
+      ""
+    );
+  }
+  lines.push(`### ${channels.startTitle}`, "", channels.startIntro, "");
+  for (const s of channels.start) lines.push(`- **${s.who}**: ${s.where.join(", then ")}. ${s.why}`);
+  lines.push("", `## ${design.title}`, "");
+  design.steps.slice(1).forEach((s, i) => lines.push(`${i + 1}. **${s.name}**: ${s.line}`));
+  lines.push("", design.close, "", `## ${tests.title}`, "", tests.intro, "");
+  for (const r of tests.rules) lines.push(`- **${r.name}**: ${r.line}`);
+  lines.push("", `## ${split.title}`, "", `### ${split.usTitle}`);
+  for (const u of split.us) lines.push(`- ${u}`);
+  lines.push("", `### ${split.youTitle}`);
+  for (const y of split.you) lines.push(`- **${y.name}**: ${y.line}`);
+  lines.push("", `## ${faq.title}`, "");
+  for (const q of faq.items) lines.push(`### ${q.q}`, "", q.a, "");
+  lines.push(
+    "## Contact BrandBase",
+    "",
+    `- Book a call: ${baseUrl}/contact`,
+    `- Email: ${site.email}`,
+    `- Phone: ${site.phone}`,
+    `- Location: ${site.city}, India`
+  );
   return lines.join("\n");
 }
 
@@ -356,6 +409,8 @@ export function resolveRouteMarkdown(rawPath: string): MarkdownResolution {
       return { markdown: renderSystemPageMarkdown(ecommerce), found: true, noIndex: false };
     case brand.path:
       return { markdown: renderSystemPageMarkdown(brand), found: true, noIndex: false };
+    case growth.path:
+      return { markdown: renderGrowthMarkdown(), found: true, noIndex: false };
     case "/our-work":
       return { markdown: renderWorkMarkdown(), found: true, noIndex: false };
     case "/about":
@@ -445,6 +500,7 @@ export function buildFullLlmsCompendium(): string {
     renderSystemPageMarkdown(customWeb),
     renderSystemPageMarkdown(ecommerce),
     renderSystemPageMarkdown(brand),
+    renderGrowthMarkdown(),
     renderWorkMarkdown(),
     renderAboutMarkdown(),
     renderContactMarkdown(),
@@ -453,7 +509,7 @@ export function buildFullLlmsCompendium(): string {
   return [
     "# BrandBase: Full Canonical AI Context",
     "",
-    `> Complete machine-readable reference for ${site.url}. Last updated: 2026-12-20.`,
+    `> Complete machine-readable reference for ${site.url}. Last updated: 2026-12-22.`,
     `> Concise index: ${site.url}/llms.txt`,
     "",
     "---",

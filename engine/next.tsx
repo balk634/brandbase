@@ -2,12 +2,12 @@
 // Next.js App Router adapter. Render <Engine setup={…} /> once, as the LAST child of <body> in the
 // root layout (React runs child effects first, so page components register before the engine boots).
 // Internal links get the leave → push → enter transition automatically. Opt out with
-// data-no-transition. Back/forward re-inits the page without the curtain. Pages that live under a
-// different root layout (app/(legacy)) load with a full reload after the shutter comes down; a
-// bfcache restore of this page snaps the shutter open again.
+// data-no-transition. Back/forward re-inits the page without the fade. Pages that live under a
+// different root layout (app/(legacy)) load with a full reload; a bfcache restore of this page
+// clears the fade.
 import { useEffect, useRef } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
-import { boot, cleanup, enter, leave, onPage, resetCurtain, scrollToTarget, startScroll, type PageFn } from './index';
+import { boot, cleanup, enter, leave, onPage, resetFade, scrollToTarget, startScroll, type PageFn } from './index';
 
 export function Engine({ setup }: { setup?: () => void }) {
   const router = useRouter();
@@ -50,7 +50,7 @@ export function Engine({ setup }: { setup?: () => void }) {
     const onShow = (e: PageTransitionEvent) => {
       if (!e.persisted) return;
       mode.current = 'idle';
-      resetCurtain();
+      resetFade();
       startScroll();
     };
     document.addEventListener('click', onClick, true);
@@ -67,14 +67,13 @@ export function Engine({ setup }: { setup?: () => void }) {
     if (first.current) { first.current = false; return; }
     const pop = mode.current === 'pop';
     mode.current = 'idle';
-    try { sessionStorage.removeItem('bb-curtain'); } catch { /* private mode */ }
     enter({ transition: !pop, scrollTop: !pop });
   }, [pathname]);
 
   return null;
 }
 
-/** Component-level page code: runs when the page is ready (after the loader), reverted on leave. */
+/** Component-level page code: runs when the page is ready (fonts in, page wired), reverted on leave. */
 export function usePage(fn: PageFn) {
   // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(() => onPage(fn), []);

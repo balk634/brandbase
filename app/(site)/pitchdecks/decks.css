@@ -1,0 +1,36 @@
+/* ==========================================================================
+   BrandBase · pitch decks (/pitchdecks). Covers dealt out like slides, then all nine, then the slide sets.
+   ========================================================================== */
+.pd { background: var(--s-bg); color: var(--s-fg); padding-block: calc(var(--hdr-h) + clamp(2.5rem, 8svh, 6rem)) var(--s-section); overflow: clip; }
+.pd__in { display: grid; gap: clamp(3rem, 8vw, 4rem) var(--gutter); align-items: center; }
+.pd__say .lead { margin-top: 1.5rem; }
+.pd__say .btns { margin-top: 1.75rem; }
+.pd__hand { position: relative; aspect-ratio: 16 / 12.4; }
+.pd__hand li { position: absolute; width: 86%; }
+.pd__hand img { width: 100%; border-radius: 0.8rem; box-shadow: 0 1.5rem 3rem -1.75rem rgb(14 15 43 / 0.55); }
+.pd__hand li:nth-child(1) { left: 14%; top: 0; rotate: 5deg; }
+.pd__hand li:nth-child(2) { left: 2%; top: 13%; rotate: -4deg; }
+.pd__hand li:nth-child(3) { left: 10%; top: 33%; rotate: 1.5deg; }
+.motion .pd__hand li { animation: pd-deal 0.95s var(--e-out) backwards; }
+.motion .pd__hand li:nth-child(2) { animation-delay: 0.12s; }
+.motion .pd__hand li:nth-child(3) { animation-delay: 0.24s; }
+@keyframes pd-deal { from { translate: 45% 60%; rotate: 24deg; opacity: 0; } }
+@media (min-width: 900px) { .pd__in { grid-template-columns: 6fr 6fr; } }
+
+.pl { padding-block: var(--s-section); }
+.pl__all { display: grid; gap: clamp(2rem, 3.5vw, 3.5rem) var(--gutter); margin-top: var(--s-block); }
+.pl__all a { display: block; border-radius: 0.8rem; }
+.pl__pic { display: block; border-radius: 0.8rem; overflow: clip; box-shadow: 0 0 0 1px var(--c-line); transition: translate 0.6s var(--e-out); }
+.pl__pic img { width: 100%; }
+.pl__name { display: flex; justify-content: space-between; gap: 1rem; margin-top: 1rem; font-family: var(--f-display); font-size: clamp(1.35rem, 1.1rem + 0.7vw, 1.8rem); line-height: 1.12; }
+.pl__name .arrow { flex: none; width: 1.3rem; height: 1.3rem; margin-top: 0.15em; transition: translate 0.4s var(--e-out); }
+.pl__what { display: block; margin-top: 0.35rem; color: var(--c-muted); }
+@media (hover: hover) { .pl__all a:hover .pl__pic { translate: 0 -0.6rem; } .pl__all a:hover .arrow { translate: 0.2em -0.2em; } }
+@media (min-width: 600px) { .pl__all { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 900px) { .pl__all { grid-template-columns: repeat(3, 1fr); } }
+
+.pb { background: var(--c-ink); color: var(--c-white); padding-block: var(--s-section); }
+.pb .lead { color: var(--c-soft); }
+.pb__pics { display: grid; gap: var(--gutter); margin-top: var(--s-block); }
+.pb__pics img { width: 100%; border-radius: 0.8rem; }
+@media (min-width: 900px) { .pb__pics { grid-template-columns: 1fr 1fr; } }

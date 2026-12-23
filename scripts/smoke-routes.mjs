@@ -55,10 +55,11 @@ try {
   });
   await assertResponse("/medbase", 200, "MedBase");
   await assertResponse("/foodbase", 200, "Foodbase");
+  await assertResponse("/growth", 200, "Every channel gets its own plan.");
   await assertResponse("/our-work", 200, "Lumen Clinic");
   await assertResponse("/about", 200, "BrandBase");
   await assertResponse("/contact", 200, "Contact");
-  await assertResponse("/pitchdecks", 200, "Investor Pitch Decks");
+  await assertResponse("/pitchdecks", 200, "Pitch decks an investor can follow");
   await assertResponse("/pricing", 200, "noindex", {
     requiredHeader: { "x-robots-tag": "noindex" },
   });
@@ -101,7 +102,7 @@ try {
   await assertRedirect("/management-solutions/education", "/");
   await assertRedirect("/operating-systems/health", "/medbase");
   await assertRedirect("/operating-systems/food-hospitality", "/foodbase");
-  await assertRedirect("/social-media-growth", "/growth-solutions/brand-management");
+  await assertRedirect("/social-media-growth", "/growth");
   await assertRedirect("/digital-marketing", "/");
   await assertRedirect("/website-solutions/website-redesign", "/website-solutions/custom-web-design");
 

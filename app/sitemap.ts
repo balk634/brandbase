@@ -1,5 +1,6 @@
 import { MetadataRoute } from "next";
 import { site, work } from "@/data/site";
+import { growth } from "@/data/growth";
 import {
   brand,
   clinic,
@@ -22,6 +23,7 @@ type SitemapEntryConfig = {
 };
 
 const SITE_LAST_MOD = "2026-12-20";
+const GROWTH_LAST_MOD = "2026-12-22";
 const PITCHDECKS_LAST_MOD = "2026-12-07";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -99,6 +101,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       images: [brand.modules.screen.src],
     },
     {
+      path: growth.path,
+      priority: 0.9,
+      changeFrequency: "weekly",
+      lastModified: GROWTH_LAST_MOD,
+      images: ["/images/og/growth.png"],
+    },
+    {
       path: "/our-work",
       priority: 0.9,
       changeFrequency: "weekly",
@@ -106,9 +115,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       images: [
         ...work.map((w) => w.image),
         "/images/products/custom/deal.png",
-        "/images/products/custom/board.png",
         "/images/products/custom/conversation.png",
-        "/images/products/custom/assistant.png",
+        "/images/products/custom/board.png",
       ],
     },
     {

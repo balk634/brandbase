@@ -1,6 +1,5 @@
 // Copy and data for the inner pages. One typed object per page; components never hold copy.
 // Same rules as data/site.ts: sentence case, no em or en dashes, no invented metrics or quotes.
-import type { PlanOption, PlatformOption } from '@/components/site/SystemVariations';
 import { site, systems } from './site';
 
 export const SITE_OG_IMAGES = [
@@ -9,17 +8,17 @@ export const SITE_OG_IMAGES = [
 
 // ---------- Shared shapes ----------
 
-/** The inner-page header: a small counter. Said above the line, kept below it. */
+/** The top of an inner page: what it is called, where it sits, and what it says first. */
 export type PageHero = {
   where: string; // the section name shown beside the logo
   crumb: { label: string; href?: string }[];
   title: string;
   intro: string;
-  slip: { said: string; kind: string; via: string }; // what someone says, front of house
-  record: { kind: string; row: [string, string, string] }; // the carbon copy, back office
-  token: { label: string; value: string }; // the right end of the countertop
+  slip?: { said: string; kind: string; via: string }; // these three belong to the older website page template
+  record?: { kind: string; row: [string, string, string] };
+  token?: { label: string; value: string };
   ctas?: { label: string; href: string; arrow?: '→' | '↗' | '↓' }[]; // an http(s) href opens in a new tab
-  variant?: 'default' | 'flipped' | 'wide' | 'ledger' | 'pipeline' | 'calendar' | 'compact' | 'document';
+  variant?: 'default' | 'wide' | 'ledger' | 'pipeline' | 'calendar' | 'compact' | 'document';
   ledger?: { k: string; v: string }[];
   stages?: string[];
 };
@@ -35,6 +34,22 @@ export type Moment = {
 
 export type Screen = { src: string; alt: string; width: number; height: number; caption: string };
 
+export type PlanOption = {
+  id: string;
+  label: string;
+  billing: string;
+  summary: string;
+  details: string[];
+};
+
+export type PlatformOption = {
+  id: string;
+  label: string;
+  fit: string;
+  note: string;
+  highlights: string[];
+};
+
 /** Every back-office (system) page is one of these. Clinic is the reference; variants adapt per context. */
 export type SystemPage = {
   path: string;
@@ -45,13 +60,13 @@ export type SystemPage = {
     intro: string;
     clockLabel: string;
     where?: string;
-    variant?: 'clock' | 'pass' | 'sprint' | 'wiring' | 'pipeline' | 'calendar';
+    variant?: 'sprint' | 'wiring' | 'pipeline';
     moments: Moment[];
   };
   modules: {
     title: string;
     intro: string;
-    variant?: 'grid' | 'split' | 'plans' | 'anatomy' | 'catalog' | 'editorial';
+    variant?: 'grid' | 'plans' | 'anatomy' | 'catalog';
     planOptions?: PlanOption[];
     platforms?: PlatformOption[];
     cadence?: { title: string; rows: { k: string; v: string }[] };
@@ -66,12 +81,12 @@ export type SystemPage = {
     href: string;
     cta?: string; // button label, "View demo" by default; external hrefs open in a new tab
     host: string;
-    screens: (Screen & { name: string; placeholder?: boolean })[];
+    screens: (Screen & { name: string; placeholder?: boolean; strip?: boolean })[]; // strip: drawn full width, cut to its top third
   };
   fit: { title: string; yesTitle: string; yes: string[]; noTitle: string; no: string[] };
   steps: {
     title: string;
-    variant?: 'default' | 'weeks' | 'cycle';
+    variant?: 'default' | 'weeks';
     brackets?: [string, string];
     facts: { k: string; v: string }[];
     items: { name: string; line: string }[];
@@ -97,15 +112,7 @@ export const clinic: SystemPage = {
     crumb: [{ label: 'Home', href: '/' }, { label: 'Systems' }, { label: 'Clinic system' }],
     title: 'The front desk, without the register.',
     intro:
-      'MedBase runs the clinic from one place: the live queue, visit records, bills, medicine stock and WhatsApp messages. Made for general, dental and skin clinics, and fitted to how yours already works.',
-    slip: { said: 'Is the doctor in today?', kind: 'Patient', via: 'WhatsApp, 09:41' },
-    record: { kind: 'Live queue', row: ['Visit 014', '09:41', 'Waiting'] },
-    token: { label: 'Now serving', value: '014' },
-    ctas: [
-      { label: 'Book a call', href: '/contact', arrow: '→' },
-      { label: 'View demo', href: 'https://medbase.brandbase.in', arrow: '↗' },
-      { label: 'Follow one visit', href: '#day', arrow: '↓' },
-    ],
+      'MedBase runs the clinic from one place: the live queue, visit records, bills, medicine stock and WhatsApp messages. Made for general, skin, hair and dental clinics, and fitted to how yours already works.',
   },
   day: {
     title: 'One patient, one morning. Nothing written twice.',
@@ -184,6 +191,7 @@ export const clinic: SystemPage = {
       items: [
         { name: 'Dental', line: '32 tooth chart and lab tracking' },
         { name: 'Skin', line: 'Treatment plans in phases' },
+        { name: 'Hair', line: 'Plans session by session' },
         { name: 'General', line: 'Recalls and follow-ups' },
         { name: 'Groups', line: 'Every branch, one login' },
       ],
@@ -206,7 +214,7 @@ export const clinic: SystemPage = {
     yesTitle: 'Built for',
     yes: [
       'Solo doctors and multi-doctor practices',
-      'General, dental and skin clinics, one branch or several',
+      'General, skin, hair and dental clinics, one branch or several',
       'Desks still running on a paper register, Excel and manual WhatsApp',
       'Owners who want to see the day’s collections without asking',
     ],
@@ -218,7 +226,7 @@ export const clinic: SystemPage = {
     facts: [
       { k: 'We reply', v: 'Within 24 hours' },
       { k: 'Build time', v: '14 to 28 days' },
-      { k: 'Specialities', v: 'General, dental, skin' },
+      { k: 'Specialities', v: 'General, skin, hair, dental' },
       { k: 'Staff training', v: 'One to one' },
     ],
     items: [
@@ -239,7 +247,7 @@ export const clinic: SystemPage = {
       { q: 'Is patient data safe?', a: 'Your records sit in their own encrypted database, backed up every day. Each staff member sees only what you allow, and every change is logged with who made it.' },
     ],
   },
-  next: { label: 'Next counter', name: 'Restaurants and cafés', href: '/foodbase' },
+  next: { label: 'Next', name: 'Restaurants and cafés', href: '/foodbase' },
 };
 
 // ---------- Restaurant system ----------
@@ -257,15 +265,6 @@ export const restaurant: SystemPage = {
     title: 'The kitchen, without the paper slips.',
     intro:
       'Foodbase puts table bookings, your own delivery and pickup orders, the kitchen screen and dine-in billing in one place. No commission on orders, and the floor and the pass read from the same board.',
-    slip: { said: 'Is there a table for four at 8?', kind: 'Guest', via: 'Booking form, 19:12' },
-    record: { kind: 'Reservations', row: ['Table 6', 'Sat 20:00', 'Confirmed'] },
-    token: { label: 'Now serving', value: 'T6' },
-    variant: 'flipped',
-    ctas: [
-      { label: 'Book a call', href: '/contact', arrow: '→' },
-      { label: 'View demo', href: 'https://foodbase.brandbase.in', arrow: '↗' },
-      { label: 'Follow one night', href: '#day', arrow: '↓' },
-    ],
   },
   day: {
     title: 'One Saturday night at the pass.',
@@ -273,7 +272,6 @@ export const restaurant: SystemPage = {
       'Follow a booked table and a delivery order through one service. Above the line is what the guest or the floor sees. Below it is what Foodbase keeps, without anyone shouting across the pass.',
     clockLabel: 'Service pass',
     where: 'One night',
-    variant: 'pass',
     moments: [
       {
         time: '19:12',
@@ -329,7 +327,6 @@ export const restaurant: SystemPage = {
   modules: {
     title: 'What’s inside.',
     intro: 'Six parts on one database. It runs on any tablet, laptop or phone your floor already uses.',
-    variant: 'split',
     items: [
       { name: 'Table bookings', line: 'Guests pick a date, time and party size from your real availability, on your site or ours. They change or cancel from the link in their email.', inside: ['Embeddable form', 'Holidays blocked off'] },
       { name: 'Online orders', line: 'Delivery and pickup from your own menu, with no commission. Pay with Razorpay or on arrival, then follow the order live.', inside: ['Delivery radius check', 'Promo codes'] },
@@ -402,7 +399,7 @@ export const restaurant: SystemPage = {
       { q: 'We run more than one outlet. Does that work?', a: 'Yes. Each outlet gets its own data and logins, and you see all of them from one dashboard.' },
     ],
   },
-  next: { label: 'Next counter', name: 'Custom systems', href: '/custom-systems' },
+  next: { label: 'Next', name: 'Custom systems', href: '/custom-systems' },
 };
 
 // ---------- Custom systems ----------
@@ -412,9 +409,8 @@ const customSystem = systems.items.find((s) => s.id === 'custom')!;
 /** A deal tracker we built, shown as an example (no client or product names). Used on custom systems and Our work. */
 const dealTrackerScreens: NonNullable<SystemPage['demo']>['screens'] = [
   { ...customSystem.screen, name: 'One deal' },
-  { src: '/images/products/custom/board.png', alt: 'Custom deal tracker board: deals sorted by gate, from pre-deal to post-M&A', width: 1378, height: 766, caption: 'Deal tracker / All deals', name: 'All deals' },
-  { src: '/images/products/custom/conversation.png', alt: 'Custom deal tracker conversation log, with the assistant answering a question about a warning', width: 1381, height: 762, caption: 'Deal tracker / Conversation', name: 'Conversation' },
-  { src: '/images/products/custom/assistant.png', alt: 'Custom deal tracker messages, where the assistant answers the CFO', width: 1382, height: 763, caption: 'Deal tracker / Assistant', name: 'Assistant' },
+  { src: '/images/products/custom/conversation.png', alt: 'Custom deal tracker conversation log, with the assistant answering a question about a warning', width: 1381, height: 762, caption: 'Deal tracker / Conversation', name: 'Conversation, with the assistant' },
+  { src: '/images/products/custom/board.png', alt: 'Custom deal tracker board: deals sorted by gate, from pre-deal to post-M&A', width: 1378, height: 766, caption: 'Deal tracker / All deals', name: 'All deals', strip: true },
 ];
 
 export const customSystems: SystemPage = {
@@ -430,15 +426,6 @@ export const customSystems: SystemPage = {
     title: 'Software built around your business.',
     intro:
       'Management systems, CRMs, apps for your customers and staff, and B2B software for the businesses you sell to. Built from a blank page around how you already work, not bent to fit a template. The code and data are yours.',
-    slip: { said: 'Can you build something just for how we work?', kind: 'Owner', via: 'Phone, 11:20' },
-    record: { kind: 'Scope', row: ['Your workflow', 'Fixed price', 'Agreed'] },
-    token: { label: 'Starts at', value: '₹15k' },
-    variant: 'pipeline',
-    stages: ['Management', 'CRM', 'Apps', 'B2B'],
-    ctas: [
-      { label: 'Book a call', href: '/contact', arrow: '→' },
-      { label: 'See what we build', href: '#day', arrow: '↓' },
-    ],
   },
   day: {
     title: 'Whatever your business runs on.',
@@ -568,7 +555,7 @@ export const customSystems: SystemPage = {
       { q: 'What if our needs change later?', a: 'Two rounds of changes are included after hand over. After that we keep building with you as the business grows.' },
     ],
   },
-  next: { label: 'Now step round to the front', name: 'Websites', href: '/website-solutions/premium-static-websites' },
+  next: { label: 'Next', name: 'Websites', href: '/website-solutions/premium-static-websites' },
 };
 
 // ---------- Premium static websites ----------
@@ -745,7 +732,7 @@ export const staticSites: SystemPage = {
       { q: 'How long does it take to go live?', a: 'Under 14 business days from kickoff to launch, depending on how quickly your logo, copy and photos are ready.' },
     ],
   },
-  next: { label: 'Next counter', name: 'Custom web design', href: '/website-solutions/custom-web-design' },
+  next: { label: 'Next', name: 'Custom web design', href: '/website-solutions/custom-web-design' },
 };
 
 // ---------- Custom web design ----------
@@ -892,7 +879,7 @@ export const customWeb: SystemPage = {
       { q: 'What if we need changes after the two free revisions?', a: 'Additional revisions are billed at our standard hourly rate. Most teams settle the design within the two included rounds.' },
     ],
   },
-  next: { label: 'Next counter', name: 'eCommerce', href: '/website-solutions/ecommerce-development' },
+  next: { label: 'Next', name: 'eCommerce', href: '/website-solutions/ecommerce-development' },
 };
 
 // ---------- eCommerce ----------
@@ -1064,7 +1051,7 @@ export const ecommerce: SystemPage = {
       { q: 'Do you set up payment gateways and testing?', a: 'Yes. We connect Razorpay, Stripe, PayPal or the gateway you already use, then run full test orders before launch.' },
     ],
   },
-  next: { label: 'Next counter', name: 'Brand management', href: '/growth-solutions/brand-management' },
+  next: { label: 'Next', name: 'Brand management', href: '/growth-solutions/brand-management' },
 };
 
 // ---------- Brand management ----------
@@ -1078,22 +1065,14 @@ export const brand: SystemPage = {
   },
   hero: {
     where: 'Brand management',
-    crumb: [{ label: 'Home', href: '/' }, { label: 'Websites' }, { label: 'Brand management' }],
-    title: 'Your brand looked after, every month.',
+    crumb: [{ label: 'Home', href: '/' }, { label: 'Growth', href: '/growth' }, { label: 'Brand management' }],
+    title: 'One look, everywhere people see you.',
     intro:
-      'We build your visual kit in Figma, turn raw phone clips into edited reels, publish pre-approved monthly calendars and route customer DMs to your desk.',
-    slip: { said: 'Are you open for brunch this Sunday?', kind: 'Follower', via: 'Instagram DM, 11:20' },
-    record: { kind: 'DM routed', row: ['Brunch', 'Replied', 'Desk linked'] },
-    token: { label: 'Cycle', value: '30 d' },
-    variant: 'calendar',
+      'We design a kit for your business and put it on everything, from the signboard to Sunday’s reel. Then we keep it that way, every month.',
     ledger: [
       { k: 'Month one', v: 'Audit and Figma kit' },
       { k: 'Sign-off', v: 'Pre-approved calendars' },
       { k: 'Masters', v: 'Saved in your Drive' },
-    ],
-    ctas: [
-      { label: 'Book a call', href: '/contact', arrow: '→' },
-      { label: 'Follow one month', href: '#day', arrow: '↓' },
     ],
   },
   day: {
@@ -1102,7 +1081,6 @@ export const brand: SystemPage = {
       'Follow thirty days from shoot list to monthly wrap. Above the line is what followers ask or read on your feed. Below it is the calendar and asset vault kept behind the scenes.',
     clockLabel: '30-day schedule',
     where: 'One month',
-    variant: 'calendar',
     moments: [
       {
         time: 'Day 2 · Audit',
@@ -1157,7 +1135,6 @@ export const brand: SystemPage = {
   modules: {
     title: 'What’s inside.',
     intro: 'Month one sets the visual kit and 90-day roadmap. Every month after runs on pre-approved calendars.',
-    variant: 'editorial',
     cadence: {
       title: 'Monthly rhythm',
       rows: [
@@ -1195,20 +1172,19 @@ export const brand: SystemPage = {
     title: 'Who it’s for.',
     yesTitle: 'Built for',
     yes: [
-      'Established businesses, clinics and founders with a clear offer',
-      'Owners ready to hand off monthly execution to one creative team',
-      'Teams building lasting trust rather than one-off disconnected posts',
-      'Businesses pairing social channels with a BrandBase site or system',
+      'Clinics, cafés, shops and founders who know what they sell',
+      'Owners who want one team to take the whole job off their hands',
+      'Businesses that want to be trusted, and are willing to be patient',
+      'Anyone whose website or system we already look after',
     ],
     noTitle: 'Not built for',
     no: [
-      'Cheap viral meme recycling with no link to your business',
-      'Teams expecting overnight viral shortcuts without a foundation',
+      'Recycled memes that have nothing to do with your business',
+      'Anyone who needs to go viral by Friday',
     ],
   },
   steps: {
     title: 'From channel audit to steady publishing.',
-    variant: 'cycle',
     brackets: ['Month 01 · Kit & 90-day map', 'Monthly loop · Approve & publish'],
     facts: [
       { k: 'We reply', v: 'Within 24 hours' },
@@ -1247,24 +1223,19 @@ export const workPage = {
   hero: {
     where: 'Our work',
     crumb: [{ label: 'Home', href: '/' }, { label: 'The studio' }, { label: 'Our work' }],
-    title: 'Shopfronts we’ve opened.',
-    intro:
-      'Every site here is live and run by a real business. Open any of them on your phone, then come back and tell us about yours.',
-    slip: { said: 'Can I see something you’ve actually built?', kind: 'Visitor', via: 'Website, 16:20' },
-    record: { kind: 'Portfolio', row: ['9 sites', 'All live', 'Open any'] },
-    token: { label: 'Shopfronts', value: '09' },
-    variant: 'wide',
+    title: 'Nine sites, all live. Open any of them.',
+    intro: 'Each one is run by a real business. Try them on your phone, then come back and tell us about yours.',
   } satisfies PageHero,
   index: {
-    title: 'Every shopfront',
+    filter: 'Show',
     all: 'All',
-    visit: 'Open the live site',
-    showing: (n: number) => `${n} live ${n === 1 ? 'site' : 'sites'}`,
+    visit: 'Open the site',
+    showing: (n: number) => `Showing ${n} live ${n === 1 ? 'site' : 'sites'}`,
   },
   backOffices: {
-    title: 'And the back offices behind them.',
+    title: 'And the systems behind them.',
     intro: 'Some of these businesses run on systems we built too. These are the screens their staff open every morning.',
-    screens: systems.items.map((s) => ({ ...s.screen, name: s.name, href: s.href })),
+    screens: systems.items.map((s) => ({ ...s.screen, name: ({ '/medbase': 'MedBase', '/foodbase': 'Foodbase' } as Record<string, string>)[s.href] ?? s.name, href: s.href })),
   },
   custom: {
     title: 'Built from a blank page.',
@@ -1287,27 +1258,23 @@ export const aboutPage = {
   hero: {
     where: 'About',
     crumb: [{ label: 'Home', href: '/' }, { label: 'The studio' }, { label: 'About' }],
-    title: 'We build for the people behind the counter.',
+    title: 'We build for the busiest person in the room.',
     intro:
-      'BrandBase is a small studio in Mumbai. We make the software a business runs on and the website its customers find, and we keep both simple enough to use on a busy day.',
-    slip: { said: 'Who are we actually talking to?', kind: 'Visitor', via: 'Phone, 11:02' },
-    record: { kind: 'Studio', row: ['BrandBase', site.city, 'We build it'] },
-    token: { label: 'Studio', value: 'MUM' },
-    variant: 'wide',
-    ctas: [{ label: 'Book a call', href: '/contact', arrow: '→' }, { label: 'See our work', href: '/our-work', arrow: '→' }],
+      'BrandBase is a small studio in Mumbai. We make the software a business runs on, the website its customers find and the posts they scroll past, and we keep all of it simple enough for a busy day.',
   } satisfies PageHero,
   story: {
     title: 'Why we started',
     lead: 'Most businesses we meet aren’t short of software. They’re short of software that fits.',
+    picture: 'A worn clinic register with a handwritten label',
     body: [
       'A clinic gets a hospital system with ninety screens and uses four. A restaurant pays every month for a CRM built for sales teams. So the real work goes back to the notebook, the spreadsheet and the WhatsApp group, and somebody stays late copying it all across.',
-      'We start at the counter instead. We watch how a request comes in, who writes it down and where it gets lost. Then we build that, and nothing more. When the business grows, we add the next piece.',
-      'Our shopfronts are open for clinics, cafés, restaurants, hotels, a gym and schools, from Mumbai to Patna.',
+      'We start by watching. How a request comes in, who writes it down, where it gets lost. Then we build that, and nothing more. When the business grows, we add the next piece.',
+      'Our websites are live for clinics, cafés, restaurants, hotels, a gym and schools, from Mumbai to Patna.',
     ],
   },
   rules: {
     title: 'House rules.',
-    intro: 'Pinned behind our counter. We hold every job to them.',
+    intro: 'Five of them. We hold every job to all five.',
     items: [
       { rule: 'The software fits the business. Never the other way round.', why: 'We map how your day runs before we design a single screen.' },
       { rule: 'No fee for every login.', why: 'Add staff whenever you like. Hosting is one flat fee.' },
@@ -1328,7 +1295,7 @@ export const aboutPage = {
       { k: 'Hosting', v: 'Your own server, or ours' },
     ],
   },
-  team: { title: 'Behind our counter.' },
+  team: { title: 'The people you’ll talk to.' },
 };
 
 // ---------- Contact ----------
@@ -1342,31 +1309,32 @@ export const contactPage = {
   hero: {
     where: 'Contact',
     crumb: [{ label: 'Home', href: '/' }, { label: 'Contact' }],
-    title: 'Take a token.',
-    intro:
-      'Tell us how your counter runs today and what keeps going wrong. We read every message ourselves and reply within 24 hours.',
-    slip: { said: 'Can we talk this week?', kind: 'You', via: 'Right now' },
-    record: { kind: 'Token', row: ['Logged', 'Studio', '< 24 h'] },
-    token: { label: 'We reply within', value: '24 h' },
-    variant: 'compact',
-    ctas: [{ label: 'Write to us', href: '#slip', arrow: '↓' }],
+    title: 'Tell us how your day runs.',
+    intro: 'And what keeps going wrong in it. We read every message ourselves and reply within 24 hours.',
   } satisfies PageHero,
   form: {
-    title: 'Write it on the slip.',
+    title: 'Write to us',
     note: 'Three lines is plenty. We’ll ask the rest on the call.',
     name: 'Your name',
     email: 'Email',
     phone: 'Phone or WhatsApp',
     optional: 'optional',
     kindLegend: 'What do you run?',
-    kinds: ['A clinic', 'A restaurant or café', 'Something else', 'I only need a website'],
-    message: 'What keeps going wrong at the counter?',
+    /** Each answer turns the page into the colour of what we would build, with its picture */
+    kinds: [
+      { value: 'A clinic', subject: 'medbase', tone: 'yellow', picture: 'strip' },
+      { value: 'A restaurant or café', subject: 'foodbase', tone: 'red', picture: 'noodles' },
+      { value: 'Something else', subject: 'custom', tone: 'blue', picture: 'carton' },
+      { value: 'I only need a website', subject: 'websites', tone: 'mint', picture: 'sign' },
+      { value: 'I need help with social media', subject: 'growth', tone: 'pink', picture: 'tray' },
+    ] as const,
+    message: 'What keeps going wrong?',
     placeholder: 'We still take bookings in a notebook, and on Saturdays…',
-    submit: 'Hand it over',
-    sending: 'Handing it over',
-    doneTitle: 'Copy kept.',
-    done: (name: string) => `Thanks, ${name}. Your slip is with us and we’ll reply within 24 hours.`,
-    again: 'Write another slip',
+    submit: 'Send it',
+    sending: 'Sending',
+    doneTitle: 'We’ve got it.',
+    done: (name: string) => `Thanks, ${name}. We’ll read it ourselves and reply within 24 hours.`,
+    again: 'Send another message',
     error: 'That didn’t go through. Try once more, or WhatsApp us instead.',
   },
   direct: {
@@ -1394,55 +1362,46 @@ export const pricingPage = {
     title: 'Custom systems start at ₹15,000.',
     intro:
       'No packages to pick from. We scope each system around how your business works, then give you a fixed price before any work starts.',
-    slip: { said: 'What will this cost me?', kind: 'Visitor', via: 'Phone, 12:30' },
-    record: { kind: 'Quote', row: ['Fixed price', 'No fee', 'Agreed'] },
-    token: { label: 'Exact quote', value: '24 h' },
-    variant: 'ledger',
-    ledger: [
-      { k: 'Custom builds', v: 'Start at ₹15,000' },
-      { k: 'Staff logins', v: 'Zero per-user fees' },
-      { k: 'Scoping', v: '15-minute call' },
-    ],
-    ctas: [
-      { label: 'Book a call', href: '/contact', arrow: '→' },
-      { label: 'See the ranges', href: '#rates', arrow: '↓' },
-    ],
   } satisfies PageHero,
   board: {
     title: 'Typical build ranges.',
     intro: 'Your industry, features and whether a website is included set the final price. Exact figures are confirmed on a 15-minute call.',
     rows: [
       {
+        subject: 'medbase',
         name: 'Clinic system (MedBase)',
         price: '₹18,000 to ₹32,000',
         note: 'Depending on the number of doctors and branches, speciality charts such as dental, and which parts you switch on.',
         inside: ['Live queue and appointments', 'Visit records', 'Billing and accounts', 'Pharmacy stock', 'WhatsApp and reviews'],
-        href: '/contact',
-        cta: 'Book a call',
+        href: '/medbase',
+        cta: 'See MedBase',
       },
       {
+        subject: 'foodbase',
         name: 'Restaurant and café (Foodbase)',
         price: '₹18,000 to ₹30,000',
         note: 'Depending on the number of outlets, kitchen stations, and whether you take delivery and pickup orders online.',
         inside: ['Table bookings', 'Online orders, no commission', 'Kitchen display', 'Dine-in billing', 'Sales reports'],
-        href: '/contact',
-        cta: 'Book a call',
+        href: '/foodbase',
+        cta: 'See Foodbase',
       },
       {
+        subject: 'custom',
         name: 'Custom business system',
         price: '₹15,000+',
         note: 'Depending on your custom workflow, database complexity, integrations and whether a frontend website is included.',
         inside: ['Custom workflow', 'Personalised database', 'Custom statuses and alerts', 'Stack integrations', 'Responsive dashboard'],
-        href: '/contact',
-        cta: 'Book a call',
+        href: '/custom-systems',
+        cta: 'See custom systems',
       },
       {
+        subject: 'websites',
         name: 'Websites and extras',
         price: 'Priced on scope',
         note: 'Add-on pricing is discussed during your scoping call, with no surprises.',
         inside: ['Website design and build', 'Google Maps visibility', 'Initial social content batch'],
-        href: '/contact',
-        cta: 'Book a call',
+        href: '/website-solutions/custom-web-design',
+        cta: 'See websites',
       },
     ],
     alwaysTitle: 'Included with every system build',
@@ -1489,11 +1448,6 @@ export const legalMeta = {
       crumb: [{ label: 'Home', href: '/' }, { label: 'Legal notice' }],
       title: 'Legal notice and company details.',
       intro: 'Registered entity, contact details, jurisdiction and content liability for BrandBase.',
-      slip: { said: 'Who operates this studio?', kind: 'Visitor', via: 'Website' },
-      record: { kind: 'Document', row: ['Legal', 'Updated', '6 Dec 2026'] },
-      token: { label: 'Document', value: 'LAW' },
-      variant: 'document',
-      ctas: [],
     } satisfies PageHero,
   },
   privacyPolicy: {
@@ -1504,11 +1458,6 @@ export const legalMeta = {
       crumb: [{ label: 'Home', href: '/' }, { label: 'Privacy policy' }],
       title: 'Privacy policy.',
       intro: 'How BrandBase collects, uses and protects personal information under GDPR, CCPA and India’s DPDP Act.',
-      slip: { said: 'What happens to form data?', kind: 'Visitor', via: 'Website' },
-      record: { kind: 'Document', row: ['Privacy', 'Updated', '6 Dec 2026'] },
-      token: { label: 'Document', value: 'PRIV' },
-      variant: 'document',
-      ctas: [],
     } satisfies PageHero,
   },
   terms: {
@@ -1519,11 +1468,6 @@ export const legalMeta = {
       crumb: [{ label: 'Home', href: '/' }, { label: 'Terms of service' }],
       title: 'Terms of service.',
       intro: 'Terms governing access to our website, payment milestones, intellectual property and governing law.',
-      slip: { said: 'Who owns the code once paid?', kind: 'Visitor', via: 'Website' },
-      record: { kind: 'Document', row: ['Terms', 'Updated', '6 Dec 2026'] },
-      token: { label: 'Document', value: 'TERM' },
-      variant: 'document',
-      ctas: [],
     } satisfies PageHero,
   },
 };

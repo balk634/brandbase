@@ -37,29 +37,29 @@ export default function PrivacyPolicyPage() {
     .join(', ');
 
   const summaryStrip = (
-    <dl className="doc-strip" aria-label="Privacy policy summary">
+    <dl aria-label="Privacy policy summary">
       <div>
-        <dt className="label">Last updated</dt>
+        <dt>Last updated</dt>
         <dd>6 December 2026</dd>
       </div>
       <div>
-        <dt className="label">Standards</dt>
+        <dt>Standards</dt>
         <dd>GDPR, CCPA and DPDP Act</dd>
       </div>
       <div>
-        <dt className="label">Data sales</dt>
+        <dt>Data sales</dt>
         <dd>Personal data is never sold</dd>
       </div>
     </dl>
   );
 
   const tocAside = (
-    <nav className="doc-toc slip" aria-label="Policy sections">
-      <p className="label doc-toc__title">Contents</p>
+    <nav className="lg__toc" aria-label="Policy sections">
+      <p>Contents</p>
       <ol>
         {POLICY_TOC.map((item) => (
           <li key={item.id}>
-            <a className="doc-toc__link recorded" href={`#${item.id}`} data-toc-link={item.id}>
+            <a href={`#${item.id}`}>
               {item.label}
             </a>
           </li>
@@ -71,11 +71,9 @@ export default function PrivacyPolicyPage() {
   return (
     <LegalPage
       hero={m.hero}
-      where="Privacy policy"
-      variant="toc"
       summary={summaryStrip}
       aside={tocAside}
-      next={{ label: 'Read next', name: 'Terms of service', href: '/terms' }}
+      next={{ label: 'Next', name: 'Terms of service', href: '/terms' }}
     >
       <p>
         BrandBase (&quot;we,&quot; &quot;our,&quot; or &quot;us&quot;) is committed to protecting your privacy. This Privacy Policy explains how we collect, use, and share your personal information when you visit our website or use our services. We comply with the General Data Protection Regulation (GDPR) for our European clients, the CCPA for our US clients, and the DPDP Act for our Indian clients.
