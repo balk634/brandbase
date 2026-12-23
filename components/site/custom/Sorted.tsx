@@ -6,7 +6,7 @@ import { flushSync } from 'react-dom';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { flip, useFlip } from '@/engine/flip';
-import { applyTone } from '@/motion/tone';
+import { applyTone } from '@/engine/tone';
 import { custom, type Order } from '@/data/custom';
 
 gsap.registerPlugin(ScrollTrigger);

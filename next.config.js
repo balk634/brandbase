@@ -20,12 +20,11 @@ const nextConfig = {
   reactCompiler: true,
   poweredByHeader: false,
   experimental: {
-    optimizePackageImports: ["@tabler/icons-react"],
     scrollRestoration: true,
     optimizeCss: true,
     optimizeServerReact: true,
     agentUpgrade: "security",
-    // Two root layouts (app/(site) and app/(legacy)) need a global 404.
+    // The root layout sits in app/(site), so the 404 page is global.
     globalNotFound: true,
   },
   turbopack: {
@@ -53,16 +52,6 @@ const nextConfig = {
     localPatterns: [
       {
         pathname: "/**",
-      },
-    ],
-    remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "images.unsplash.com",
-      },
-      {
-        protocol: "https",
-        hostname: "plus.unsplash.com",
       },
     ],
   },

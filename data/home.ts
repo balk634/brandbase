@@ -66,7 +66,6 @@ export const home = {
       bill: 'Table 6',
       total: 'Total',
       kitchen: 'In the kitchen',
-      remove: 'take it off',
       note: 'Sample dishes and prices.',
     },
   },

@@ -35,7 +35,6 @@ export const medbase = {
   },
   follow: 'Ananya Verma',
   booking: {
-    status: 'Waiting',
     title: 'Every booking knows the doctor’s day.',
     intro:
       'Patients book online or at the desk. MedBase checks the doctor’s hours, weekly off and leave before it gives a slot, then confirms on WhatsApp.',
@@ -58,7 +57,6 @@ export const medbase = {
     },
   },
   consult: {
-    status: 'With doctor',
     title: 'The doctor sees her whole history first.',
     intro: 'Past visits, allergies and prescriptions open with her name. The rest of the record is set up for what you treat. Pick your kind of clinic and try it.',
     pick: 'Your clinic',
@@ -135,7 +133,6 @@ export const medbase = {
     },
   },
   desk: {
-    status: 'Checkout',
     title: 'The bill is ready before she reaches the desk.',
     intro: 'What the doctor recorded is already on it, so nobody types it twice. Change what was done in the record above and this bill changes with it.',
     clinic: 'Your Clinic',
@@ -143,7 +140,6 @@ export const medbase = {
     total: 'Total',
     how: 'How did she pay?',
     ways: ['UPI', 'Cash', 'Card', 'Split'] as const,
-    split: 'Half by UPI, half in cash',
     collect: 'Collect',
     paid: 'Paid',
     paidNote: { UPI: 'Paid by UPI', Cash: 'Paid in cash', Card: 'Paid by card', Split: 'Half by UPI, half in cash' },

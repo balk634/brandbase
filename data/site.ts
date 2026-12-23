@@ -12,11 +12,8 @@ export type System = {
   forWho: string;
   what: string; // what it is, in one breath
   solves: string; // the problem it takes off your hands
-  heardBy: string;
-  message: string; // what the customer receives (spoken)
   modules: string[]; // what the staff run (recorded)
   href: string;
-  linkLabel: string;
   screen: { src: string; alt: string; width: number; height: number; caption: string };
   demo?: string; // live demo of our own product
 };
@@ -46,11 +43,8 @@ export const systems = {
       forWho: 'For doctors, dentists and the people at their front desk.',
       what: 'MedBase, our own system for general, skin, hair and dental clinics. The live queue, visit records, bills, medicine stock and a patient app, all in one place.',
       solves: 'No paper registers, retyped bills or lost case files. Receipts, prescriptions and recalls go out on WhatsApp by themselves, and happy patients are sent to Google.',
-      heardBy: 'Sent to the patient, WhatsApp',
-      message: 'Your prescription from today’s visit is attached. Take it with you to the chemist.',
       modules: ['Live queue', 'Appointments', 'Visit records', 'Billing and accounts', 'Pharmacy stock', 'WhatsApp and reviews', 'Patient app'],
       href: '/medbase',
-      linkLabel: 'The clinic system',
       demo: 'https://medbase.brandbase.in',
       screen: {
         src: '/images/products/medbase/live-queue.png',
@@ -66,11 +60,8 @@ export const systems = {
       forWho: 'For kitchens that get busy at eight and tables that turn twice.',
       what: 'Foodbase, our own restaurant system. Table bookings, delivery and pickup orders, the kitchen screen and dine-in billing in one place.',
       solves: 'No commission on your own online orders, and no paper slips between the floor and the kitchen. Dishes sell out on their own, and every new order pings you on Telegram.',
-      heardBy: 'Sent to the diner, email',
-      message: 'Your table for four is confirmed for Saturday at 8:00 pm. Need to change it? Use the link in this email.',
       modules: ['Table bookings', 'Online orders', 'Kitchen display', 'Dine-in billing', 'Menu and stock', 'Sales reports'],
       href: '/foodbase',
-      linkLabel: 'The restaurant system',
       demo: 'https://foodbase.brandbase.in',
       screen: {
         src: '/images/products/foodbase/pos-tables.png',
@@ -86,11 +77,8 @@ export const systems = {
       forWho: 'For any business. Management systems, CRMs, apps for customers and staff, and B2B software for the businesses you sell to.',
       what: 'Built from a blank page around how your team already works. The deal tracker shown here is one example, with an assistant that answers questions about each deal.',
       solves: 'Work that lives in spreadsheets, WhatsApp groups and one person’s memory moves into one place. Everyone sees what’s next, what’s stuck and who has it.',
-      heardBy: 'What the team sees first thing',
-      message: 'One thing is left for gate 1. Everything else on the deal is on track.',
       modules: ['Management systems', 'CRM and sales pipeline', 'Customer and staff apps', 'B2B and dealer portals', 'WhatsApp and email alerts', 'Razorpay or Paytm payments'],
       href: '/custom-systems',
-      linkLabel: 'How a custom system works',
       screen: {
         src: '/images/products/custom/deal.png',
         alt: 'A custom deal tracker: the gates a deal has passed, what is left for the next one, and the key numbers',

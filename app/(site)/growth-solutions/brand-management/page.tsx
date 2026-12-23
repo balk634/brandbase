@@ -26,8 +26,8 @@ export const metadata: Metadata = buildSiteMetadata({
 });
 
 export default function BrandManagementPage() {
-  const { hero, modules, fit, faq, next } = brand;
-  const { reel, gets, months } = brandPage;
+  const { hero, modules, fit, faq } = brand;
+  const { reel, gets, months, next } = brandPage;
   return (
     <div className="br">
       <section className="br-top" id="top" data-subject="brand" data-tone="lilac" aria-labelledby="page-title">

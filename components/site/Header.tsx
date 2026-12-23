@@ -8,7 +8,7 @@ import { Button } from './Button';
 import { nav, site, type NavEntry, type NavItem } from '@/data/shell';
 import { pictures, subjects } from '@/data/subjects';
 import { onScroll, startScroll, stopScroll } from '@/engine';
-import { applyTone } from '@/motion/tone';
+import { applyTone } from '@/engine/tone';
 
 /**
  * Header: logo, three panels (Systems, Websites, Growth), Work, About and the call. It takes the colour of

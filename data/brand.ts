@@ -59,4 +59,5 @@ export const brandPage = {
       ],
     },
   ] as { name: string; steps: [string, string][] }[],
+  next: { label: 'See it live', name: 'Our work', href: '/our-work' },
 };

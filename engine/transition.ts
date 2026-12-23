@@ -1,5 +1,5 @@
 // Page transitions. Adapters run leave() while the next page loads, so a transition adds
-// little or no latency. The look is a quick fade through white, set in motion/setup.ts.
+// little or no latency. The look is a quick fade through white, set in engine/setup.ts.
 import { gsap } from 'gsap';
 
 export type Transition = {

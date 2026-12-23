@@ -2,12 +2,9 @@
  * Master Configuration File
  */
 export const masterConfig = {
-  // ==========================================
-  // 1. GLOBAL METADATA & SEO
-  // ==========================================
+  // Global metadata & SEO
   // Controls how the site appears in search engines and social media shares.
   metadata: {
-    title: "BrandBase | Clinic, restaurant and custom business software",
     description:
       "BrandBase builds the software clinics, restaurants and growing businesses run on, and the websites their customers find them through. Based in Mumbai.",
     baseUrl: "https://brandbase.in",
@@ -30,8 +27,6 @@ export const masterConfig = {
       "next.js development agency",
       "business workflow automation",
     ],
-    authors: [{ name: "BrandBase", url: "https://brandbase.in" }],
-    creator: "BrandBase",
     openGraph: {
       type: "website",
       locale: "en_IN",
@@ -51,30 +46,18 @@ export const masterConfig = {
     },
   },
 
-  // ==========================================
-  // X. ANALYTICS & TRACKING
-  // ==========================================
+  // Analytics & tracking
   analytics: {
     // Off since 23 Dec 2026: Clarity's session recorder took more processing while scrolling than the rest of the site.
     // To turn it back on, put the project ID here: "w7u3ctuvjz".
     microsoftClarityId: "",
   },
 
-
-  // ==========================================
-  // 2. CONTACT & SOCIAL
-  // ==========================================
+  // Contact & social
   // Used in the Footer, Contact page, and Legal pages for global consistency.
   contact: {
-    socialMedia: {
-      enabled: true,
-    },
     email: process.env.CONTACT_TO_EMAIL || "info@brandbase.in",
     phone: "+91 9939146979",
-    // Used for the self-hosted Cal.com booking system.
-    calcomUrl: "https://booking.brandbase.in",
-    calcomSlug: "brandbase/30min",
-    calcomNamespace: "30min",
     address: {
       street: "",
       locality: "",
@@ -89,34 +72,10 @@ export const masterConfig = {
     },
   },
 
-  // =========================================
-  // 3. DESIGN SYSTEM & COLORS
-  // ==========================================
-  // Core theme variables mapped to Tailwind classes and components.
-  colors: {
-    background: "#f8f8f0ff",
-    primary: "#3436c6",
-    secondary: "#111827",
-    muted: "#4B5563",
-    grid: "#3A3A38",
-    status: {
-      online: "#16A34A",
-      error: "#EF4444",
-      accent: {
-        coral: "#FF8C69",
-        mint: "#9EFFBF",
-        gold: "#F4D35E",
-      },
-    },
-  },
-
-  // ==========================================
-  // 4. TEAM & ABOUT
-  // ==========================================
+  // Team & about
   // Populates the "About Us" section and team member cards.
   about: {
     showTeam: false,
-    showPhilosophy: true,
     team: [
       {
         name: "Balkrishna",
@@ -154,183 +113,6 @@ export const masterConfig = {
         image: "/images/team/shivalay.jpg",
         description: "Focuses on running paid ads, performance marketing, and conversion rate optimization (CRO)."
       },
-
     ]
-  },
-
-  // ==========================================
-  // 6. UI BEHAVIOR & ANIMATION
-  // ==========================================
-  // Global settings for visual effects, auto-scrolling, and scaling.
-  ui: {
-    pattern: {
-      enabled: true,
-      opacity: 0.1,
-      sizePx: 760,
-      drift: {
-        enabled: false,
-        durationSeconds: 40,
-        shiftXPx: 640,
-        shiftYPx: 640,
-      },
-    },
-    boxPattern: {
-      squareSize: 2,
-      gap: 3,
-      opacity: 0.04,
-      scale: 2,
-      // How many squares wide/high the pattern should be
-      width: 12,
-      height: 12,
-    },
-    // Hero image control:
-    cursor: {
-      color: "#16A34A",
-      size: 32,
-      strokeWidth: 1,
-      radius: 4,
-    },
-    motion: {
-      smoothScroll: true,
-      scrollProgress: true,
-      trustStrip: {
-        autoScroll: true,
-        durationSeconds: 300,
-      },
-    },
-    microInteractions: {
-      enabled: true,
-      // Keep this simple: one easing curve used for card/icon/faq/list motion.
-      easing: "cubic-bezier(0.22, 1, 0.36, 1)",
-      // Global motion tempo tuning (higher = smoother/slower).
-      durationFastMs: 260,
-      durationBaseMs: 380,
-      durationSlowMs: 620,
-      // Card hover vertical lift in px.
-      cardHoverLiftPx: 2,
-      // Button hover vertical lift in px.
-      buttonLiftPx: 1,
-      // Button press scale.
-      buttonPressScale: 0.995,
-      // Inline link arrow slide distance in px.
-      linkSlidePx: 2,
-      // FAQ row slide distance in px.
-      faqSlidePx: 2,
-      // General list row slide distance in px.
-      listSlidePx: 2,
-      // Icon scale on card hover.
-      cardIconScale: 1.04,
-    },
-    processConnector: {
-      // Connector between process step cards (desktop only).
-      // Use a CSS color string. You can reference other CSS vars, e.g. "var(--color-primary)".
-      dotColor: "var(--color-ink-muted)",
-      dotSizePx: 5,
-      dotOpacityMin: 0.05,
-      dotOpacityMax: 0.8,
-      durationMs: 1400,
-      staggerMs: 160,
-    },
-  },
-
-  // ==========================================
-  // 8. SECTION-SPECIFIC CONTENT
-  // ==========================================
-  // Granular content for specific landing page and service sections.
-  sections: {
-    hero: {
-      tag: "MANAGEMENT SYSTEMS + GROWTH SOLUTIONS",
-      headline: "Engineered for the back office. Designed for the front line.",
-      subheadline:
-        "BrandBase builds custom industry management systems to streamline operations, paired with bespoke websites and full-scale brand management that turn market attention into compounding revenue.",
-      imageSrc: "hero1.jpg?v=20260307-2",
-      grayscale: false,
-          },
-    testimonials: [
-      {
-        quote: "The Pay-Monthly website took all the stress off my plate. No upfront cost, no tech headaches, and my bookings tripled in six weeks.",
-        author: "Dr. Mehra",
-        role: "Dental Clinic Owner",
-        location: "Mumbai, India",
-      },
-      {
-        quote: "We needed a site that actually converted our traffic. The new design did exactly that within the first week.",
-        author: "Founder",
-        role: "E-Commerce",
-        location: "Mumbai, India",
-      },
-      {
-        quote: "Straightforward process. No tech jargon, just clear milestones and they delivered on time. One partner for everything.",
-        author: "Director",
-        role: "Real Estate",
-        location: "Mumbai, India",
-      },
-      {
-        quote: "We were juggling multiple vendors before BrandBase. Now it's one team, one roadmap, and everything is aligned.",
-        author: "Co-Founder",
-        role: "D2C Brand",
-        location: "Bengaluru, India",
-      },
-      {
-        quote: "The custom e-commerce build they did handles 10x the traffic our old Shopify theme could. Revenue is up 65% this quarter.",
-        author: "Operations Head",
-        role: "Fashion E-Commerce",
-        location: "New Delhi, India",
-      },
-    ],
-    faq: [
-      {
-        q: "How do your engagements work?",
-        a: "We work on tailored monthly retainers for brand management and growth, and milestone-based deliverables for custom websites and management systems. Everything is scoped transparently around your exact operational goals before we start.",
-      },
-      {
-        q: "How fast can we launch?",
-        a: "Standard static sites launch in under 14 days. Custom enterprise or e-commerce builds typically take 14 to 28 days depending on integration complexity.",
-      },
-      {
-        q: "Do I own my website and data?",
-        a: "100%. On a custom project you own the domain, the code, and all database records from day one. On a monthly plan, you own them once your initial contract matures. No hostage situations.",
-      },
-      {
-        q: "Can I start small and scale up?",
-        a: "Absolutely. Most clients start with a custom website or a single Base, then integrate additional automated workflows as their operations grow. We build systems that adapt with you.",
-      },
-    ],
-    // Used by the homepage Trust Strip marquee
-    // Names must match entries in components/sections/Technologies.tsx → ALL_TECHS
-    techStackStrip: [
-      "Figma",
-      "Next.js",
-      "React",
-      "Vite",
-      "Tailwind CSS",
-      "Node.js",
-      "C++",
-      "Python",
-      "AWS",
-      "Cloudflare",
-      "Vercel",
-      "OpenAI",
-      "Claude",
-      "Netlify",
-      "Zapier",
-      "n8n",
-      "Google Analytics",
-      "HubSpot",
-      "Supabase",
-      "Appwrite",
-      "PostgreSQL",
-      "MongoDB",
-      "Oracle",
-      "SQLite",
-      "Docker",
-      "Firebase",
-      "WhatsApp",
-      "Twilio",
-      "Resend",
-      "Razorpay",
-      "Paytm",
-    ],
-
   },
 };

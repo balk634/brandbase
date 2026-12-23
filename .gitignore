@@ -45,3 +45,9 @@ vps.env
 vps-compose.yml
 # QA screenshots from the awwwards skill
 .shots*/
+
+# server access notes: never in a public repo
+.agents/workflows/vps-access.md
+
+# logo drafts
+/brand/*/work/

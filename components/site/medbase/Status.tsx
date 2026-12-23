@@ -1,11 +1,16 @@
-import type { Stage } from '@/data/medbase';
+import { medbase, type Stage } from '@/data/medbase';
 
-/** The patient's card from the queue, small. It opens each section, so it is always clear where she is. */
-export function Status({ stage, name, status }: { stage: Stage; name: string; status: string }) {
+const { stages } = medbase.queue;
+const ORDER: Stage[] = ['waiting', 'doctor', 'checkout'];
+
+/** Where the patient is now. It opens each section with the queue's own three stages, the current one filled in. */
+export function Status({ stage }: { stage: Stage }) {
   return (
-    <p className="mb-status" data-stage={stage} data-status>
-      <b>{name}</b>
-      <span>{status}</span>
-    </p>
+    <div className="mb-status" data-stage={stage} data-status>
+      <p>{medbase.follow}</p>
+      <ol>
+        {ORDER.map((s) => <li key={s} aria-current={s === stage ? 'step' : undefined}><span>{stages[s].name}</span></li>)}
+      </ol>
+    </div>
   );
 }

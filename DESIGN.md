@@ -310,10 +310,10 @@ components/site/<page>/      a page's demos and its driver
 data/subjects.ts             each offer's colour, name and picture
 data/shell.ts                contact details, navigation, error text: all the browser needs on every page. Keep it small
 data/site.ts                 systems, client list, questions, footer, 404; re-exports shell.ts
-data/home.ts, medbase.ts, foodbase.ts, custom.ts, websites.ts, growth.ts, brand.ts, decks.ts   page copy
+data/home.ts, medbase.ts, foodbase.ts, custom.ts, websites.ts, growth.ts, brand.ts   page copy
 data/pages.ts                metadata, FAQ, fit and steps of every page; copy of the studio pages
-engine/                      page lifecycle, reveals, transitions, eases, Flip on demand
-motion/                      header tone
+engine/                      page lifecycle, reveals, transitions, eases, Flip on demand, header tone
+brand/medbase, brand/foodbase   logo kits, originals. Not served; the site's own copies are in public/images
 ```
 
 ## Before a page ships

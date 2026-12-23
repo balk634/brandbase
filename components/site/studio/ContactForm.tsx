@@ -9,7 +9,7 @@ import { sendEmail } from '@/app/actions';
 import { contactPage } from '@/data/pages';
 import { site } from '@/data/shell';
 import { pictures } from '@/data/subjects';
-import { setSectionTone } from '@/motion/tone';
+import { setSectionTone } from '@/engine/tone';
 import { BtnBody, Button, btnClass } from '../Button';
 
 const { hero, form: f, direct } = contactPage;

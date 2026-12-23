@@ -9,6 +9,7 @@ const eslintConfig = [
     // Ignore patterns.
     ignores: [
       ".next/**",
+      ".agents/**",
       "out/**",
       "build/**",
       "next-env.d.ts",

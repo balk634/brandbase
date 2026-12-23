@@ -65,7 +65,7 @@ export function Visit() {
         <div className="wrap">
           <div className="mb-head grid">
             <div className="mb-head__main">
-              <Status stage="doctor" name={medbase.follow} status={consult.status} />
+              <Status stage="doctor" />
               <h2 className="mb-title h-xl" id="consult-title" data-split="lines">{consult.title}</h2>
             </div>
             <p className="mb-intro" data-reveal="up">{consult.intro}</p>
@@ -124,7 +124,7 @@ export function Visit() {
         <div className="wrap">
           <div className="mb-head grid">
             <div className="mb-head__main">
-              <Status stage="checkout" name={medbase.follow} status={desk.status} />
+              <Status stage="checkout" />
               <h2 className="mb-title h-xl" id="billing-title" data-split="lines">{desk.title}</h2>
             </div>
             <p className="mb-intro" data-reveal="up">{desk.intro}</p>

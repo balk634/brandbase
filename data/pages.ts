@@ -2,10 +2,6 @@
 // Same rules as data/site.ts: sentence case, no em or en dashes, no invented metrics or quotes.
 import { site, systems } from './site';
 
-export const SITE_OG_IMAGES = [
-  { url: '/images/og/home.png', width: 1200, height: 630, alt: 'BrandBase: software for clinics, restaurants and growing businesses, built in Mumbai' },
-];
-
 // ---------- Shared shapes ----------
 
 /** The top of an inner page: what it is called, where it sits, and what it says first. */
@@ -14,19 +10,11 @@ export type PageHero = {
   crumb: { label: string; href?: string }[];
   title: string;
   intro: string;
-  slip?: { said: string; kind: string; via: string }; // these three belong to the older website page template
-  record?: { kind: string; row: [string, string, string] };
-  token?: { label: string; value: string };
-  ctas?: { label: string; href: string; arrow?: '→' | '↗' | '↓' }[]; // an http(s) href opens in a new tab
-  variant?: 'default' | 'wide' | 'ledger' | 'pipeline' | 'calendar' | 'compact' | 'document';
   ledger?: { k: string; v: string }[];
-  stages?: string[];
 };
 
 export type Moment = {
   time: string; // 24h clock or a short phrase ("6 months on")
-  clock: string; // what the sticky clock shows (5 characters fit best)
-  dayNumber?: number; // calendar day mark (1..30) for monthly cycle views
   title: string;
   heard: { text: string; by: string }; // spoken, front of house
   record: { kind: string; row: [string, string, string] }; // recorded, back office
@@ -43,7 +31,6 @@ export type PlanOption = {
 };
 
 export type PlatformOption = {
-  id: string;
   label: string;
   fit: string;
   note: string;
@@ -58,15 +45,11 @@ export type SystemPage = {
   day: {
     title: string;
     intro: string;
-    clockLabel: string;
-    where?: string;
-    variant?: 'sprint' | 'wiring' | 'pipeline';
     moments: Moment[];
   };
   modules: {
     title: string;
     intro: string;
-    variant?: 'grid' | 'plans' | 'anatomy' | 'catalog';
     planOptions?: PlanOption[];
     platforms?: PlatformOption[];
     cadence?: { title: string; rows: { k: string; v: string }[] };
@@ -76,23 +59,17 @@ export type SystemPage = {
   };
   /** A look at the running product, with a link to its live demo. Placeholder screens show an empty frame until the file is added. */
   demo?: {
-    title: string;
-    intro: string;
     href: string;
-    cta?: string; // button label, "View demo" by default; external hrefs open in a new tab
     host: string;
     screens: (Screen & { name: string; placeholder?: boolean; strip?: boolean })[]; // strip: drawn full width, cut to its top third
   };
   fit: { title: string; yesTitle: string; yes: string[]; noTitle: string; no: string[] };
   steps: {
     title: string;
-    variant?: 'default' | 'weeks';
-    brackets?: [string, string];
     facts: { k: string; v: string }[];
     items: { name: string; line: string }[];
   };
   faq: { title: string; note: string; items: { q: string; a: string }[] };
-  next: { label: string; name: string; href: string };
 };
 
 const clinicSystem = systems.items.find((s) => s.id === 'clinic')!;
@@ -118,53 +95,45 @@ export const clinic: SystemPage = {
     title: 'One patient, one morning. Nothing written twice.',
     intro:
       'Follow a single visit through the clinic. Above the line is what the patient hears. Below it is what MedBase keeps, without anyone copying it across.',
-    clockLabel: 'Clinic time',
     moments: [
       {
         time: '09:41',
-        clock: '09:41',
         title: 'She books online. The slot already knows the doctor’s leave.',
         heard: { text: 'You’re booked with Dr. Kulkarni tomorrow at 10:30. Need another time? Change it from your patient link.', by: 'Sent to the patient, WhatsApp' },
         record: { kind: 'Appointments', row: ['Appt 0193', 'Wed 10:30', 'Confirmed'] },
       },
       {
         time: '10:24',
-        clock: '10:24',
         title: 'She checks in. Every screen in the clinic sees her.',
         heard: { text: 'You’re checked in. Two patients are ahead of you.', by: 'Told at the desk, from the live board' },
         record: { kind: 'Live queue', row: ['Visit 014', 'Waiting', '2 ahead'] },
       },
       {
         time: '10:52',
-        clock: '10:52',
         title: 'The doctor has every past visit before she sits down.',
         heard: { text: 'Your prescription from today’s visit is attached. Take it with you to the chemist.', by: 'Sent to the patient, WhatsApp' },
         record: { kind: 'Visit', row: ['Rx 3 items', 'Vitals saved', 'Recall 6 mo'] },
       },
       {
         time: '11:05',
-        clock: '11:05',
         title: 'The bill is waiting at the desk. Nobody types it again.',
         heard: { text: 'Payment received, thank you. Your receipt is attached.', by: 'Sent to the patient, WhatsApp' },
         record: { kind: 'Billing', row: ['Bill 2214', 'UPI and cash', 'Paid'] },
       },
       {
         time: '11:06',
-        clock: '11:06',
         title: 'The medicine comes off the oldest batch first.',
         heard: { text: 'Amoxicillin 500 is down to 12 strips. Batch B12 expires next month.', by: 'Shown in pharmacy stock' },
         record: { kind: 'Pharmacy', row: ['Amox 500', '−2 strips', 'Batch B12'] },
       },
       {
         time: 'That evening',
-        clock: '18:30',
         title: 'She rates the visit. Happy patients are sent to Google.',
         heard: { text: 'Glad today went well. Would you share it in a Google review?', by: 'Asked after a five star rating' },
         record: { kind: 'Feedback', row: ['5 stars', 'To Google', 'Done'] },
       },
       {
         time: 'Six months on',
-        clock: '+6 mo',
         title: 'She’s due. MedBase remembers, so the desk doesn’t have to.',
         heard: { text: 'It’s been six months since your last check-up. Book a slot from your patient link.', by: 'Sent to the patient, WhatsApp' },
         record: { kind: 'Recall', row: ['Check-up', 'Due today', 'Sent'] },
@@ -198,8 +167,6 @@ export const clinic: SystemPage = {
     },
   },
   demo: {
-    title: 'Open it and look around.',
-    intro: 'A sample clinic, set up the way yours would be. Move a patient through the queue, open a record, raise a bill.',
     href: 'https://medbase.brandbase.in',
     host: 'medbase.brandbase.in',
     screens: [
@@ -247,7 +214,6 @@ export const clinic: SystemPage = {
       { q: 'Is patient data safe?', a: 'Your records sit in their own encrypted database, backed up every day. Each staff member sees only what you allow, and every change is logged with who made it.' },
     ],
   },
-  next: { label: 'Next', name: 'Restaurants and cafés', href: '/foodbase' },
 };
 
 // ---------- Restaurant system ----------
@@ -270,54 +236,45 @@ export const restaurant: SystemPage = {
     title: 'One Saturday night at the pass.',
     intro:
       'Follow a booked table and a delivery order through one service. Above the line is what the guest or the floor sees. Below it is what Foodbase keeps, without anyone shouting across the pass.',
-    clockLabel: 'Service pass',
-    where: 'One night',
     moments: [
       {
         time: '19:12',
-        clock: '19:12',
         title: 'A table for four, booked from your website.',
         heard: { text: 'Your table for four is confirmed for Saturday at 8:00 pm. Need to change it? Use the link in this email.', by: 'Sent to the guest, email' },
         record: { kind: 'Reservations', row: ['Table 6', 'Sat 20:00', 'Confirmed'] },
       },
       {
         time: '19:12',
-        clock: '19:13',
         title: 'You hear about it before the guest closes the tab.',
         heard: { text: 'New booking: Table 6, four guests, Saturday 8:00 pm.', by: 'Sent to the owner, Telegram' },
         record: { kind: 'Alerts', row: ['Booking', 'Telegram', 'Sent'] },
       },
       {
         time: '20:18',
-        clock: '20:18',
         title: 'Their order goes onto the kitchen screen, dish by dish.',
         heard: { text: 'Table 6: two dan dan noodles, one gyoza, one crispy chicken. Extra chilli on the side.', by: 'Shown on the kitchen display' },
         record: { kind: 'Kitchen', row: ['Ticket 6589', '4 items', 'Cooking'] },
       },
       {
         time: '20:26',
-        clock: '20:26',
         title: 'A delivery order comes in. The address is checked first.',
         heard: { text: 'Order 9412 is confirmed. Follow it here while it’s cooked and sent out.', by: 'Sent to the customer, email' },
         record: { kind: 'Delivery', row: ['Order 9412', '4.2 km', 'In range'] },
       },
       {
         time: '20:40',
-        clock: '20:40',
         title: 'The last gyoza of the day sells. It leaves the menu by itself.',
         heard: { text: 'Shiitake gyoza is sold out for today.', by: 'Shown on the online menu' },
         record: { kind: 'Stock', row: ['Gyoza', 'Limit 40', 'Sold out'] },
       },
       {
         time: '21:35',
-        clock: '21:35',
         title: 'They settle at the counter. Table 6 is free again.',
         heard: { text: 'Table 6 settled by UPI. Ready for the next guests.', by: 'Shown on POS and tables' },
         record: { kind: 'Billing', row: ['Table 6', 'Paid', 'Free'] },
       },
       {
         time: 'Monday morning',
-        clock: 'Mon',
         title: 'The weekend is already counted.',
         heard: { text: 'Saturday: orders, bookings, top dishes and repeat guests, ready to download.', by: 'Shown in sales reports' },
         record: { kind: 'Reports', row: ['Saturday', 'Revenue', 'CSV ready'] },
@@ -347,8 +304,6 @@ export const restaurant: SystemPage = {
     },
   },
   demo: {
-    title: 'Open it and look around.',
-    intro: 'A sample restaurant with a full menu and a busy floor. Open a table, send an order to the kitchen, check the night’s numbers.',
     href: 'https://foodbase.brandbase.in',
     host: 'foodbase.brandbase.in',
     screens: [
@@ -399,7 +354,6 @@ export const restaurant: SystemPage = {
       { q: 'We run more than one outlet. Does that work?', a: 'Yes. Each outlet gets its own data and logins, and you see all of them from one dashboard.' },
     ],
   },
-  next: { label: 'Next', name: 'Custom systems', href: '/custom-systems' },
 };
 
 // ---------- Custom systems ----------
@@ -431,48 +385,39 @@ export const customSystems: SystemPage = {
     title: 'Whatever your business runs on.',
     intro:
       'A few of the kinds of software we build. Above the line is what people see and hear. Below it is what the system keeps. Yours is built around your own work, whatever that is.',
-    clockLabel: 'Kind of system',
-    where: 'What we build',
-    variant: 'pipeline',
     moments: [
       {
         time: 'Management system',
-        clock: 'OPS',
         title: 'Run the whole operation from one place.',
         heard: { text: 'Order 5521 is packed and assigned to Ravi for delivery this afternoon.', by: 'Shown to the operations team' },
         record: { kind: 'Operations', row: ['Order 5521', 'Packed', 'Assigned'] },
       },
       {
         time: 'CRM',
-        clock: 'CRM',
         title: 'Every lead followed up, nobody forgotten.',
         heard: { text: 'Follow up with Mehta Traders today. Their quote expires on Friday.', by: 'Reminder to the sales team, WhatsApp' },
         record: { kind: 'Pipeline', row: ['Lead 218', 'Quote sent', 'Follow up'] },
       },
       {
         time: 'Customer app',
-        clock: 'APP',
         title: 'Your customers book, order and track on their phone.',
         heard: { text: 'Your service visit is booked for Thursday at 11:00. Track the technician from this link.', by: 'Sent to the customer, from your app' },
         record: { kind: 'Bookings', row: ['Visit 0907', 'Thu 11:00', 'Confirmed'] },
       },
       {
         time: 'B2B software',
-        clock: 'B2B',
         title: 'Dealers and clients order from their own login.',
         heard: { text: 'Your reorder of 40 cartons is confirmed at your agreed rate. Dispatch is tomorrow.', by: 'Sent to the dealer, from the portal' },
         record: { kind: 'Dealer orders', row: ['Dealer 044', '40 cartons', 'Confirmed'] },
       },
       {
         time: 'Staff app',
-        clock: 'TEAM',
         title: 'Your team works from their phones, not a group chat.',
         heard: { text: 'Site 12 installation is done. Photos and the customer’s sign-off are uploaded.', by: 'Sent from the field team’s app' },
         record: { kind: 'Field jobs', row: ['Site 12', 'Installed', 'Signed off'] },
       },
       {
         time: 'Owner’s view',
-        clock: 'DASH',
         title: 'You see how the business is doing without asking.',
         heard: { text: 'Three deliveries are running late today. Two quotes are waiting on your approval.', by: 'Sent to the owner, every evening' },
         record: { kind: 'Dashboard', row: ['Today', '3 late', '2 to approve'] },
@@ -505,11 +450,7 @@ export const customSystems: SystemPage = {
     },
   },
   demo: {
-    title: 'Examples, not a menu.',
-    intro:
-      'A recruiting desk where an assistant drafts candidate messages for a recruiter to approve, and a deal tracker that answers questions about any deal. They show the kind of work we do. Yours starts from how your business runs, whatever that is.',
     href: '/contact',
-    cta: 'Tell us what you run',
     host: 'A custom system',
     screens: [
       { src: '/images/products/custom/hiring-board.png', alt: 'Custom recruiting system: hiring progress for a role, a chart comparing recruiters, and the candidate messages waiting for approval', width: 1826, height: 952, caption: 'Recruiting system / Overview', name: 'Recruiting desk' },
@@ -555,7 +496,6 @@ export const customSystems: SystemPage = {
       { q: 'What if our needs change later?', a: 'Two rounds of changes are included after hand over. After that we keep building with you as the business grows.' },
     ],
   },
-  next: { label: 'Next', name: 'Websites', href: '/website-solutions/premium-static-websites' },
 };
 
 // ---------- Premium static websites ----------
@@ -573,65 +513,49 @@ export const staticSites: SystemPage = {
     title: 'A fast website, without the upfront bill.',
     intro:
       'A custom-designed static website on a monthly or annual plan. We design it, host it, set up your local search signals and update it whenever you send a change.',
-    slip: { said: 'Are you open on Sundays?', kind: 'Visitor', via: 'Google, 09:14' },
-    record: { kind: 'Website', row: ['Home page', 'Open Sun', 'Enquiry'] },
-    token: { label: 'Live in', value: '14 d' },
-    variant: 'ledger',
     ledger: [
       { k: 'Launch', v: 'Under 14 business days' },
       { k: 'Billing', v: 'Monthly or annual' },
       { k: 'Upfront fee', v: 'None' },
-    ],
-    ctas: [
-      { label: 'Book a call', href: '/contact', arrow: '→' },
-      { label: 'Follow one visit', href: '#day', arrow: '↓' },
     ],
   },
   day: {
     title: 'One visitor on her phone. Forty seconds to your desk.',
     intro:
       'Follow someone looking you up before they step out. Above the line is what they see on their screen. Below it is what the site logs and sends to you.',
-    clockLabel: 'Elapsed time',
-    variant: 'sprint',
     moments: [
       {
         time: '0:00',
-        clock: '0:00',
         title: 'She searches your business name on her phone.',
         heard: { text: 'Make My Day Café · Coffee and bakery · Open until 10:00 pm', by: 'Shown on Google Search' },
         record: { kind: 'Search', row: ['Local query', 'Schema hit', 'Opened'] },
       },
       {
         time: '0:04',
-        clock: '0:04',
         title: 'Your site opens fast on mobile data.',
         heard: { text: 'Single-origin coffee and house bakes, five minutes from the station.', by: 'Shown on the opening screen' },
         record: { kind: 'Visit', row: ['Static page', 'Mobile view', 'Loaded'] },
       },
       {
         time: '0:09',
-        clock: '0:09',
         title: 'She checks today’s hours, menu and directions.',
         heard: { text: 'Open daily, 8:00 am to 10:00 pm. Tap for the map or full menu.', by: 'Shown on the site' },
         record: { kind: 'Page view', row: ['Menu + map', 'Phone view', 'Read'] },
       },
       {
         time: '0:21',
-        clock: '0:21',
         title: 'She sends an enquiry from the page.',
         heard: { text: 'Hi, do you take pastry box pre-orders for 15 people on Friday morning?', by: 'Sent by the visitor, form' },
         record: { kind: 'Enquiry', row: ['Web form', 'Fri order', 'Forwarded'] },
       },
       {
         time: '0:40',
-        clock: '0:40',
         title: 'The enquiry lands straight in your business inbox.',
         heard: { text: 'New website enquiry: Friday pastry box for 15. Reply directly to the customer.', by: 'Forwarded to your desk' },
         record: { kind: 'Inbox', row: ['Lead logged', 'Email sent', '0:40'] },
       },
       {
         time: 'Next day',
-        clock: '+1 d',
         title: 'You send a new menu price, and it goes live.',
         heard: { text: 'Updated your weekend hours and pastry list on the live site.', by: 'Sent by BrandBase, WhatsApp' },
         record: { kind: 'Update', row: ['Menu edit', 'Deployed', 'Same day'] },
@@ -641,7 +565,6 @@ export const staticSites: SystemPage = {
   modules: {
     title: 'What’s inside.',
     intro: 'Everything a local business needs to look right online and stay maintained without touching a dashboard.',
-    variant: 'plans',
     planOptions: [
       {
         id: 'monthly',
@@ -707,8 +630,6 @@ export const staticSites: SystemPage = {
   },
   steps: {
     title: 'From kickoff to live in two weeks.',
-    variant: 'weeks',
-    brackets: ['Week 01 · Plan and design', 'Week 02 · Build and care'],
     facts: [
       { k: 'We reply', v: 'Within 24 hours' },
       { k: 'Launch time', v: 'Under 14 business days' },
@@ -732,7 +653,6 @@ export const staticSites: SystemPage = {
       { q: 'How long does it take to go live?', a: 'Under 14 business days from kickoff to launch, depending on how quickly your logo, copy and photos are ready.' },
     ],
   },
-  next: { label: 'Next', name: 'Custom web design', href: '/website-solutions/custom-web-design' },
 };
 
 // ---------- Custom web design ----------
@@ -750,60 +670,44 @@ export const customWeb: SystemPage = {
     title: 'Custom sites wired to how you work.',
     intro:
       'Custom Next.js websites designed from scratch with built-in appointment booking, dynamic CMS pages, lead capture and structured search schema.',
-    slip: { said: 'Can I book Tuesday morning online?', kind: 'Client', via: 'Website, 10:08' },
-    record: { kind: 'Bookings', row: ['Tue 11:30', 'Confirmed', 'Portal'] },
-    token: { label: 'Build time', value: '28 d' },
-    variant: 'wide',
-    ctas: [
-      { label: 'Book a call', href: '/contact', arrow: '→' },
-      { label: 'Follow one booking', href: '#day', arrow: '↓' },
-    ],
   },
   day: {
     title: 'One booking on the site. Inside your system.',
     intro:
       'Follow a visitor booking an appointment through a custom clinic site. Above the line is what they see on their phone. Below it is what updates inside your office.',
-    clockLabel: 'On their phone',
-    variant: 'wiring',
     moments: [
       {
         time: '10:08',
-        clock: '10:08',
         title: 'She opens the treatment page and picks a slot.',
         heard: { text: 'Skin consultation, 20 minutes. Choose an open morning slot.', by: 'Shown on the booking page' },
         record: { kind: 'Booking', row: ['Consult', 'Slot picked', 'Pending'] },
       },
       {
         time: '10:09',
-        clock: '10:09',
         title: 'She confirms Tuesday at 11:30 from your real calendar.',
         heard: { text: 'Booked for Tuesday at 11:30. Complete your intake form before you arrive.', by: 'Sent to the patient, WhatsApp' },
         record: { kind: 'Calendar', row: ['Tue 11:30', 'Slot locked', 'Confirmed'] },
       },
       {
         time: '10:10',
-        clock: '10:10',
         title: 'Her booking lands straight in your staff dashboard.',
         heard: { text: 'New online booking: Tuesday 11:30 consult. Intake form attached.', by: 'Shown on the desk screen' },
         record: { kind: 'Dashboard', row: ['Lead 408', 'Front desk', 'Assigned'] },
       },
       {
         time: '10:12',
-        clock: '10:12',
         title: 'She signs in to the portal and uploads a past report.',
         heard: { text: 'Report uploaded. Your doctor can review it before Tuesday’s visit.', by: 'Shown in the patient portal' },
         record: { kind: 'Portal', row: ['Report PDF', 'Patient ID', 'Attached'] },
       },
       {
         time: '14:30',
-        clock: '14:30',
         title: 'Your staff update a service page in the CMS without code.',
         heard: { text: 'Updated clinic hours and added two treatment guides to the live site.', by: 'Published from the CMS' },
         record: { kind: 'CMS update', row: ['Service page', 'Text + media', 'Live'] },
       },
       {
         time: 'Two days on',
-        clock: '+2 d',
         title: 'After the visit, she logs back in for her follow-up notes.',
         heard: { text: 'Your visit summary and care plan are ready in your portal.', by: 'Sent to the patient, email' },
         record: { kind: 'Follow-up', row: ['Portal login', 'Notes shared', 'Viewed'] },
@@ -813,7 +717,6 @@ export const customWeb: SystemPage = {
   modules: {
     title: 'What’s inside.',
     intro: 'Custom UI, clean Next.js code and real business plumbing, all owned by you from day one.',
-    variant: 'anatomy',
     items: [
       { name: 'Brand and UI design', line: 'Logo, brand guidelines and bespoke interface design built around your goals.', inside: ['Logo and kit', 'Custom UI design'] },
       { name: 'Booking and portals', line: 'Integrated appointment calendars, login portals and dynamic portfolios wired into your flow.', inside: ['Booking engine', 'Client logins'] },
@@ -879,7 +782,6 @@ export const customWeb: SystemPage = {
       { q: 'What if we need changes after the two free revisions?', a: 'Additional revisions are billed at our standard hourly rate. Most teams settle the design within the two included rounds.' },
     ],
   },
-  next: { label: 'Next', name: 'eCommerce', href: '/website-solutions/ecommerce-development' },
 };
 
 // ---------- eCommerce ----------
@@ -897,62 +799,44 @@ export const ecommerce: SystemPage = {
     title: 'Online stores built to finish checkout.',
     intro:
       'Custom Shopify, WooCommerce or headless Next.js stores with clean product pages, gateway checkout, live inventory sync and automated shipping labels.',
-    slip: { said: 'Is the medium pack in stock?', kind: 'Shopper', via: 'Storefront, 15:02' },
-    record: { kind: 'Stock', row: ['Medium', 'In stock', 'Reserved'] },
-    token: { label: 'Built for', value: 'SHOP' },
-    variant: 'pipeline',
-    stages: ['Google Shopping', 'Cart + coupon', 'UPI or card', 'Shipped'],
-    ctas: [
-      { label: 'Book a call', href: '/contact', arrow: '→' },
-      { label: 'Follow one order', href: '#day', arrow: '↓' },
-    ],
   },
   day: {
     title: 'One product found. Packed and reordered.',
     intro:
       'Follow a single order from catalogue search to dispatch. Above the line is what the buyer sees. Below it is what your store updates on its own.',
-    clockLabel: 'Order stage',
-    where: 'One order',
-    variant: 'pipeline',
     moments: [
       {
         time: '15:02',
-        clock: '15:02',
         title: 'She finds the product from Google Shopping on her phone.',
         heard: { text: 'House Roast Espresso, 500 g whole bean. In stock and ready to ship.', by: 'Shown on the product page' },
         record: { kind: 'Catalogue', row: ['SKU 104', '500 g pack', 'Viewed'] },
       },
       {
         time: '15:04',
-        clock: '15:04',
         title: 'She adds two packs to her bag and enters a coupon.',
         heard: { text: 'Two packs in bag. Discount code applied; shipping calculated at checkout.', by: 'Shown in the cart drawer' },
         record: { kind: 'Cart', row: ['Qty 2', 'Promo used', 'Checkout'] },
       },
       {
         time: '15:06',
-        clock: '15:06',
         title: 'She pays by UPI in two taps.',
         heard: { text: 'Order 882 confirmed. We’re packing your two packs now.', by: 'Sent to the buyer, WhatsApp' },
         record: { kind: 'Payment', row: ['Order 882', 'UPI paid', 'Confirmed'] },
       },
       {
         time: '15:07',
-        clock: '15:07',
         title: 'Inventory drops across every channel without manual edits.',
         heard: { text: 'Order 882 queued for packing. Shipping label generated for dispatch.', by: 'Shown in the store admin' },
         record: { kind: 'Inventory', row: ['SKU 104', '−2 units', 'Label ready'] },
       },
       {
         time: 'Next day',
-        clock: '+1 d',
         title: 'The parcel leaves with a tracking link sent to her phone.',
         heard: { text: 'Order 882 has shipped. Track your parcel with the link below.', by: 'Sent to the buyer, update' },
         record: { kind: 'Dispatch', row: ['Order 882', 'Shipped', 'Tracking on'] },
       },
       {
         time: 'Thirty days on',
-        clock: '+30 d',
         title: 'A month later, the store brings her back to reorder.',
         heard: { text: 'Running low on House Roast? Reorder your two 500 g packs in two taps.', by: 'Sent to the buyer, email' },
         record: { kind: 'Reorder', row: ['SKU 104', 'Repeat link', 'Sent'] },
@@ -962,24 +846,20 @@ export const ecommerce: SystemPage = {
   modules: {
     title: 'What’s inside.',
     intro: 'From storefront UI to inventory, shipping labels and product CMS, built to run cleanly from ten SKUs upwards.',
-    variant: 'catalog',
     platforms: [
       {
-        id: 'shopify',
         label: 'Shopify',
         fit: 'Best for fast launches',
         note: 'Clean custom themes paired with Shopify inventory, coupons, automated shipping labels and gateway checkout.',
         highlights: ['10 to 500+ SKUs', 'UPI and cards ready', 'Fast order admin'],
       },
       {
-        id: 'woo',
         label: 'WooCommerce',
         fit: 'For WordPress catalogues',
         note: 'Custom category structure, checkout rules and scheduled backups tailored for stores running on WooCommerce.',
         highlights: ['Product CMS included', 'Google Shopping SEO', 'Automated backups'],
       },
       {
-        id: 'headless',
         label: 'Headless Next.js',
         fit: 'Up to 10,000+ SKUs',
         note: 'Bespoke Next.js storefronts backed by headless Shopify, Saleor or Medusa when speed and checkout control lead.',
@@ -1051,7 +931,6 @@ export const ecommerce: SystemPage = {
       { q: 'Do you set up payment gateways and testing?', a: 'Yes. We connect Razorpay, Stripe, PayPal or the gateway you already use, then run full test orders before launch.' },
     ],
   },
-  next: { label: 'Next', name: 'Brand management', href: '/growth-solutions/brand-management' },
 };
 
 // ---------- Brand management ----------
@@ -1079,53 +958,39 @@ export const brand: SystemPage = {
     title: 'One café, one month on Instagram.',
     intro:
       'Follow thirty days from shoot list to monthly wrap. Above the line is what followers ask or read on your feed. Below it is the calendar and asset vault kept behind the scenes.',
-    clockLabel: '30-day schedule',
-    where: 'One month',
     moments: [
       {
         time: 'Day 2 · Audit',
-        clock: 'Day 2',
-        dayNumber: 2,
         title: 'Your profile bio, links and visual kit are aligned.',
         heard: { text: 'Specialty coffee and all-day kitchen in Bandra. Menu and table bookings below.', by: 'Shown on your Instagram profile' },
         record: { kind: 'Visual kit', row: ['Figma kit', 'Bio + links', 'Approved'] },
       },
       {
         time: 'Day 5 · Shoot',
-        clock: 'Day 5',
-        dayNumber: 5,
         title: 'A customer question on the counter becomes this week’s shoot brief.',
         heard: { text: 'Do you bake your sourdough in house every morning?', by: 'Asked by a guest, turned into a reel' },
         record: { kind: 'Shot list', row: ['Raw clips', 'Phone video', 'Received'] },
       },
       {
         time: 'Day 10 · Edit',
-        clock: 'Day 10',
-        dayNumber: 10,
         title: 'Your raw phone clips are cut, captioned and approved in advance.',
         heard: { text: 'Three hours of morning fermentation, baked at 7 am sharp.', by: 'Script and hook approved for Reel 02' },
         record: { kind: 'Calendar', row: ['Reel 02', 'Captions OK', 'Scheduled'] },
       },
       {
         time: 'Day 14 · Post',
-        clock: 'Day 14',
-        dayNumber: 14,
         title: 'The reel goes live when your regulars are scrolling.',
         heard: { text: 'Fresh trays hit the counter at 7:30 am. Save this for Sunday morning.', by: 'Seen by followers, Instagram' },
         record: { kind: 'Published', row: ['Reel 02', 'Fri 18:30', 'Live'] },
       },
       {
         time: 'Day 14 · DM',
-        clock: '19:05',
-        dayNumber: 14,
         title: 'A follower replies to the reel and gets routed to your table desk.',
         heard: { text: 'Can we book a table for six tomorrow at 11:00 am?', by: 'Sent by a follower, Instagram DM' },
         record: { kind: 'Enquiry', row: ['DM screened', 'Table desk', 'Handed off'] },
       },
       {
         time: 'Month end',
-        clock: 'Day 30',
-        dayNumber: 30,
         title: 'Your monthly summary and every master file stay in your Drive.',
         heard: { text: 'All 4K video masters, post graphics and next month’s calendar are ready for review.', by: 'Monthly wrap sent to the owner' },
         record: { kind: 'Asset vault', row: ['Month 01', 'Drive saved', 'Report sent'] },
@@ -1185,7 +1050,6 @@ export const brand: SystemPage = {
   },
   steps: {
     title: 'From channel audit to steady publishing.',
-    brackets: ['Month 01 · Kit & 90-day map', 'Monthly loop · Approve & publish'],
     facts: [
       { k: 'We reply', v: 'Within 24 hours' },
       { k: 'Month one', v: 'Foundation and design kit' },
@@ -1209,7 +1073,6 @@ export const brand: SystemPage = {
       { q: 'What happens in Month 1?', a: 'Before regular publishing begins, we audit your channels, build your brand voice rules and Figma kit, tidy profile links and deliver your first 90-day content plan.' },
     ],
   },
-  next: { label: 'See it live', name: 'Our work', href: '/our-work' },
 };
 
 // ---------- Our work ----------
@@ -1244,7 +1107,7 @@ export const workPage = {
     cta: 'See custom systems',
     host: 'A custom system',
     screens: dealTrackerScreens,
-  } satisfies NonNullable<SystemPage['demo']>,
+  },
 };
 
 // ---------- About ----------

@@ -64,7 +64,7 @@ export default function MedbasePage() {
       <section className="mb-wait" id="bookings" data-tone="mb-waiting" aria-labelledby="bookings-title">
         <div className="wrap grid">
           <div className="mb-wait__copy">
-            <Status stage="waiting" name={medbase.follow} status={booking.status} />
+            <Status stage="waiting" />
             <h2 className="mb-title h-xl" id="bookings-title" data-split="lines">{booking.title}</h2>
             <p className="mb-intro" data-reveal="up">{booking.intro}</p>
             <figure className="wa" data-wa>

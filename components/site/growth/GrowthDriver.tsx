@@ -33,7 +33,7 @@ export function GrowthDriver() {
           return cuts.clientWidth / 2 - (li.offsetLeft + el.offsetLeft + el.offsetWidth / 2);
         };
         gsap.fromTo(arts,
-          { x: (i, el) => toCentre(el), rotation: (i) => (i - mid) * 5 },
+          { x: (_, el) => toCentre(el), rotation: (i) => (i - mid) * 5 },
           {
             x: 0, rotation: 0, ease: 'power2.inOut', stagger: { each: 0.05, from: 'edges' },
             scrollTrigger: { trigger: cuts, start: 'top 82%', end: 'top 24%', scrub: 0.6, invalidateOnRefresh: true },
@@ -63,8 +63,8 @@ export function GrowthDriver() {
     mm.add('(prefers-reduced-motion: no-preference)', () => {
       $$('[data-torn]').forEach((torn) => {
         gsap.fromTo($$('[data-half]', torn),
-          { xPercent: (i, el) => Number((el as HTMLElement).dataset.half) * -5.5, rotation: (i, el) => Number((el as HTMLElement).dataset.half) * -5 },
-          { xPercent: (i, el) => Number((el as HTMLElement).dataset.half) * -1.5, rotation: (i, el) => Number((el as HTMLElement).dataset.half) * 3, ease: 'none',
+          { xPercent: (_, el) => Number((el as HTMLElement).dataset.half) * -5.5, rotation: (_, el) => Number((el as HTMLElement).dataset.half) * -5 },
+          { xPercent: (_, el) => Number((el as HTMLElement).dataset.half) * -1.5, rotation: (_, el) => Number((el as HTMLElement).dataset.half) * 3, ease: 'none',
             scrollTrigger: { trigger: torn.closest('li, .month') ?? torn, start: 'top 70%', end: 'bottom 45%', scrub: 0.8 } });
       });
     });

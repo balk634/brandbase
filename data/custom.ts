@@ -109,7 +109,7 @@ export const custom = {
       done: 'Logged. Next: Friday, 11 am',
       steps: [{ name: 'Asked', n: 14 }, { name: 'Quoted', n: 6 }, { name: 'Won', n: 3 }],
     },
-    apps: { title: 'Your technician is on the way', eta: '11:10 am', who: 'Imran, AC service', stop: 'Your home', call: 'Call Imran' },
+    apps: { title: 'Your technician is on the way', eta: '11:10 am', who: 'Imran, AC service', call: 'Call Imran' },
     b2b: {
       hello: 'Welcome back, Gupta Agencies',
       item: 'Sunflower oil, 1 L',
