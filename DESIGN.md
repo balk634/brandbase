@@ -78,7 +78,7 @@ once, in `site.css`.
   bottom line. Not every section needs the paragraph.
 - Panels are square and touch each other. What sits on a panel (cards, inputs, screens) has round corners,
   0.6 to 1.1 rem. Buttons are 0.7 rem. No pills.
-- Lists are separated by a hairline, not boxed. No card inside a card.
+- Lists are separated by a hairline, not boxed. No card inside a card, and never a card with one coloured edge.
 
 ## Parts
 
@@ -209,7 +209,7 @@ MedBase, Foodbase and custom systems are different products for different people
 
 ### MedBase
 
-- The page goes in the order a patient does: waiting, with the doctor, checkout, at home. The three queue colours in the hero are the grounds of those sections, and the patient's card (Ananya Verma) opens each one, so it is always clear where she is.
+- The page goes in the order a patient does: waiting, with the doctor, checkout, at home. The three queue colours in the hero are the grounds of those sections, and the patient's stage line (Ananya Verma) opens each one, so it is always clear where she is.
 - `--wait #ffd161`, `--doc #a8c8ff`, `--pay #8fe0b5`, with deep partners `#9c4300`, `#1c4fc4`, `#04633f` for buttons and status text. These colours mean a stage. Don't use them as decoration on this page.
 - The demos work: queue buttons move patients, the record writes the bill and the phone, the patient's page changes language. The record has four forms, one for each kind of clinic (general readings, skin and hair plans in sessions, the dental tooth chart), and opens on General. MedBase serves all four, so never let the page lean on dental, even though the captures come from a dental sample clinic. Each has a plain instruction beside it. The queue moves twice on its own after load, then never again. Prices and names are samples, and the bill says so.
 - Objects (register, capsule strip, stethoscope, cream jar, comb, mouth mirror) are path-traced renders with transparent grounds in `public/images/medbase/`. The real product screens come after the demos, as themselves.
