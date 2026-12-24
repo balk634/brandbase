@@ -153,6 +153,8 @@ export default function PrivacyPolicyPage() {
         title={m.title}
         description={m.description}
         crumbs={m.hero.crumb}
+        dateModified="2026-12-06"
+        speakableSelectors={['.h-hero', '.lead']}
       />
     </LegalPage>
   );

@@ -102,21 +102,6 @@ export const work: Work[] = [
   { name: 'EduRise', kind: 'Schools', sector: 'Coaching centre', built: ['Website', 'Admissions', 'Local SEO'], url: 'https://edurise-neon.vercel.app/', image: '/images/work/edurise.jpg', phone: '/images/work/phone/edurise.webp' },
 ];
 
-export const compare = {
-  title: 'Off-the-shelf software was built for someone else.',
-  caption: 'How a generic CRM compares with a BrandBase system',
-  them: 'A generic CRM',
-  us: 'A BrandBase system',
-  rows: [
-    { topic: 'Built for', them: 'Sales teams chasing leads', us: 'Your business, the way it actually runs' },
-    { topic: 'Pricing', them: 'A fee for every staff login, every month', us: 'Flat hosting. No per-seat fees' },
-    { topic: 'Setup', them: 'Someone has to configure it first', us: 'Staff start on day one, roles already set' },
-    { topic: 'Every day', them: 'Pipelines and campaigns nobody opens', us: 'Queues, reminders and bills you use daily' },
-    { topic: 'Your data', them: 'On their servers, under their terms', us: 'In your own private database' },
-    { topic: 'Fit', them: 'You bend to the software', us: 'The software bends to you' },
-  ],
-};
-
 export const process = {
   title: 'How it goes.',
   steps: [
@@ -138,7 +123,7 @@ export const faq = {
     },
     {
       q: 'How fast can we launch?',
-      a: 'A static website usually goes live in about two weeks. Custom websites and stores take two to four weeks, depending on what they connect to. Systems are scoped on the first call.',
+      a: 'A static website usually goes live in about two weeks. Custom websites take two to four weeks and online stores four to eight, depending on what they connect to. Systems are scoped on the first call.',
     },
     {
       q: 'Do I own my website and data?',

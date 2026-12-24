@@ -119,7 +119,10 @@ export default function CustomWebDesignPage() {
         title={customWeb.meta.title}
         description={customWeb.meta.description}
         crumbs={customWeb.hero.crumb}
-        imageUrl={customWeb.modules.screen.src}
+        imageUrl="/images/og/custom-web-design.png"
+        imageCaption="BrandBase custom web design: websites with bookings, CMS and client portals"
+        dateModified="2026-12-23"
+        speakableSelectors={['.h-hero', '.cw-hero__intro', '.faq__a']}
         extra={systemSchema(customWeb)}
       />
       <BespokeDriver />

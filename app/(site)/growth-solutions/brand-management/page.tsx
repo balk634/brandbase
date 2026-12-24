@@ -26,7 +26,7 @@ export const metadata: Metadata = buildSiteMetadata({
 });
 
 export default function BrandManagementPage() {
-  const { hero, modules, fit, faq } = brand;
+  const { hero, fit, faq } = brand;
   const { reel, gets, months, next } = brandPage;
   return (
     <div className="br">
@@ -81,7 +81,10 @@ export default function BrandManagementPage() {
         title={brand.meta.title}
         description={brand.meta.description}
         crumbs={hero.crumb}
-        imageUrl={modules.screen.src}
+        imageUrl="/images/og/brand-management.png"
+        imageCaption="BrandBase brand management: Figma kits, reels and pre-approved monthly calendars"
+        dateModified="2026-12-23"
+        speakableSelectors={['.h-hero', '.br-top__say .lead', '.faq__a']}
         extra={systemSchema(brand)}
       />
     </div>

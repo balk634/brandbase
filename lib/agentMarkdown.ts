@@ -1,7 +1,6 @@
 import fs from "fs";
 import path from "path";
 import {
-  compare,
   faq as homeFaq,
   process as homeProcess,
   site,
@@ -9,6 +8,11 @@ import {
   work,
 } from "@/data/site";
 import { home } from "@/data/home";
+import { medbase } from "@/data/medbase";
+import { foodbase } from "@/data/foodbase";
+import { custom } from "@/data/custom";
+import { customPage, staticPage, storePage } from "@/data/websites";
+import { brandPage } from "@/data/brand";
 import { growth } from "@/data/growth";
 import {
   aboutPage,
@@ -26,79 +30,19 @@ import {
   type SystemPage,
 } from "@/data/pages";
 
-function renderSystemPageMarkdown(page: SystemPage): string {
-  const baseUrl = site.url.replace(/\/+$/, "");
-  const lines: string[] = [
-    `# ${page.hero.title}`,
+function contactBlock(baseUrl: string): string[] {
+  return [
+    "## Contact BrandBase",
     "",
-    `> Canonical URL: ${baseUrl}${page.path}`,
-    `> Summary: ${page.meta.description}`,
-    "",
-    page.hero.intro,
-    "",
+    `- **Book a 15-minute call or send a message**: ${baseUrl}/contact`,
+    `- **Email**: ${site.email}`,
+    `- **Phone**: ${site.phone}`,
+    `- **WhatsApp**: ${site.whatsapp}`,
+    `- **Location**: ${site.city}, Maharashtra, India`,
   ];
+}
 
-  if (page.hero.ledger?.length) {
-    lines.push("## Key Facts", "");
-    for (const item of page.hero.ledger) {
-      lines.push(`- **${item.k}**: ${item.v}`);
-    }
-    lines.push("");
-  }
-
-  if (page.demo) {
-    lines.push(`- **Live Demo**: [${page.demo.host}](${page.demo.href})`, "");
-  }
-
-  lines.push(`## ${page.day.title}`, "", page.day.intro, "");
-  for (const moment of page.day.moments) {
-    lines.push(
-      `### ${moment.time}: ${moment.title}`,
-      `- **Customer / Front of house (${moment.heard.by})**: "${moment.heard.text}"`,
-      `- **System Record (${moment.record.kind})**: ${moment.record.row.join(" | ")}`,
-      ""
-    );
-  }
-
-  lines.push(`## ${page.modules.title}`, "", page.modules.intro, "");
-  if (page.modules.planOptions?.length) {
-    lines.push("### Plans", "");
-    for (const opt of page.modules.planOptions) {
-      lines.push(
-        `- **${opt.label}** (${opt.billing}): ${opt.summary} (${opt.details.join("; ")})`
-      );
-    }
-    lines.push("");
-  }
-  if (page.modules.platforms?.length) {
-    lines.push("### Platforms", "");
-    for (const plat of page.modules.platforms) {
-      lines.push(
-        `- **${plat.label}** (${plat.fit}): ${plat.note} (${plat.highlights.join("; ")})`
-      );
-    }
-    lines.push("");
-  }
-  if (page.modules.cadence) {
-    lines.push(`### ${page.modules.cadence.title}`, "");
-    for (const row of page.modules.cadence.rows) {
-      lines.push(`- **${row.k}**: ${row.v}`);
-    }
-    lines.push("");
-  }
-
-  lines.push("### Capabilities", "");
-  for (const mod of page.modules.items) {
-    lines.push(`- **${mod.name}**: ${mod.line} [${mod.inside.join(" · ")}]`);
-  }
-  lines.push("");
-
-  lines.push(`### ${page.modules.fitted.title}`, "");
-  for (const fit of page.modules.fitted.items) {
-    lines.push(`- **${fit.name}**: ${fit.line}`);
-  }
-  lines.push("");
-
+function appendFitStepsFaq(lines: string[], page: SystemPage, baseUrl: string) {
   lines.push(`## ${page.fit.title}`, "");
   lines.push(`### ${page.fit.yesTitle}`);
   for (const y of page.fit.yes) lines.push(`- ${y}`);
@@ -121,105 +65,429 @@ function renderSystemPageMarkdown(page: SystemPage): string {
     lines.push(`### ${q.q}`, "", q.a, "");
   }
 
-  lines.push(
-    "## Contact BrandBase",
-    "",
-    `- Book a call: ${baseUrl}/contact`,
-    `- Email: ${site.email}`,
-    `- Phone: ${site.phone}`,
-    `- Location: ${site.city}, India`
-  );
-
-  return lines.join("\n");
+  lines.push(...contactBlock(baseUrl));
 }
 
 function renderHomeMarkdown(): string {
   const baseUrl = site.url.replace(/\/+$/, "");
+  const heroLine = home.hero.parts
+    .map((p) => (typeof p === "string" ? p : p.word))
+    .join("");
+
   const lines: string[] = [
     `# ${site.title}`,
     "",
     `> Canonical URL: ${baseUrl}/`,
     `> Summary: ${site.description}`,
     "",
-    `## ${home.hero.parts.map((p) => (typeof p === "string" ? p : p.word)).join("")}`,
+    `## ${heroLine}`,
     "",
     home.hero.note,
     "",
-    `## ${systems.title}`,
+    "## Key Facts",
     "",
-    systems.intro,
+    "- **Studio location**: Mumbai, Maharashtra, India (serving India and worldwide)",
+    "- **Core products**: MedBase (clinics), Foodbase (restaurants and cafés), Custom systems (any business workflow)",
+    "- **Websites & Growth**: Premium static websites, Custom Next.js web design, eCommerce stores, Social media management, Brand management",
+    "- **Pricing model**: Flat hosting with zero per-seat login fees; custom systems start at ₹15,000",
+    "- **Ownership**: On custom builds, clients own the code, domain and database records from day one",
+    "",
+    "## Systems",
+    "",
+    `### ${home.clinics.name} — ${home.clinics.title}`,
+    "",
+    home.clinics.line,
+    `- **Page**: ${baseUrl}/medbase`,
+    `- **Live demo**: ${home.clinics.demo.href}`,
+    `- **Setup range**: ${medbase.start.price}`,
+    "",
+    `### ${home.restaurants.name} — ${home.restaurants.title}`,
+    "",
+    home.restaurants.line,
+    `- **Page**: ${baseUrl}/foodbase`,
+    `- **Live demo**: ${home.restaurants.demo.href}`,
+    `- **Setup range**: ${foodbase.start.price}`,
+    "",
+    `### ${home.office.name} — ${home.office.title}`,
+    "",
+    home.office.line,
+    `- **Page**: ${baseUrl}/custom-systems`,
+    `- **Starting price**: ${custom.start.price}`,
+    "",
+    "Example businesses custom systems are built for:",
+    "",
+    ...home.office.kinds.map(
+      (k) => `- **${k.name}**: ${k.holds.map(([what]) => what).join("; ")}`
+    ),
+    "",
+    `## ${home.logins.title}`,
+    "",
+    home.logins.line,
+    "",
+    ...home.logins.facts.map((f) => `- **${f.name}**: ${f.line}`),
+    "",
+    `## ${home.websites.title}`,
+    "",
+    home.websites.line,
+    "",
+    ...home.websites.kinds.map(
+      (k) => `- **[${k.name}](${baseUrl}${k.href})**: ${k.line}`
+    ),
+    "",
+    `### ${home.websites.shopsTitle}`,
+    "",
+    ...work.map(
+      (w) =>
+        `- **${w.name}** (${w.sector}${w.city ? `, ${w.city}` : ""}): ${w.built.join(", ")} — ${w.url}`
+    ),
+    "",
+    `## ${home.growth.title}`,
+    "",
+    home.growth.line,
+    "",
+    ...home.growth.ways.map(
+      (way) => `- **[${way.name}](${baseUrl}${way.href})**: ${way.line}`
+    ),
+    "",
+    `## ${homeProcess.title}`,
+    "",
+    ...homeProcess.steps.map(
+      (step, idx) => `${idx + 1}. **${step.name}**: ${step.line}`
+    ),
+    "",
+    `## ${homeFaq.title}`,
+    "",
+    ...homeFaq.items.flatMap((item) => [`### ${item.q}`, "", item.a, ""]),
+    ...contactBlock(baseUrl),
+  ];
+
+  return lines.join("\n");
+}
+
+function renderMedbaseMarkdown(): string {
+  const baseUrl = site.url.replace(/\/+$/, "");
+  const lines: string[] = [
+    `# ${clinic.meta.title}`,
+    "",
+    `> Canonical URL: ${baseUrl}${clinic.path}`,
+    `> Summary: ${clinic.meta.description}`,
+    "",
+    medbase.hero.intro,
+    "",
+    "## Key Facts",
+    "",
+    `- **Setup fee**: ${medbase.start.price}`,
+    `- **Ongoing fees**: Flat monthly hosting and WhatsApp messages; no per-doctor or per-login fee`,
+    `- **Build time**: 14 to 28 days`,
+    `- **Specialities**: General, skin, hair and dental clinics`,
+    `- **Patient portal languages**: English, Hindi, Marathi (no password required)`,
+    `- **Live demo**: [${clinic.demo!.host}](${clinic.demo!.href})`,
+    "",
+    `## ${medbase.booking.title}`,
+    "",
+    medbase.booking.intro,
+    "",
+    `## ${medbase.desk.title}`,
+    "",
+    medbase.desk.intro,
+    "",
+    `### ${medbase.desk.stock.title}`,
+    "",
+    medbase.desk.stock.text,
+    "",
+    `## ${medbase.home.title}`,
+    "",
+    medbase.home.intro,
+    "",
+    `## ${medbase.kinds.title}`,
+    "",
+    ...medbase.kinds.items.map((k) => `- **${k.name}**: ${k.line}`),
+    "",
+    `## ${medbase.rest.title}`,
+    "",
+    ...medbase.rest.items.map((r) => `- **${r.name}**: ${r.line}`),
+    "",
+    `## ${clinic.modules.title}`,
+    "",
+    clinic.modules.intro,
+    "",
+    ...clinic.modules.items.map(
+      (m) => `- **${m.name}**: ${m.line} [${m.inside.join(" · ")}]`
+    ),
     "",
   ];
 
-  for (const sys of systems.items) {
-    lines.push(
-      `### ${sys.name}`,
+  appendFitStepsFaq(lines, clinic, baseUrl);
+  return lines.join("\n");
+}
+
+function renderFoodbaseMarkdown(): string {
+  const baseUrl = site.url.replace(/\/+$/, "");
+  const lines: string[] = [
+    `# ${restaurant.meta.title}`,
+    "",
+    `> Canonical URL: ${baseUrl}${restaurant.path}`,
+    `> Summary: ${restaurant.meta.description}`,
+    "",
+    foodbase.hero.intro,
+    "",
+    "## Key Facts",
+    "",
+    `- **Setup fee**: ${foodbase.start.price}`,
+    `- **Online order commission**: None (0%)`,
+    `- **Build time**: 14 to 28 days`,
+    `- **Hardware needed**: Any tablet, laptop or phone`,
+    `- **Owner alerts**: Real-time Telegram notifications for every booking and order`,
+    `- **Live demo**: [${restaurant.demo!.host}](${restaurant.demo!.href})`,
+    "",
+    `## ${foodbase.room.title}`,
+    "",
+    foodbase.room.intro,
+    "",
+    `## ${foodbase.order.title}`,
+    "",
+    foodbase.order.intro,
+    "",
+    `## ${foodbase.soldOut.title}`,
+    "",
+    foodbase.soldOut.intro,
+    "",
+    `## ${foodbase.delivery.title}`,
+    "",
+    foodbase.delivery.intro,
+    "",
+    ...foodbase.delivery.facts.map((f) => `- **${f.name}**: ${f.line}`),
+    "",
+    `## ${foodbase.owner.title}`,
+    "",
+    foodbase.owner.intro,
+    "",
+    ...foodbase.owner.rest.map((r) => `- **${r.name}**: ${r.line}`),
+    "",
+    "## Who Uses Foodbase",
+    "",
+    ...foodbase.kinds.lines.map((k) => `- **${k.lead}**: ${k.rest}`),
+    "",
+    `## ${restaurant.modules.title}`,
+    "",
+    restaurant.modules.intro,
+    "",
+    ...restaurant.modules.items.map(
+      (m) => `- **${m.name}**: ${m.line} [${m.inside.join(" · ")}]`
+    ),
+    "",
+  ];
+
+  appendFitStepsFaq(lines, restaurant, baseUrl);
+  return lines.join("\n");
+}
+
+function renderCustomMarkdown(): string {
+  const baseUrl = site.url.replace(/\/+$/, "");
+  const lines: string[] = [
+    `# ${customSystems.meta.title}`,
+    "",
+    `> Canonical URL: ${baseUrl}${customSystems.path}`,
+    `> Summary: ${customSystems.meta.description}`,
+    "",
+    custom.hero.intro,
+    "",
+    "## Key Facts",
+    "",
+    `- **Starting price**: ${custom.start.price} (fixed price agreed before work starts)`,
+    `- **Per-user fees**: None (hosting and support are a separate monthly fee)`,
+    `- **Ownership**: Code and data belong to the client from day one`,
+    `- **Revisions**: Two rounds of changes included after handover`,
+    "",
+    `## ${custom.build.title}`,
+    "",
+    ...custom.build.kinds.map(
+      (k) => `- **${k.name}** (replaces ${k.was}): ${k.line}`
+    ),
+    "",
+    `## ${custom.parts.title}`,
+    "",
+    ...custom.parts.items.map((p) => `- **${p.name}**: ${p.line}`),
+    "",
+    `## ${custom.examples.title}`,
+    "",
+    custom.examples.intro,
+    "",
+    ...custom.examples.items.map((x) => `- **${x.name}**: ${x.line}`),
+    "",
+    `## ${customSystems.modules.title}`,
+    "",
+    customSystems.modules.intro,
+    "",
+    ...customSystems.modules.items.map(
+      (m) => `- **${m.name}**: ${m.line} [${m.inside.join(" · ")}]`
+    ),
+    "",
+  ];
+
+  appendFitStepsFaq(lines, customSystems, baseUrl);
+  return lines.join("\n");
+}
+
+function renderStaticWebMarkdown(): string {
+  const baseUrl = site.url.replace(/\/+$/, "");
+  const lines: string[] = [
+    `# ${staticSites.meta.title}`,
+    "",
+    `> Canonical URL: ${baseUrl}${staticSites.path}`,
+    `> Summary: ${staticSites.meta.description}`,
+    "",
+    staticPage.hero.intro,
+    "",
+    "## Key Facts",
+    "",
+    ...staticPage.hero.facts.map((f) => `- **${f.big}**: ${f.line}`),
+    "",
+    `## ${staticPage.changes.title}`,
+    "",
+    staticPage.changes.intro,
+    "",
+    "## Plans",
+    "",
+    ...(staticSites.modules.planOptions ?? []).map(
+      (opt) =>
+        `- **${opt.label}** (${opt.billing}): ${opt.summary} (${opt.details.join("; ")})`
+    ),
+    "",
+    `## ${staticPage.inside.title}`,
+    "",
+    ...staticSites.modules.items.map(
+      (m) => `- **${m.name}**: ${m.line} [${m.inside.join(" · ")}]`
+    ),
+    "",
+    `## Live Example`,
+    "",
+    `- **${staticPage.real.name}**: ${staticPage.real.line}`,
+    "",
+  ];
+
+  appendFitStepsFaq(lines, staticSites, baseUrl);
+  return lines.join("\n");
+}
+
+function renderCustomWebMarkdown(): string {
+  const baseUrl = site.url.replace(/\/+$/, "");
+  const lines: string[] = [
+    `# ${customWeb.meta.title}`,
+    "",
+    `> Canonical URL: ${baseUrl}${customWeb.path}`,
+    `> Summary: ${customWeb.meta.description}`,
+    "",
+    customPage.hero.intro,
+    "",
+    "## Key Facts",
+    "",
+    ...customWeb.steps.facts.map((f) => `- **${f.k}**: ${f.v}`),
+    "",
+    `## ${customPage.people.title}`,
+    "",
+    `- **${customPage.people.guest.name}**: ${customPage.people.guest.line}`,
+    `- **${customPage.people.staff.name}**: ${customPage.people.staff.line}`,
+    `- **${customPage.people.back.name}**: ${customPage.people.back.line}`,
+    "",
+    `## ${customPage.keys.title}`,
+    "",
+    customPage.keys.intro,
+    "",
+    `## Live Examples`,
+    "",
+    ...customPage.real.items.map((r) => `- **${r.work}**: ${r.line}`),
+    "",
+    `## ${customPage.inside.title}`,
+    "",
+    ...customWeb.modules.items.map(
+      (m) => `- **${m.name}**: ${m.line} [${m.inside.join(" · ")}]`
+    ),
+    "",
+  ];
+
+  appendFitStepsFaq(lines, customWeb, baseUrl);
+  return lines.join("\n");
+}
+
+function renderEcommerceMarkdown(): string {
+  const baseUrl = site.url.replace(/\/+$/, "");
+  const lines: string[] = [
+    `# ${ecommerce.meta.title}`,
+    "",
+    `> Canonical URL: ${baseUrl}${ecommerce.path}`,
+    `> Summary: ${ecommerce.meta.description}`,
+    "",
+    storePage.hero.intro,
+    "",
+    "## Key Facts",
+    "",
+    ...ecommerce.steps.facts.map((f) => `- **${f.k}**: ${f.v}`),
+    "",
+    `## ${storePage.checkout.title}`,
+    "",
+    ...storePage.checkout.pairs.map((p) => `- Instead of "${p.bad}": ${p.good}`),
+    "",
+    `## ${storePage.stock.title}`,
+    "",
+    storePage.stock.intro,
+    "",
+    "## Platforms",
+    "",
+    ...(ecommerce.modules.platforms ?? []).map(
+      (plat) =>
+        `- **${plat.label}** (${plat.fit}): ${plat.note} (${plat.highlights.join("; ")})`
+    ),
+    "",
+    `## ${storePage.inside.title}`,
+    "",
+    ...ecommerce.modules.items.map(
+      (m) => `- **${m.name}**: ${m.line} [${m.inside.join(" · ")}]`
+    ),
+    "",
+    "## Live Example",
+    "",
+    `- **${storePage.real.work}**: ${storePage.real.line}`,
+    "",
+  ];
+
+  appendFitStepsFaq(lines, ecommerce, baseUrl);
+  return lines.join("\n");
+}
+
+function renderBrandMarkdown(): string {
+  const baseUrl = site.url.replace(/\/+$/, "");
+  const lines: string[] = [
+    `# ${brand.meta.title}`,
+    "",
+    `> Canonical URL: ${baseUrl}${brand.path}`,
+    `> Summary: ${brand.meta.description}`,
+    "",
+    brand.hero.intro,
+    "",
+    "## Key Facts",
+    "",
+    ...(brand.hero.ledger ?? []).map((item) => `- **${item.k}**: ${item.v}`),
+    "",
+    `## ${brandPage.reel.title}`,
+    "",
+    brandPage.reel.line,
+    "",
+    `## ${brandPage.gets.title}`,
+    "",
+    ...brandPage.gets.items.map(([name, line]) => `- **${name}**: ${line}`),
+    "",
+    "## Monthly Rhythm",
+    "",
+    ...brandPage.months.flatMap((m) => [
+      `### ${m.name}`,
       "",
-      `- **For**: ${sys.forWho}`,
-      `- **What it is**: ${sys.what}`,
-      `- **What it fixes**: ${sys.solves}`,
-      `- **Modules**: ${sys.modules.join(", ")}`,
-      `- **Page**: ${baseUrl}${sys.href}`,
-      ...(sys.demo ? [`- **Live Demo**: ${sys.demo}`] : []),
-      ""
-    );
-  }
+      ...m.steps.map(([name, line], i) => `${i + 1}. **${name}**: ${line}`),
+      "",
+    ]),
+  ];
 
-  lines.push(`## ${home.logins.title}`, "", home.logins.line, "");
-  for (const fact of home.logins.facts) {
-    lines.push(`- **${fact.name}**: ${fact.line}`);
-  }
-  lines.push("");
-
-  lines.push(`## ${home.websites.title}`, "", home.websites.line, "");
-  for (const kind of home.websites.kinds) {
-    lines.push(`- **[${kind.name}](${baseUrl}${kind.href})**: ${kind.line}`);
-  }
-  lines.push("");
-
-  lines.push(`## ${home.growth.title}`, "", home.growth.line, "");
-  for (const way of home.growth.ways) {
-    lines.push(`- **[${way.name}](${baseUrl}${way.href})**: ${way.line}`);
-  }
-  lines.push("");
-
-  lines.push(`## ${home.websites.shopsTitle}`, "");
-  for (const w of work) {
-    lines.push(
-      `- **${w.name}** (${w.sector}${w.city ? `, ${w.city}` : ""}): ${w.built.join(", ")} — ${w.url}`
-    );
-  }
-  lines.push("");
-
-  lines.push(
-    `## ${compare.title}`,
-    "",
-    `| Topic | ${compare.them} | ${compare.us} |`,
-    "|---|---|---|",
-    ...compare.rows.map((r) => `| ${r.topic} | ${r.them} | ${r.us} |`),
-    ""
-  );
-
-  lines.push(`## ${homeProcess.title}`, "");
-  homeProcess.steps.forEach((step, idx) => {
-    lines.push(`${idx + 1}. **${step.name}**: ${step.line}`);
-  });
-  lines.push("");
-
-  lines.push(`## ${homeFaq.title}`, "");
-  for (const item of homeFaq.items) {
-    lines.push(`### ${item.q}`, "", item.a, "");
-  }
-
-  lines.push(
-    "## Contact",
-    "",
-    `- Book a call: ${baseUrl}/contact`,
-    `- Email: ${site.email}`,
-    `- Phone: ${site.phone}`,
-    `- WhatsApp: ${site.whatsapp}`
-  );
-
+  appendFitStepsFaq(lines, brand, baseUrl);
   return lines.join("\n");
 }
 
@@ -251,9 +519,13 @@ function renderGrowthMarkdown(): string {
     );
   }
   lines.push(`### ${channels.startTitle}`, "", channels.startIntro, "");
-  for (const s of channels.start) lines.push(`- **${s.who}**: ${s.where.join(", then ")}. ${s.why}`);
+  for (const s of channels.start) {
+    lines.push(`- **${s.who}**: ${s.where.join(", then ")}. ${s.why}`);
+  }
   lines.push("", `## ${design.title}`, "");
-  design.steps.slice(1).forEach((s, i) => lines.push(`${i + 1}. **${s.name}**: ${s.line}`));
+  design.steps
+    .slice(1)
+    .forEach((s, i) => lines.push(`${i + 1}. **${s.name}**: ${s.line}`));
   lines.push("", design.close, "", `## ${tests.title}`, "", tests.intro, "");
   for (const r of tests.rules) lines.push(`- **${r.name}**: ${r.line}`);
   lines.push("", `## ${split.title}`, "", `### ${split.usTitle}`);
@@ -262,14 +534,7 @@ function renderGrowthMarkdown(): string {
   for (const y of split.you) lines.push(`- **${y.name}**: ${y.line}`);
   lines.push("", `## ${faq.title}`, "");
   for (const q of faq.items) lines.push(`### ${q.q}`, "", q.a, "");
-  lines.push(
-    "## Contact BrandBase",
-    "",
-    `- Book a call: ${baseUrl}/contact`,
-    `- Email: ${site.email}`,
-    `- Phone: ${site.phone}`,
-    `- Location: ${site.city}, India`
-  );
+  lines.push(...contactBlock(baseUrl));
   return lines.join("\n");
 }
 
@@ -294,13 +559,16 @@ function renderWorkMarkdown(): string {
     "",
     workPage.backOffices.intro,
     "",
-    ...workPage.backOffices.screens.map(
-      (s) => `- **${s.name}**: ${s.alt} ([View](${baseUrl}${s.href}))`
+    ...systems.items.map(
+      (s) =>
+        `- **${s.name}**: ${s.what} ([View](${baseUrl}${s.href})${s.demo ? ` · [Live demo](${s.demo})` : ""})`
     ),
     "",
     `## ${workPage.custom.title}`,
     "",
     workPage.custom.intro,
+    "",
+    ...contactBlock(baseUrl),
   ];
   return lines.join("\n");
 }
@@ -329,6 +597,8 @@ function renderAboutMarkdown(): string {
     aboutPage.stack.intro,
     "",
     ...aboutPage.stack.rows.map((r) => `- **${r.k}**: ${r.v}`),
+    "",
+    ...contactBlock(baseUrl),
   ];
   return lines.join("\n");
 }
@@ -347,7 +617,11 @@ function renderContactMarkdown(): string {
     "",
     ...contactPage.direct.items.map((d) => `- **${d.k}**: ${d.v}`),
     `- **WhatsApp**: ${site.whatsapp}`,
-    `- **Online Booking**: https://booking.brandbase.in`,
+    `- **Contact form**: ${baseUrl}/contact`,
+    "",
+    "## What You Can Enquire About",
+    "",
+    ...contactPage.form.kinds.map((k) => `- ${k.value}`),
   ];
   return lines.join("\n");
 }
@@ -381,7 +655,10 @@ export function prefersMarkdown(acceptHeader: string): boolean {
       }
     }
     if (mediaType === "text/markdown" && q > mdQuality) mdQuality = q;
-    if ((mediaType === "text/html" || mediaType === "application/xhtml+xml") && q > htmlQuality) {
+    if (
+      (mediaType === "text/html" || mediaType === "application/xhtml+xml") &&
+      q > htmlQuality
+    ) {
       htmlQuality = q;
     }
   }
@@ -396,19 +673,19 @@ export function resolveRouteMarkdown(rawPath: string): MarkdownResolution {
     case "/":
       return { markdown: renderHomeMarkdown(), found: true, noIndex: false };
     case clinic.path:
-      return { markdown: renderSystemPageMarkdown(clinic), found: true, noIndex: false };
+      return { markdown: renderMedbaseMarkdown(), found: true, noIndex: false };
     case restaurant.path:
-      return { markdown: renderSystemPageMarkdown(restaurant), found: true, noIndex: false };
+      return { markdown: renderFoodbaseMarkdown(), found: true, noIndex: false };
     case customSystems.path:
-      return { markdown: renderSystemPageMarkdown(customSystems), found: true, noIndex: false };
+      return { markdown: renderCustomMarkdown(), found: true, noIndex: false };
     case staticSites.path:
-      return { markdown: renderSystemPageMarkdown(staticSites), found: true, noIndex: false };
+      return { markdown: renderStaticWebMarkdown(), found: true, noIndex: false };
     case customWeb.path:
-      return { markdown: renderSystemPageMarkdown(customWeb), found: true, noIndex: false };
+      return { markdown: renderCustomWebMarkdown(), found: true, noIndex: false };
     case ecommerce.path:
-      return { markdown: renderSystemPageMarkdown(ecommerce), found: true, noIndex: false };
+      return { markdown: renderEcommerceMarkdown(), found: true, noIndex: false };
     case brand.path:
-      return { markdown: renderSystemPageMarkdown(brand), found: true, noIndex: false };
+      return { markdown: renderBrandMarkdown(), found: true, noIndex: false };
     case growth.path:
       return { markdown: renderGrowthMarkdown(), found: true, noIndex: false };
     case "/our-work":
@@ -425,13 +702,13 @@ export function resolveRouteMarkdown(rawPath: string): MarkdownResolution {
       };
     case "/privacy-policy":
       return {
-        markdown: `# ${legalMeta.privacyPolicy.hero.title}\n\n> Canonical URL: ${site.url}/privacy-policy\n\n${legalMeta.privacyPolicy.hero.intro}\n\n- Standards: GDPR, CCPA, and India DPDP Act\n- Contact: ${site.email}`,
+        markdown: `# ${legalMeta.privacyPolicy.hero.title}\n\n> Canonical URL: ${site.url}/privacy-policy\n\n${legalMeta.privacyPolicy.hero.intro}\n\n- Standards: GDPR, CCPA, and India DPDP Act\n- Last updated: 6 December 2026\n- Contact: ${site.email}`,
         found: true,
         noIndex: false,
       };
     case "/terms":
       return {
-        markdown: `# ${legalMeta.terms.hero.title}\n\n> Canonical URL: ${site.url}/terms\n\n${legalMeta.terms.hero.intro}\n\n- Jurisdiction: Mumbai, Maharashtra, India\n- Contact: ${site.email}`,
+        markdown: `# ${legalMeta.terms.hero.title}\n\n> Canonical URL: ${site.url}/terms\n\n${legalMeta.terms.hero.intro}\n\n- Custom builds: Client owns code, assets and domain from day one\n- Pay monthly plans: BrandBase runs code and hosting; client owns brand assets\n- Last updated: 23 December 2026\n- Jurisdiction: Mumbai, Maharashtra, India\n- Contact: ${site.email}`,
         found: true,
         noIndex: false,
       };
@@ -473,14 +750,14 @@ export function resolveRouteMarkdown(rawPath: string): MarkdownResolution {
 export function buildFullLlmsCompendium(): string {
   const sections = [
     renderHomeMarkdown(),
-    renderSystemPageMarkdown(clinic),
-    renderSystemPageMarkdown(restaurant),
-    renderSystemPageMarkdown(customSystems),
-    renderSystemPageMarkdown(staticSites),
-    renderSystemPageMarkdown(customWeb),
-    renderSystemPageMarkdown(ecommerce),
-    renderSystemPageMarkdown(brand),
+    renderMedbaseMarkdown(),
+    renderFoodbaseMarkdown(),
+    renderCustomMarkdown(),
+    renderStaticWebMarkdown(),
+    renderCustomWebMarkdown(),
+    renderEcommerceMarkdown(),
     renderGrowthMarkdown(),
+    renderBrandMarkdown(),
     renderWorkMarkdown(),
     renderAboutMarkdown(),
     renderContactMarkdown(),
@@ -489,7 +766,7 @@ export function buildFullLlmsCompendium(): string {
   return [
     "# BrandBase: Full Canonical AI Context",
     "",
-    `> Complete machine-readable reference for ${site.url}. Last updated: 2026-12-22.`,
+    `> Complete machine-readable reference for ${site.url}, generated from the same data as the live site. Last updated: 2026-12-24.`,
     `> Concise index: ${site.url}/llms.txt`,
     "",
     "---",

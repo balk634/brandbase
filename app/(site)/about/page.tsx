@@ -13,6 +13,12 @@ export const metadata: Metadata = buildSiteMetadata({
   title: aboutPage.meta.title,
   description: aboutPage.meta.description,
   path: '/about',
+  image: {
+    url: '/images/og/about.png',
+    width: 1200,
+    height: 630,
+    alt: 'About BrandBase: a Mumbai studio building business software, websites and brand systems',
+  },
   keywords: [
     'about brandbase',
     'mumbai software studio',
@@ -113,6 +119,10 @@ export default function AboutPage() {
         description={aboutPage.meta.description}
         pageType="AboutPage"
         crumbs={aboutPage.hero.crumb}
+        imageUrl="/images/og/about.png"
+        imageCaption="About BrandBase: Mumbai studio building software, websites and brand systems"
+        dateModified="2026-12-23"
+        speakableSelectors={['.h-hero', '.lead', '.story__lead']}
       />
       <StudioDriver />
     </>

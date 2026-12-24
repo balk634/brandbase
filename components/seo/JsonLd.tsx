@@ -1,5 +1,12 @@
 import { masterConfig } from "@/config/master";
-import { nav, site } from "@/data/site";
+import { nav, site, systems } from "@/data/site";
+import {
+  brand,
+  customWeb,
+  ecommerce,
+  staticSites,
+} from "@/data/pages";
+import { growth } from "@/data/growth";
 
 export function JsonLd() {
   const { metadata, contact } = masterConfig;
@@ -8,18 +15,68 @@ export function JsonLd() {
   const toAbsoluteUrl = (path: string) =>
     `${baseUrl}${path.startsWith("/") ? path : `/${path}`}`;
 
-  const catalogGroups = nav.groups.map((group) => ({
-    "@type": "OfferCatalog",
-    name: group.title,
-    description: group.note,
-    itemListElement: group.links
-      .filter((link) => link.href.startsWith("/"))
-      .map((service) => ({
-        "@type": "Service",
-        name: service.label,
-        url: toAbsoluteUrl(service.href),
+  const catalogGroups = [
+    {
+      "@type": "OfferCatalog",
+      name: "Business Management Systems",
+      description: "Software your staff run on, with flat hosting and no per-seat fees.",
+      itemListElement: systems.items.map((sys) => ({
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "SoftwareApplication",
+          name:
+            sys.id === "clinic"
+              ? "MedBase"
+              : sys.id === "restaurant"
+                ? "Foodbase"
+                : "BrandBase Custom Systems",
+          description: `${sys.what} ${sys.solves}`,
+          applicationCategory: "BusinessApplication",
+          operatingSystem: sys.id === "clinic" ? "Web, Android, iOS" : "Web",
+          url: toAbsoluteUrl(sys.href),
+        },
       })),
-  }));
+    },
+    {
+      "@type": "OfferCatalog",
+      name: "Websites",
+      description: "Fast websites, bookings, portals and online stores customers find.",
+      itemListElement: [staticSites, customWeb, ecommerce].map((page) => ({
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          name: page.hero.where,
+          description: page.meta.description,
+          url: toAbsoluteUrl(page.path),
+        },
+      })),
+    },
+    {
+      "@type": "OfferCatalog",
+      name: "Growth and Brand",
+      description: "Monthly social media management and visual identity stewardship.",
+      itemListElement: [
+        {
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: "Social media management",
+            description: growth.meta.description,
+            url: toAbsoluteUrl(growth.path),
+          },
+        },
+        {
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: brand.hero.where,
+            description: brand.meta.description,
+            url: toAbsoluteUrl(brand.path),
+          },
+        },
+      ],
+    },
+  ];
 
   const navigationLinks = nav.groups.flatMap((group) =>
     group.links
@@ -48,6 +105,9 @@ export function JsonLd() {
     "@type": ["Organization", "ProfessionalService"],
     "@id": `${baseUrl}/#organization`,
     name: site.name,
+    alternateName: "BrandBase Studio",
+    legalName: "BrandBase",
+    taxID: "10DHEPB0541R1ZN",
     url: baseUrl,
     logo: {
       "@type": "ImageObject",
@@ -58,11 +118,17 @@ export function JsonLd() {
       height: 512,
       caption: "BrandBase Logo",
     },
-    image: `${baseUrl}/images/og/home.png`,
+    image: {
+      "@type": "ImageObject",
+      url: `${baseUrl}/images/og/home.png`,
+      width: 1200,
+      height: 630,
+      caption: "BrandBase: software for clinics, restaurants and growing businesses, built in Mumbai",
+    },
     description: site.description,
     foundingLocation: {
       "@type": "Place",
-      name: `${site.city}, India`,
+      name: `${site.city}, Maharashtra, India`,
     },
     areaServed: [
       {
@@ -74,16 +140,21 @@ export function JsonLd() {
     knowsAbout: [
       "Clinic management software",
       "MedBase clinic system",
+      "Dental, skin, hair and general clinic software",
       "Restaurant management software",
-      "Foodbase restaurant POS and KDS",
+      "Foodbase restaurant POS and kitchen display system",
+      "Commission-free online food ordering",
       "Custom business management systems",
       "Custom CRM development",
-      "B2B portal and dealer software",
       "Customer and staff apps",
+      "B2B portals and dealer software",
+      "Premium static websites",
       "Next.js web development",
-      "eCommerce development",
-      "Brand management",
-      "Workflow automation",
+      "eCommerce development (Shopify, WooCommerce, Medusa, Saleor)",
+      "Social media management",
+      "Instagram, Facebook, YouTube, LinkedIn and Google Business Profile management",
+      "Brand management and Figma identity kits",
+      "WhatsApp Business API automation",
       "Local SEO and AI search readiness",
     ],
     hasOfferCatalog: {
@@ -109,11 +180,33 @@ export function JsonLd() {
         email: site.email,
         telephone: contact.phone,
         contactType: "sales",
+        areaServed: ["IN", "Worldwide"],
+        availableLanguage: ["English", "Hindi", "Marathi"],
+      },
+      {
+        "@type": "ContactPoint",
+        url: site.whatsapp,
+        contactType: "customer support",
+        areaServed: ["IN", "Worldwide"],
         availableLanguage: ["English", "Hindi", "Marathi"],
       },
     ],
+    potentialAction: {
+      "@type": "CommunicateAction",
+      name: "Book a 15-minute call or send a scoping message",
+      target: {
+        "@type": "EntryPoint",
+        urlTemplate: `${baseUrl}/contact`,
+        actionPlatform: [
+          "https://schema.org/DesktopWebPlatform",
+          "https://schema.org/MobileWebPlatform",
+        ],
+      },
+    },
     telephone: contact.phone,
     email: site.email,
+    currenciesAccepted: "INR",
+    paymentAccepted: "UPI, Bank Transfer, Card, Razorpay, Paytm",
     priceRange: "₹₹",
     sameAs,
   };

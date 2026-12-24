@@ -1,35 +1,39 @@
 # BrandBase | Clinic, Restaurant & Custom Business Software
 
-> BrandBase is a Mumbai software and web studio. We build the software clinics, restaurants and growing businesses run on (MedBase, Foodbase and custom systems such as CRMs and B2B portals), and the websites and brand presence their customers find.
+> BrandBase is a Mumbai software and web studio. We build the software clinics, restaurants and growing businesses run on (MedBase, Foodbase and custom systems such as CRMs, apps and B2B portals), the websites customers find, and the social media and brand systems that bring people in.
 
 - Website: https://brandbase.in
 - Full AI Compendium: https://brandbase.in/llms-full.txt
-- Location: Mumbai, Maharashtra, India
-- Contact: info@brandbase.in | +91 99391 46979 | https://brandbase.in/contact
+- Sitemap: https://brandbase.in/sitemap.xml
+- Location: Mumbai, Maharashtra, India (serving India and worldwide)
+- Contact: info@brandbase.in | +91 99391 46979 | WhatsApp: https://wa.me/919939146979 | https://brandbase.in/contact
 - Per-page Markdown: Send `Accept: text/markdown` to any page URL or request `/api/agent-markdown?path=/route`
 
 ## Business Management Systems
 
-- [MedBase Clinic Management System](https://brandbase.in/medbase): Software for general, dental, and skin clinics. Includes live queue, appointments, consultations with prescriptions and a dental tooth chart, printable invoices with a patient portal QR code, billing with split UPI/cash/card payments, pharmacy batch and expiry stock, automated WhatsApp recalls and Google review routing, patient portal (English, Hindi, Marathi), staff attendance and payroll, and multi-branch permissions. Live demo: https://medbase.brandbase.in
-- [Foodbase Restaurant Management System](https://brandbase.in/foodbase): Software for independent restaurants, cafés, cloud kitchens, and bakeries. Includes online table bookings guests can modify from email, commission-free delivery and pickup orders with Razorpay or cash, live order tracking, kitchen display screen (KDS), dine-in POS billing, daily menu stock limits, promo codes, CSV sales reports, Telegram alerts, and multi-outlet control. Live demo: https://foodbase.brandbase.in
-- [Custom Business Systems](https://brandbase.in/custom-systems): Tailored software built from scratch around how a business works: management systems (operations, stock, orders, dispatch, staff), CRMs (leads, follow-ups, quotes, pipeline), customer and staff apps that open on any phone, and B2B software such as dealer, distributor and client portals with per-client pricing, orders and invoices. Roles and approvals, WhatsApp and email alerts, Razorpay or Paytm payments, dashboards and integrations. Example builds include a recruiting desk and an M&A deal tracker; we build whatever the business needs. Builds start at ₹15,000 with a fixed price agreed before work starts and no per-user fees.
+- [MedBase Clinic Management Software](https://brandbase.in/medbase): Built for general, skin, hair and dental clinics (solo and multi-branch). Live queue, doctor-availability booking, visit records with a 32-tooth dental chart, skin phase plans and hair session plans, billing with split UPI/cash/card payments, batch-and-expiry pharmacy stock, automated WhatsApp recalls and Google review routing, passwordless patient portal (English, Hindi, Marathi), staff attendance and payroll, and multi-branch permissions. Setup: ₹18,000 to ₹32,000, flat monthly hosting, no per-doctor fees. Build time: 14 to 28 days. Live demo: https://medbase.brandbase.in
+- [Foodbase Restaurant Management & POS Software](https://brandbase.in/foodbase): Built for independent restaurants, cafés, cloud kitchens, bakeries and multi-outlet groups. Live table bookings guests can modify or cancel from email, waiter-to-kitchen display screen (KDS) ordering, dine-in POS billing, daily stock limits that mark dishes sold out automatically, commission-free online delivery and pickup orders with radius check and Razorpay or cash payments, live order tracking, Telegram owner alerts, CSV sales reports, and multi-outlet control. Setup: ₹18,000 to ₹30,000, zero commission on online orders. Build time: 14 to 28 days. Live demo: https://foodbase.brandbase.in
+- [Custom Business Systems](https://brandbase.in/custom-systems): Tailored software built from a blank page to replace spreadsheets and WhatsApp groups: management systems (stock, orders, dispatch, staff, accounts), CRMs (leads, follow-ups, quotes, pipeline), customer and staff apps that work on any phone, and B2B dealer/client portals with per-client pricing, orders and invoices. Includes approvals, WhatsApp/email alerts, Razorpay or Paytm payments, dashboards and old-data migration. Example builds include a recruiting desk and an M&A deal tracker. Starts at ₹15,000 with a fixed price agreed before work starts, no per-user fees, and full client ownership of code and data.
 
-## Websites & Brand Growth
+## Websites
 
-- [Premium Static Websites](https://brandbase.in/website-solutions/premium-static-websites): Fast custom static websites on a monthly or annual plan with zero upfront fee, logo and brand guidelines, local SEO schema, contact forms, managed hosting, and ongoing edits. Launch in under 14 business days; 12-month discounted code buyout option available.
-- [Custom Web Design](https://brandbase.in/website-solutions/custom-web-design): Bespoke Next.js websites with built-in appointment booking, client or patient login portals, dynamic headless CMS editing, structured search schema, and CRM-ready lead forwarding. Build time: 14 to 28 days.
-- [eCommerce Development](https://brandbase.in/website-solutions/ecommerce-development): Custom online stores on Shopify, WooCommerce, or headless Next.js (Saleor or Medusa) for 10 to 10,000+ SKUs, with UPI/card checkout (Razorpay, Stripe, PayPal), live inventory sync, shipping labels, and Google Shopping SEO.
-- [Growth, social media management](https://brandbase.in/growth): Monthly social media management for clinics, restaurants, shops and founders across Instagram, Facebook, YouTube, LinkedIn and Google Business Profile. A separate plan per channel, scripts and shot lists, reel editing, post design, captions, publishing, comment and DM replies, enquiry hand-off and a month-end report. Formats are tested one change at a time, and nothing is published without the client's approval. Monthly retainer, scope and price agreed first; accounts and files stay with the client.
-- [Brand Management](https://brandbase.in/growth-solutions/brand-management): Monthly stewardship including Figma visual identity kits, short-form video reels edited from smartphone clips, pre-approved 90-day content calendars, in-app search SEO, DM and enquiry routing, LinkedIn founder voice, and a permanent Google Drive master asset vault.
+- [Premium Static Websites](https://brandbase.in/website-solutions/premium-static-websites): Fast custom-designed static websites on a monthly or annual plan with zero upfront cost, logo and brand guidelines, local SEO foundations, contact forms, managed hosting, SSL/DNS, and edits handled by text message. Launches in under 14 business days; 12-month discounted source-code buyout option available.
+- [Custom Web Design](https://brandbase.in/website-solutions/custom-web-design): Bespoke Next.js websites built around how your front desk works, with real-time booking (no double bookings), headless CMS editing, patient or client login portals, structured search schema, and CRM-ready lead capture. Build time: 14 to 28 days; full client ownership from day one.
+- [eCommerce Development](https://brandbase.in/website-solutions/ecommerce-development): Custom online stores on Shopify, WooCommerce or headless Next.js (Saleor or Medusa) for 10 to 10,000+ SKUs, with low-friction UPI/card/wallet checkout (Razorpay, Stripe, PayPal), PIN-code state autofill, real-time inventory sync across website, shop and Google Shopping, automated shipping labels, and reorder reminders. Build time: 4 to 8 weeks.
+
+## Growth & Brand
+
+- [Growth: Social Media Management](https://brandbase.in/growth): Monthly social media management across Instagram, Facebook, YouTube, LinkedIn and Google Business Profile. Separate plan per channel, scripts and shot lists, reel editing, post design, search-friendly captions, scheduling, comment and DM replies, enquiry hand-off, one-change-at-a-time format testing, and plain month-end reporting. Nothing goes live without client approval. Accounts and master files stay with the client.
+- [Brand Management](https://brandbase.in/growth-solutions/brand-management): Visual identity kit in Figma (palette, type, templates, story covers), short-form reels cut from smartphone clips, pre-approved 90-day content calendars, comment/DM care, founder LinkedIn voice, and permanent client Google Drive master asset vault.
 
 ## Portfolio & Studio
 
-- [Our Work](https://brandbase.in/our-work): 9 live client shopfronts across clinics, cafés, restaurants, hotels, schools, and fitness (Lumen Clinic, Baaroq, Caelum, SunBliss Hotel, Make My Day Café, Muscle Fitness Gym, St. Karen's School, SG International, EduRise), plus MedBase, Foodbase, and a custom system shown as an example.
-- [About BrandBase](https://brandbase.in/about): Studio story, house rules (no per-seat login fees, client owns code and data from day one, milestone delivery), and technology stack (PostgreSQL, Appwrite, Next.js, WhatsApp Business API, Razorpay, Paytm, Cal.com).
-- [Contact](https://brandbase.in/contact): Book a 15-to-30-minute call, send a scoping slip, or message on WhatsApp. Replies within 24 hours.
+- [Our Work](https://brandbase.in/our-work): Nine live client websites across clinics, cafés, restaurants, hotels, fitness and schools (Lumen Clinic, Baaroq, Caelum, SunBliss Hotel, Make My Day Café, Muscle Fitness Gym, St. Karen's School, SG International, EduRise), plus MedBase, Foodbase and a custom M&A deal tracker.
+- [About BrandBase](https://brandbase.in/about): Studio story, five house rules (software fits the business, no per-login fee, your code and data, faster than the register, milestone delivery), and technology stack (PostgreSQL, Appwrite, Next.js, WhatsApp Business API, Razorpay, Paytm, Cal.com).
+- [Contact](https://brandbase.in/contact): Tell us how your day runs. Book a 15-minute call, send a message, or message on WhatsApp. Replies within 24 hours.
 
 ## Legal & Policies
 
 - [Legal Notice](https://brandbase.in/legal-notice): Registered entity details (Sole Proprietorship, Mumbai, Maharashtra, India; GSTIN: 10DHEPB0541R1ZN).
-- [Privacy Policy](https://brandbase.in/privacy-policy): GDPR, CCPA, and India DPDP Act compliance details.
+- [Privacy Policy](https://brandbase.in/privacy-policy): GDPR, CCPA and India DPDP Act compliance details.
 - [Terms of Service](https://brandbase.in/terms): Payment milestones, code and domain ownership terms, and Mumbai jurisdiction.

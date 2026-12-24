@@ -198,7 +198,10 @@ export default function RestaurantPage() {
         title={restaurant.meta.title}
         description={restaurant.meta.description}
         crumbs={restaurant.hero.crumb}
-        imageUrl={restaurant.modules.screen.src}
+        imageUrl="/images/og/foodbase.png"
+        imageCaption="Foodbase restaurant software: table bookings, online orders, kitchen display and POS billing"
+        dateModified="2026-12-23"
+        speakableSelectors={['.fb-hero__title', '.fb-hero__intro', '.faq__a']}
         extra={systemSchema(restaurant)}
       />
       <FoodbaseDriver />

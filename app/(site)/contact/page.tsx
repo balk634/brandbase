@@ -10,6 +10,12 @@ export const metadata: Metadata = buildSiteMetadata({
   title: contactPage.meta.title,
   description: contactPage.meta.description,
   path: '/contact',
+  image: {
+    url: '/images/og/contact.png',
+    width: 1200,
+    height: 630,
+    alt: 'Contact BrandBase: tell us how your day runs and book a 15-minute call',
+  },
   keywords: [
     'contact brandbase',
     'book a scoping call brandbase',
@@ -28,6 +34,10 @@ export default function ContactPage() {
         description={contactPage.meta.description}
         pageType="ContactPage"
         crumbs={contactPage.hero.crumb}
+        imageUrl="/images/og/contact.png"
+        imageCaption="Contact BrandBase: book a 15-minute call or send a scoping message"
+        dateModified="2026-12-23"
+        speakableSelectors={['.h-hero', '.lead']}
       />
       <StudioDriver />
     </>

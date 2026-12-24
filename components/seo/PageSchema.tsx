@@ -12,6 +12,10 @@ type PageSchemaProps = {
   pageType?: "WebPage" | "AboutPage" | "ContactPage" | "CollectionPage";
   crumbs?: CrumbItem[];
   imageUrl?: string;
+  imageWidth?: number;
+  imageHeight?: number;
+  imageCaption?: string;
+  dateModified?: string;
   speakableSelectors?: string[];
   extra?: Record<string, unknown>[];
 };
@@ -63,7 +67,11 @@ export function PageSchema({
   pageType = "WebPage",
   crumbs,
   imageUrl = "/images/og/home.png",
-  speakableSelectors = [".hero__title", ".hero__intro", ".ph__title", ".ph__intro", ".faq__a"],
+  imageWidth = 1200,
+  imageHeight = 630,
+  imageCaption,
+  dateModified,
+  speakableSelectors = [".h-hero", ".lead", ".faq__a"],
   extra = [],
 }: PageSchemaProps) {
   const baseUrl = site.url.replace(/\/+$/, "");
@@ -81,16 +89,25 @@ export function PageSchema({
     name: title,
     description,
     inLanguage: "en-IN",
+    ...(dateModified ? { dateModified } : {}),
     isPartOf: { "@id": `${baseUrl}/#website` },
     about: { "@id": `${baseUrl}/#organization` },
+    publisher: { "@id": `${baseUrl}/#organization` },
     primaryImageOfPage: {
       "@type": "ImageObject",
       url: resolvedImage,
+      width: imageWidth,
+      height: imageHeight,
+      ...(imageCaption ? { caption: imageCaption } : {}),
     },
-    speakable: {
-      "@type": "SpeakableSpecification",
-      cssSelector: speakableSelectors,
-    },
+    ...(speakableSelectors.length > 0
+      ? {
+          speakable: {
+            "@type": "SpeakableSpecification",
+            cssSelector: speakableSelectors,
+          },
+        }
+      : {}),
   };
 
   if (breadcrumbNode) {

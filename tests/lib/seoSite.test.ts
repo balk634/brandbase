@@ -77,6 +77,7 @@ test("resolveRouteMarkdown - returns page-specific markdown for every indexable 
     "/",
     "/medbase",
     "/foodbase",
+    "/custom-systems",
     "/website-solutions/premium-static-websites",
     "/website-solutions/custom-web-design",
     "/website-solutions/ecommerce-development",
@@ -92,7 +93,24 @@ test("resolveRouteMarkdown - returns page-specific markdown for every indexable 
     assert.strictEqual(res.found, true, `${route} should be found`);
     assert.strictEqual(res.noIndex, false, `${route} should be indexable`);
     assert.ok(res.markdown.length > 200, `${route} markdown should be substantial`);
+    assert.ok(
+      !res.markdown.includes("booking.brandbase.in"),
+      `${route} markdown must not cite unlinked booking subdomain`
+    );
   }
+
+  const medbaseMd = resolveRouteMarkdown("/medbase").markdown;
+  assert.ok(medbaseMd.includes("₹18,000 to ₹32,000"), "/medbase markdown should include setup price range");
+  assert.ok(medbaseMd.includes("English, Hindi, Marathi"), "/medbase markdown should list patient portal languages");
+
+  const foodbaseMd = resolveRouteMarkdown("/foodbase").markdown;
+  assert.ok(foodbaseMd.includes("₹18,000 to ₹30,000"), "/foodbase markdown should include setup price range");
+  assert.ok(foodbaseMd.includes("Telegram"), "/foodbase markdown should mention Telegram alerts");
+
+  const customMd = resolveRouteMarkdown("/custom-systems").markdown;
+  assert.ok(customMd.includes("From ₹15,000"), "/custom-systems markdown should include starting price");
+  assert.ok(customMd.includes("A recruiting desk"), "/custom-systems markdown should include recruiting desk example");
+  assert.ok(customMd.includes("A deal tracker"), "/custom-systems markdown should include deal tracker example");
 
   const pricing = resolveRouteMarkdown("/pricing");
   assert.strictEqual(pricing.found, true);
@@ -131,16 +149,57 @@ test("AI discovery files exist and exclude retired URLs", () => {
   }
 });
 
-test("robots.txt disallows pricing/calc and omits non-standard directives", async () => {
+test("robots.txt separates AI search vs training bots and disallows pricing/calc", async () => {
   const res = getRobotsTxt();
   const body = await res.text();
 
   assert.strictEqual(res.status, 200);
   assert.ok(body.includes(`Sitemap: ${site.url}/sitemap.xml`));
-  assert.ok(body.includes("User-agent: CCBot\nDisallow: /"));
+  for (const allowedBot of ["Googlebot", "Bingbot", "OAI-SearchBot", "Claude-SearchBot", "PerplexityBot"]) {
+    assert.ok(
+      body.includes(`User-agent: ${allowedBot}\nAllow: /\nDisallow: /private/\nDisallow: /admin/\nDisallow: /pricing\nDisallow: /pricing.md\nDisallow: /calc`),
+      `Must allow ${allowedBot} while repeating disallowed paths`
+    );
+  }
+  for (const blockedBot of ["CCBot", "GPTBot", "ClaudeBot", "Google-Extended", "Applebot-Extended", "Bytespider"]) {
+    assert.ok(body.includes(`User-agent: ${blockedBot}\nDisallow: /`), `Must disallow training bot ${blockedBot}`);
+  }
   assert.ok(body.includes("Disallow: /pricing"), "Must disallow /pricing in robots.txt");
   assert.ok(body.includes("Disallow: /calc"), "Must disallow /calc in robots.txt");
   assert.ok(!body.includes("Content-Signal:"), "Must not emit unknown Content-Signal directive in robots.txt");
+});
+
+test("buildSiteMetadata - homepage exposes consistent text/markdown alternate", () => {
+  const meta = buildSiteMetadata({
+    title: site.title,
+    description: site.description,
+    path: "/",
+  });
+  assert.strictEqual(
+    (meta.alternates?.types as Record<string, string>)?.["text/markdown"],
+    `${site.url}/api/agent-markdown?path=%2F`
+  );
+});
+
+test("dedicated OG images exist for all indexable primary pages", () => {
+  const expected = [
+    "home.png",
+    "medbase.png",
+    "foodbase.png",
+    "custom-systems.png",
+    "static-websites.png",
+    "custom-web-design.png",
+    "ecommerce.png",
+    "growth.png",
+    "brand-management.png",
+    "our-work.png",
+    "about.png",
+    "contact.png",
+  ];
+  for (const file of expected) {
+    const filePath = path.join(process.cwd(), "public", "images", "og", file);
+    assert.ok(fs.existsSync(filePath), `Missing OG image: ${file}`);
+  }
 });
 
 test("prefersMarkdown - negotiates strictly when markdown outranks HTML", () => {

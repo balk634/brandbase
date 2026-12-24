@@ -181,7 +181,10 @@ export default function MedbasePage() {
         title={clinic.meta.title}
         description={clinic.meta.description}
         crumbs={clinic.hero.crumb}
-        imageUrl={clinic.modules.screen.src}
+        imageUrl="/images/og/medbase.png"
+        imageCaption="MedBase clinic management software: the front desk, without the register"
+        dateModified="2026-12-23"
+        speakableSelectors={['.mb-hero__title', '.mb-hero__intro', '.faq__a']}
         extra={systemSchema(clinic)}
       />
       <MedbaseDriver />

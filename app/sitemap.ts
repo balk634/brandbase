@@ -22,8 +22,9 @@ type SitemapEntryConfig = {
   images?: string[];
 };
 
-const SITE_LAST_MOD = "2026-12-20";
-const GROWTH_LAST_MOD = "2026-12-22";
+// Grounded in actual content modification dates across routes.
+const REVAMP_LAST_MOD = "2026-12-23";
+const CUSTOM_LAST_MOD = "2026-12-24";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = site.url.replace(/\/+$/, "");
@@ -37,7 +38,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       path: "/",
       priority: 1,
       changeFrequency: "weekly",
-      lastModified: SITE_LAST_MOD,
+      lastModified: REVAMP_LAST_MOD,
       images: [
         "/images/og/home.png",
         clinic.modules.screen.src,
@@ -49,69 +50,82 @@ export default function sitemap(): MetadataRoute.Sitemap {
       path: clinic.path,
       priority: 0.9,
       changeFrequency: "weekly",
-      lastModified: SITE_LAST_MOD,
-      images: clinic.demo?.screens.map((s) => s.src) ?? [clinic.modules.screen.src],
+      lastModified: REVAMP_LAST_MOD,
+      images: [
+        "/images/og/medbase.png",
+        ...(clinic.demo?.screens.map((s) => s.src) ?? [clinic.modules.screen.src]),
+      ],
     },
     {
       path: restaurant.path,
       priority: 0.9,
       changeFrequency: "weekly",
-      lastModified: SITE_LAST_MOD,
-      images:
-        restaurant.demo?.screens.map((s) => s.src) ?? [
+      lastModified: REVAMP_LAST_MOD,
+      images: [
+        "/images/og/foodbase.png",
+        ...(restaurant.demo?.screens.map((s) => s.src) ?? [
           restaurant.modules.screen.src,
-        ],
+        ]),
+      ],
     },
     {
       path: customSystems.path,
       priority: 0.9,
       changeFrequency: "weekly",
-      lastModified: SITE_LAST_MOD,
-      images: customSystems.demo?.screens.map((s) => s.src) ?? [
-        customSystems.modules.screen.src,
+      lastModified: CUSTOM_LAST_MOD,
+      images: [
+        "/images/og/custom-systems.png",
+        ...(customSystems.demo?.screens.map((s) => s.src) ?? [
+          customSystems.modules.screen.src,
+        ]),
       ],
     },
     {
       path: staticSites.path,
       priority: 0.9,
       changeFrequency: "weekly",
-      lastModified: SITE_LAST_MOD,
-      images: [staticSites.modules.screen.src],
+      lastModified: REVAMP_LAST_MOD,
+      images: ["/images/og/static-websites.png", staticSites.modules.screen.src],
     },
     {
       path: customWeb.path,
       priority: 0.9,
       changeFrequency: "weekly",
-      lastModified: SITE_LAST_MOD,
-      images: [customWeb.modules.screen.src],
+      lastModified: REVAMP_LAST_MOD,
+      images: ["/images/og/custom-web-design.png", customWeb.modules.screen.src],
     },
     {
       path: ecommerce.path,
       priority: 0.9,
       changeFrequency: "weekly",
-      lastModified: SITE_LAST_MOD,
-      images: [ecommerce.modules.screen.src],
-    },
-    {
-      path: brand.path,
-      priority: 0.9,
-      changeFrequency: "weekly",
-      lastModified: SITE_LAST_MOD,
-      images: [brand.modules.screen.src],
+      lastModified: REVAMP_LAST_MOD,
+      images: ["/images/og/ecommerce.png", ecommerce.modules.screen.src],
     },
     {
       path: growth.path,
       priority: 0.9,
       changeFrequency: "weekly",
-      lastModified: GROWTH_LAST_MOD,
-      images: ["/images/og/growth.png"],
+      lastModified: REVAMP_LAST_MOD,
+      images: [
+        "/images/og/growth.png",
+        "/images/growth/dental.png",
+        "/images/growth/bakery.png",
+      ],
+    },
+    {
+      path: brand.path,
+      priority: 0.9,
+      changeFrequency: "weekly",
+      lastModified: REVAMP_LAST_MOD,
+      images: ["/images/og/brand-management.png", brand.modules.screen.src],
     },
     {
       path: "/our-work",
       priority: 0.9,
       changeFrequency: "weekly",
-      lastModified: SITE_LAST_MOD,
+      lastModified: REVAMP_LAST_MOD,
       images: [
+        "/images/og/our-work.png",
         ...work.map((w) => w.image),
         "/images/products/custom/deal.png",
         "/images/products/custom/conversation.png",
@@ -122,31 +136,33 @@ export default function sitemap(): MetadataRoute.Sitemap {
       path: "/about",
       priority: 0.8,
       changeFrequency: "monthly",
-      lastModified: SITE_LAST_MOD,
+      lastModified: REVAMP_LAST_MOD,
+      images: ["/images/og/about.png"],
     },
     {
       path: "/contact",
       priority: 0.8,
       changeFrequency: "monthly",
-      lastModified: SITE_LAST_MOD,
+      lastModified: REVAMP_LAST_MOD,
+      images: ["/images/og/contact.png"],
     },
     {
       path: "/legal-notice",
       priority: 0.4,
       changeFrequency: "yearly",
-      lastModified: SITE_LAST_MOD,
+      lastModified: REVAMP_LAST_MOD,
     },
     {
       path: "/privacy-policy",
       priority: 0.4,
       changeFrequency: "yearly",
-      lastModified: SITE_LAST_MOD,
+      lastModified: REVAMP_LAST_MOD,
     },
     {
       path: "/terms",
       priority: 0.4,
       changeFrequency: "yearly",
-      lastModified: SITE_LAST_MOD,
+      lastModified: REVAMP_LAST_MOD,
     },
   ];
 

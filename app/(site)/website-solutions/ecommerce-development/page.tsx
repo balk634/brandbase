@@ -128,7 +128,10 @@ export default function EcommercePage() {
         title={ecommerce.meta.title}
         description={ecommerce.meta.description}
         crumbs={ecommerce.hero.crumb}
-        imageUrl={ecommerce.modules.screen.src}
+        imageUrl="/images/og/ecommerce.png"
+        imageCaption="BrandBase eCommerce development: Shopify, WooCommerce and headless Next.js stores"
+        dateModified="2026-12-23"
+        speakableSelectors={['.h-hero', '.st-hero__intro', '.faq__a']}
         extra={systemSchema(ecommerce)}
       />
       <StoreDriver />

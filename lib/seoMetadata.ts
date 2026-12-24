@@ -120,10 +120,7 @@ export function buildSiteMetadata({
   const canonicalUrl = toAbsoluteUrl(canonicalPath, site.url);
   const shouldNoIndex = noIndex || nonIndexablePathSet.has(canonicalPath);
   const ogImageUrl = toAbsoluteUrl(image.url, site.url);
-  const markdownUrl =
-    canonicalPath === "/"
-      ? `${site.url}/llms.txt`
-      : `${site.url}/api/agent-markdown?path=${encodeURIComponent(canonicalPath)}`;
+  const markdownUrl = `${site.url}/api/agent-markdown?path=${encodeURIComponent(canonicalPath)}`;
 
   const mergedKeywords = keywords?.length
     ? Array.from(new Set(keywords.map((k) => k.trim()).filter(Boolean)))

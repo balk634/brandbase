@@ -1,7 +1,10 @@
 import type { SystemPage as Data } from '@/data/pages';
+import { custom } from '@/data/custom';
+import { foodbase } from '@/data/foodbase';
+import { medbase } from '@/data/medbase';
 import { site } from '@/data/site';
 
-/** Structured data for a system page: the service, the product with its price range (MedBase, Foodbase, custom) and the FAQ. */
+/** Structured data for a system or service page: the Service, the SoftwareApplication (for products), and matching FAQPage. */
 export function systemSchema(data: Data): Record<string, unknown>[] {
   const baseUrl = site.url.replace(/\/+$/, '');
   const pageUrl = `${baseUrl}${data.path}`;
@@ -36,9 +39,11 @@ export function systemSchema(data: Data): Record<string, unknown>[] {
     '@type': 'Service',
     '@id': `${pageUrl}#service`,
     name: data.hero.where,
+    serviceType: data.hero.where,
     description: data.meta.description,
     url: pageUrl,
     provider: { '@id': `${baseUrl}/#organization` },
+    termsOfService: `${baseUrl}/terms`,
     areaServed: [{ '@type': 'Country', name: 'India' }, 'Worldwide'],
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
@@ -47,12 +52,61 @@ export function systemSchema(data: Data): Record<string, unknown>[] {
     },
   };
 
-  // Products with their own name, demo and price range. Prices match the pricing page.
-  const products: Record<string, { name: string; sub: string; os: string; demo?: string; audience: string; min: number; max?: number }> = {
-    '/medbase': { name: 'MedBase', sub: 'Clinic Management Software', os: 'Web, Android, iOS', demo: 'https://medbase.brandbase.in', audience: 'General, skin, hair and dental clinics', min: 18000, max: 32000 },
-    '/foodbase': { name: 'Foodbase', sub: 'Restaurant Management & POS Software', os: 'Web', demo: 'https://foodbase.brandbase.in', audience: 'Restaurants, cafés, cloud kitchens and bakeries', min: 18000, max: 30000 },
-    '/custom-systems': { name: 'BrandBase custom systems', sub: 'Custom Business Software, CRM and B2B Portals', os: 'Web', audience: 'Businesses that need software built around their own workflow', min: 15000 },
+  // Products with their own name, demo and price range. Prices match data/medbase.ts, data/foodbase.ts, data/custom.ts & /pricing.
+  const products: Record<
+    string,
+    {
+      name: string;
+      sub: string;
+      os: string;
+      demo?: string;
+      audience: string;
+      min: number;
+      max?: number;
+      priceNote: string;
+      languages?: string[];
+      extraFeatures?: string[];
+    }
+  > = {
+    '/medbase': {
+      name: 'MedBase',
+      sub: 'Clinic Management Software',
+      os: 'Web, Android, iOS',
+      demo: 'https://medbase.brandbase.in',
+      audience: medbase.kinds.items.map((k) => `${k.name} clinics`).join(', '),
+      min: 18000,
+      max: 32000,
+      priceNote: '₹18,000 to ₹32,000 setup fee, then flat monthly hosting and WhatsApp messages. No per-doctor fees.',
+      languages: ['en-IN', 'hi-IN', 'mr-IN'],
+      extraFeatures: medbase.kinds.items.map((k) => `${k.name}: ${k.line}`),
+    },
+    '/foodbase': {
+      name: 'Foodbase',
+      sub: 'Restaurant Management & POS Software',
+      os: 'Web',
+      demo: 'https://foodbase.brandbase.in',
+      audience: 'Independent restaurants, cafés, cloud kitchens, bakeries and multi-outlet groups',
+      min: 18000,
+      max: 30000,
+      priceNote: '₹18,000 to ₹30,000 setup fee. Zero commission on online orders.',
+      languages: ['en-IN'],
+      extraFeatures: foodbase.delivery.facts.map((f) => `${f.name}: ${f.line}`),
+    },
+    '/custom-systems': {
+      name: 'BrandBase custom systems',
+      sub: 'Custom Business Software, CRM and B2B Portals',
+      os: 'Web',
+      audience: 'Businesses replacing spreadsheets and WhatsApp groups with tailored software',
+      min: 15000,
+      priceNote: 'From ₹15,000 with a fixed price agreed before work starts. No per-user fees.',
+      languages: ['en-IN'],
+      extraFeatures: [
+        ...custom.build.kinds.map((k) => `${k.name}: ${k.line}`),
+        ...custom.examples.items.map((x) => `Example build (${x.name}): ${x.line}`),
+      ],
+    },
   };
+
   const product = products[data.path];
   const screenshots = (data.demo?.screens.filter((x) => !x.placeholder) ?? [data.modules.screen]).map((x) => ({
     '@type': 'ImageObject',
@@ -75,8 +129,11 @@ export function systemSchema(data: Data): Record<string, unknown>[] {
         mainEntityOfPage: pageUrl,
         ...(product.demo ? { sameAs: product.demo } : {}),
         description: data.meta.description,
-        inLanguage: 'en-IN',
-        featureList: data.modules.items.map((m) => `${m.name}: ${m.line}`),
+        inLanguage: product.languages ?? 'en-IN',
+        featureList: [
+          ...data.modules.items.map((m) => `${m.name}: ${m.line}`),
+          ...(product.extraFeatures ?? []),
+        ],
         screenshot: screenshots,
         image: screenshots[0]?.url,
         audience: { '@type': 'BusinessAudience', audienceType: product.audience },
@@ -88,6 +145,7 @@ export function systemSchema(data: Data): Record<string, unknown>[] {
           url: `${baseUrl}/contact`,
           priceCurrency: 'INR',
           price: String(product.min),
+          description: product.priceNote,
           availability: 'https://schema.org/InStock',
           seller: { '@id': `${baseUrl}/#organization` },
           priceSpecification: {

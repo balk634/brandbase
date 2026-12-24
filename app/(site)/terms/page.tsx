@@ -150,6 +150,8 @@ export default function TermsPage() {
         title={m.title}
         description={m.description}
         crumbs={m.hero.crumb}
+        dateModified="2026-12-23"
+        speakableSelectors={['.h-hero', '.lead']}
       />
     </LegalPage>
   );

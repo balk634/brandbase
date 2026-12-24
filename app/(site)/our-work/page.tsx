@@ -16,6 +16,12 @@ export const metadata: Metadata = buildSiteMetadata({
   title: workPage.meta.title,
   description: workPage.meta.description,
   path: '/our-work',
+  image: {
+    url: '/images/og/our-work.png',
+    width: 1200,
+    height: 630,
+    alt: 'BrandBase portfolio: nine live client websites, MedBase, Foodbase and custom systems',
+  },
   keywords: [
     'brandbase portfolio',
     'clinic website examples india',
@@ -114,6 +120,10 @@ export default function WorkPage() {
         description={workPage.meta.description}
         pageType="CollectionPage"
         crumbs={workPage.hero.crumb}
+        imageUrl="/images/og/our-work.png"
+        imageCaption="BrandBase portfolio: nine live client websites and business systems"
+        dateModified="2026-12-23"
+        speakableSelectors={['.h-hero', '.lead']}
         extra={[portfolioListNode, customSystemNode]}
       />
       <StudioDriver />

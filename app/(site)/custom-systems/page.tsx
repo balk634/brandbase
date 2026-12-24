@@ -128,7 +128,10 @@ export default function CustomSystemsPage() {
         title={customSystems.meta.title}
         description={customSystems.meta.description}
         crumbs={customSystems.hero.crumb}
-        imageUrl={customSystems.modules.screen.src}
+        imageUrl="/images/og/custom-systems.png"
+        imageCaption="BrandBase custom systems: management systems, CRMs, apps and B2B software"
+        dateModified="2026-12-24"
+        speakableSelectors={['.cs-hero__title', '.cs-hero__intro', '.faq__a']}
         extra={systemSchema(customSystems)}
       />
       <CustomDriver />

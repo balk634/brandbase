@@ -44,7 +44,7 @@ const cards = [
   {
     slug: 'foodbase', bg: '#b91c1c', fg: CREAM, logo: [CREAM, CREAM],
     kicker: 'Foodbase, for restaurants and cafés',
-    title: 'The kitchen, without the paper slips.',
+    title: 'Take the order once.',
     things: [['foodbase/dan-dan-noodles.webp', 700, 74, 640]],
   },
   {
@@ -86,6 +86,27 @@ const cards = [
       ['growth/dental.png', 908, 44, 330, 'rotate: 5deg; border-radius: 14px'],
       ['growth/bakery.png', 700, 170, 360, 'rotate: -4deg; border-radius: 14px; box-shadow: 0 30px 60px -30px rgb(14 15 43 / 0.5)'],
     ],
+  },
+  {
+    slug: 'our-work', bg: '#f3f4f8', fg: INK, logo: [BLUE, INK],
+    kicker: 'Our work, live websites and systems',
+    title: 'Nine sites, all live. Open any of them.',
+    things: [
+      ['work/phone/baaroq.webp', 920, 40, 220, 'rotate: 4deg; border-radius: 18px; box-shadow: 0 28px 56px -24px rgb(14 15 43 / 0.45)'],
+      ['work/phone/lumen.webp', 748, 86, 232, 'rotate: -4deg; border-radius: 18px; box-shadow: 0 28px 56px -24px rgb(14 15 43 / 0.45)'],
+    ],
+  },
+  {
+    slug: 'about', bg: '#f3f4f8', fg: INK, logo: [BLUE, INK],
+    kicker: 'About BrandBase, Mumbai',
+    title: 'We build for the busiest person in the room.',
+    things: [['objects/tape.webp', 690, 86, 540]],
+  },
+  {
+    slug: 'contact', bg: '#f3f4f8', fg: INK, logo: [BLUE, INK],
+    kicker: 'Contact BrandBase, reply within 24 hours',
+    title: 'Tell us how your day runs.',
+    things: [['objects/keys.webp', 700, 96, 520]],
   },
 ];
 

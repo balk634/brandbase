@@ -125,7 +125,10 @@ export default function StaticWebsitesPage() {
         title={staticSites.meta.title}
         description={staticSites.meta.description}
         crumbs={staticSites.hero.crumb}
-        imageUrl={staticSites.modules.screen.src}
+        imageUrl="/images/og/static-websites.png"
+        imageCaption="BrandBase premium static websites: fast websites on monthly or annual plans"
+        dateModified="2026-12-23"
+        speakableSelectors={['.h-hero', '.ps-hero__intro', '.faq__a']}
         extra={systemSchema(staticSites)}
       />
       <StaticDriver />

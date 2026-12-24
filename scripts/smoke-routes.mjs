@@ -55,6 +55,7 @@ try {
   });
   await assertResponse("/medbase", 200, "MedBase");
   await assertResponse("/foodbase", 200, "Foodbase");
+  await assertResponse("/custom-systems", 200, "recruiting desk");
   await assertResponse("/growth", 200, "Every channel gets its own plan.");
   await assertResponse("/our-work", 200, "Lumen Clinic");
   await assertResponse("/about", 200, "BrandBase");
@@ -71,7 +72,13 @@ try {
   await assertResponse("/llms.txt", 200, "medbase.brandbase.in", {
     requiredHeader: { "x-robots-tag": "noindex" },
   });
+  await assertResponse("/llms-full.txt", 200, "A recruiting desk", {
+    requiredHeader: { "x-robots-tag": "noindex" },
+  });
   await assertResponse("/api/agent-markdown?path=%2Fmedbase", 200, "medbase.brandbase.in", {
+    requiredHeader: { "content-type": "text/markdown", "x-robots-tag": "noindex, nofollow" },
+  });
+  await assertResponse("/api/agent-markdown?path=%2Fcustom-systems", 200, "A deal tracker", {
     requiredHeader: { "content-type": "text/markdown", "x-robots-tag": "noindex, nofollow" },
   });
   await assertResponse("/sitemap.xml", 200, "https://brandbase.in/medbase");

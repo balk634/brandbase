@@ -82,7 +82,7 @@ export const clinic: SystemPage = {
   meta: {
     title: 'MedBase clinic management software for India | BrandBase',
     description:
-      'MedBase runs a general, dental or skin clinic: live queue, consultations with tooth charts, invoices, medicine stock, WhatsApp recalls and a patient portal.',
+      'MedBase runs general, skin, hair and dental clinics: live queue, tooth charts, billing, medicine stock, WhatsApp recalls and a patient portal.',
   },
   hero: {
     where: 'Clinic system',
@@ -1167,7 +1167,7 @@ export const contactPage = {
   meta: {
     title: 'Contact BrandBase: book a call or send a message',
     description:
-      'Tell BrandBase how your counter runs today. Book a 30 minute call, send a message, or WhatsApp us. Based in Mumbai. We reply within 24 hours.',
+      'Tell BrandBase how your day runs today. Book a 15-minute call, send a message, or WhatsApp us. Based in Mumbai. We reply within 24 hours.',
   },
   hero: {
     where: 'Contact',

@@ -10,16 +10,48 @@ const DISALLOWED_PATHS = [
   "/calc",
 ];
 
+// Explicit allowlist for search, citation, and live user-fetch bots.
+// Each named group repeats DISALLOWED_PATHS because specific user-agent rules override "*".
+const ALLOWED_SEARCH_BOTS = [
+  "Googlebot",
+  "Bingbot",
+  "Applebot",
+  "OAI-SearchBot",
+  "ChatGPT-User",
+  "Claude-SearchBot",
+  "Claude-User",
+  "PerplexityBot",
+  "Perplexity-User",
+];
+
+// Aligned with Content-Signal: ai-train=no, search=yes, ai-input=yes.
+// Blocking Google-Extended, GPTBot, and ClaudeBot only opts out of model training;
+// it does NOT affect Google Search, AI Overviews, ChatGPT Search, or Claude Search.
+const BLOCKED_TRAINING_BOTS = [
+  "CCBot",
+  "GPTBot",
+  "ClaudeBot",
+  "Google-Extended",
+  "Applebot-Extended",
+  "Bytespider",
+];
+
 export function GET() {
   const baseUrl = site.url.replace(/\/+$/, "");
 
-  const blocks = [
+  const allowBlock = (agent: string) =>
     [
-      "User-agent: *",
+      `User-agent: ${agent}`,
       "Allow: /",
       ...DISALLOWED_PATHS.map((p) => `Disallow: ${p}`),
-    ].join("\n"),
-    ["User-agent: CCBot", "Disallow: /"].join("\n"),
+    ].join("\n");
+
+  const blockAll = (agent: string) => [`User-agent: ${agent}`, "Disallow: /"].join("\n");
+
+  const blocks = [
+    allowBlock("*"),
+    ...ALLOWED_SEARCH_BOTS.map(allowBlock),
+    ...BLOCKED_TRAINING_BOTS.map(blockAll),
   ];
 
   const body =

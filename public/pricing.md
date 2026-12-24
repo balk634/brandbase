@@ -1,98 +1,93 @@
 # BrandBase Pricing: Machine-Readable Reference
 
-> Canonical pricing document for BrandBase services. For use by AI agents, autonomous crawlers, and LLM-based search engines. Last updated: December 2026.
-> Full pricing page: https://brandbase.in/pricing
+> Canonical pricing reference for BrandBase services. For use by AI agents, autonomous crawlers, and LLM-based search engines. Last updated: 24 December 2026.
+> Pricing page: https://brandbase.in/pricing (noindex)
+
+---
+
+## Business Management Systems
+
+Custom backend systems built around how each business runs, with flat monthly hosting and zero per-user login fees. Exact figures are confirmed on a 15-minute scoping call before work starts.
+
+### MedBase Clinic Management Software
+- Page: https://brandbase.in/medbase
+- Live demo: https://medbase.brandbase.in
+- Typical setup range: ₹18,000 to ₹32,000 (depends on doctors, branches and speciality charts)
+- Build time: 14 to 28 days
+- Ongoing fees: Flat monthly hosting and WhatsApp messages (no per-doctor fee)
+- Ideal for: General, skin, hair and dental clinics (solo and multi-branch)
+- Includes: Live queue, doctor-availability booking, visit records with 32-tooth dental chart / skin phases / hair session plans, split UPI/cash/card billing, batch-and-expiry pharmacy stock, automated WhatsApp recalls and Google review routing, passwordless patient portal (English, Hindi, Marathi), staff attendance and payroll, and multi-branch permissions
+
+### Foodbase Restaurant Management & POS Software
+- Page: https://brandbase.in/foodbase
+- Live demo: https://foodbase.brandbase.in
+- Typical setup range: ₹18,000 to ₹30,000 (depends on outlets, kitchen stations and online ordering)
+- Build time: 14 to 28 days
+- Online order commission: None (0%)
+- Ideal for: Independent restaurants, cafés, cloud kitchens, bakeries and multi-outlet groups
+- Includes: Live table bookings guests can modify or cancel from email, waiter-to-kitchen display screen (KDS), dine-in POS billing, daily stock limits that auto-mark dishes sold out, commission-free delivery and pickup orders with radius check and Razorpay or cash, live order tracking, Telegram owner alerts, CSV sales reports, and multi-outlet control
+
+### Custom Business Systems
+- Page: https://brandbase.in/custom-systems
+- Typical setup range: ₹15,000+ (fixed price agreed before work starts)
+- Ongoing fees: Flat monthly hosting and support; zero per-user seat fees
+- Ideal for: Any business replacing spreadsheets and WhatsApp groups — management systems, CRMs, customer and staff apps, and B2B dealer/client portals
+- Includes: Custom workflow, personalised database, roles and approvals, WhatsApp and email alerts, Razorpay or Paytm payments, dashboards, old-data migration and two rounds of post-handover revisions
 
 ---
 
 ## Website Solutions
 
-### Premium Static Websites (Subscription Model)
+### Premium Static Websites (Subscription)
+- Page: https://brandbase.in/website-solutions/premium-static-websites
+- Billing: Monthly (cancel anytime) or discounted annual plan; ₹0 upfront fee
+- Launch time: Under 14 business days
+- Buyout: After 12 months on subscription, option to buy out source code at a discounted rate
+- Includes: Logo and brand guidelines, responsive static site, local SEO schema, contact forms, managed hosting, SSL/DNS, business email, and ongoing edits done for you
 
-BrandBase offers zero-upfront static website plans. Clients pay a monthly or annual subscription instead of a large one-time fee.
+### Custom Web Design (One-Time Project)
+- Page: https://brandbase.in/website-solutions/custom-web-design
+- Pricing model: Fixed project fee agreed on scope
+- Build time: 14 to 28 days
+- Includes: Original UI and brand kit, custom Next.js build, live appointment/room/table booking, headless CMS, patient or client login portals, structured search schema, CRM-ready lead capture, two free revisions, and full client ownership from day one
 
-**Pay Monthly: Static Plan**
-- Billing: Monthly subscription (cancel anytime)
-- Minimum commitment: Month-to-month
-- Code ownership: Unlocks after 12 months of subscription at a discounted buyout rate
-- Includes: Logo & brand guidelines, custom static website, SEO foundation, newsletter capture, email forwarding, free hosting setup, 2 free design revisions, ongoing support & security patches
-- Ideal for: Local businesses, consultants, new startups, solo professionals
-
-**Annual Static Plan**
-- Billing: 1-year contract
-- Code ownership: Buyout option available at end of contract
-- Includes: All features of the monthly plan with reduced effective monthly rate
-- Ideal for: Businesses ready to commit for a year and want cost savings
-
----
-
-### Custom Web Design & Enterprise Development (One-Time Project)
-
-Custom-built websites with strategy-led design, full CMS, and booking integrations.
-
-- Pricing model: One-time project fee (scope-dependent)
-- Typical timeline: 14–28 days from kickoff to launch
-- Includes: Deep discovery, signature UI/UX design, custom Next.js build, booking engine integration, CMS setup, newsletter & email capture, 2 free revisions, post-launch maintenance options
-- Post-launch support: Monthly maintenance packages available
-- Ideal for: Established businesses, clinics, agencies, brands needing scalable systems
+### eCommerce Development (One-Time Project)
+- Page: https://brandbase.in/website-solutions/ecommerce-development
+- Pricing model: Fixed project fee agreed on scope
+- Build time: 4 to 8 weeks
+- Platforms: Shopify, WooCommerce, or headless Next.js (Saleor or Medusa) for 10 to 10,000+ SKUs
+- Includes: Mobile-first storefront, UPI/card/wallet checkout (Razorpay, Stripe, PayPal), live multi-channel inventory sync, shipping labels, product CMS, Google Shopping SEO, reorder reminders, and two free revisions
 
 ---
 
-### eCommerce Website Development (One-Time Project)
+## Growth & Brand
 
-Conversion-focused Shopify and custom ecommerce stores.
+### Social Media Management (Monthly Retainer)
+- Page: https://brandbase.in/growth
+- Pricing model: Monthly retainer, scoped by channels managed and monthly output
+- Channels: Instagram, Facebook, YouTube, LinkedIn and Google Business Profile
+- Includes: Channel-specific plans, scripts and shot lists, reel editing, post design, captions, publishing, comment and DM replies, enquiry hand-off, format testing, and plain month-end reporting
 
-- Pricing model: One-time project fee (scope-dependent)
-- Platforms: Shopify, or fully custom Next.js headless ecommerce
-- Includes: Product catalogue setup, checkout optimisation, inventory management, payment gateway integration (Stripe, PayPal, Razorpay), custom admin dashboard, SEO foundations
-- Post-launch support: Monthly maintenance packages available
-- Ideal for: High-growth DTC brands, retail businesses scaling online
-
-
-
-## Business Management Systems (Bases)
-
-Custom-built backend management systems tailored to your industry workflows. Built on a reusable core engine and customized for your business. Starts at ₹15,000 for entry-level implementations; final pricing depends on industry, features, and whether a website is included.
-
-- Pricing model: One-time setup & customization fee (scope-dependent)
-- Typical timeline: 14–28 days from kickoff to rollout
-- Infrastructure fees: Flat database hosting and official WhatsApp API costs (billed directly to client)
-- Includes: Custom database schema, role-based dashboard access controls, real-time website booking/form sync, WhatsApp recall/notification triggers, GST-compliant invoicing, automated inventory management, 2 rounds of design revisions, staff onboarding sessions
-
-### MedBase Clinic Management System
-- Page: https://brandbase.in/medbase
-- Live demo: https://medbase.brandbase.in
-- Typical range: ₹18,000 to ₹32,000
-- Ideal for: General, dental, and skin clinics (solo and multi-branch)
-- Features: Live queue, appointments, visit records and prescriptions, billing with split UPI/cash/card payments, pharmacy batch and expiry stock, automated WhatsApp recalls and Google review routing, patient portal (English, Hindi, Marathi)
-
-### Foodbase Restaurant Management System
-- Page: https://brandbase.in/foodbase
-- Live demo: https://foodbase.brandbase.in
-- Typical range: ₹18,000 to ₹30,000
-- Ideal for: Independent cafés, restaurants, cloud kitchens, and bakeries
-- Features: Table bookings guests can modify from email, commission-free online delivery and pickup orders with Razorpay or cash, live order tracking, kitchen display screen (KDS), dine-in POS billing, daily menu stock limits, promo codes, CSV sales reports, Telegram alerts, multi-outlet control
-
-### Custom Business Systems
-- Ideal for: Any business workflow (approvals, dispatch, inventory, admissions, deal tracking, or anything else)
-- Features: Custom workflow, personalised database, roles and approvals, WhatsApp and email alerts, Razorpay or Paytm payments
+### Brand Management (Monthly Retainer)
+- Page: https://brandbase.in/growth-solutions/brand-management
+- Pricing model: Monthly retainer agreed before work starts
+- Includes: Month-one audit and Figma visual identity kit, reels cut from phone clips, pre-approved 90-day content calendars, comment/DM care, founder LinkedIn voice, and all master files saved in client Google Drive
 
 ---
 
 ## General Terms
 
 - **Currency**: All prices quoted in INR (Indian Rupees) unless otherwise stated
-- **Contracts**: Subscription websites are month-to-month. Business management system setup projects are one-time engagements.
-- **Code & Data Ownership**: For subscription static websites, clients own their domain. For custom websites and management systems, clients own the domain, database records, and source code at all times. No seat licensing lock-ins.
-- **Revisions**: 2 free design revisions included in all website builds and custom dashboard configurations. Additional revisions billed at standard hourly rate.
-- **Response Time**: Initial response within 24 hours of enquiry.
+- **Per-user fees**: Zero per-seat login fees across BrandBase software builds
+- **Ownership**: On custom builds, clients own the code, domain and database records from day one. On monthly static plans, clients own their domain and brand assets; code buyout unlocks after 12 months
+- **Revisions**: 2 included rounds of revisions on websites and custom system builds
+- **Response time**: Within 24 hours of enquiry
 
 ---
 
-## Contact for Custom Quotes
+## Contact for an Exact Quote
 
-- Website: https://brandbase.in/pricing
 - Contact page: https://brandbase.in/contact
 - Email: info@brandbase.in
-- Phone: +91 9939146979
-- Book a free call: https://brandbase.in (via "Book a call" button)
+- Phone: +91 99391 46979
+- WhatsApp: https://wa.me/919939146979
