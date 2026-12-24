@@ -1,5 +1,5 @@
 // Words the whole site shares: the studio's details, navigation, the three systems, the client list, the FAQ and the
-// footer. Homepage copy is in data/home.ts; every other page has its own file or an object in data/pages.ts.
+// 404. The footer is in data/footer.ts, homepage copy in data/home.ts; every other page has its own file or an object in data/pages.ts.
 //
 // Assumptions:
 // - work[]: taken from the existing Our Work page. Cities are only listed where the project itself states one.
@@ -138,12 +138,6 @@ export const faq = {
       a: 'Yes. That’s what custom systems are for. Tell us how your day runs and we’ll tell you, on the first call, what we’d build and roughly what it costs.',
     },
   ],
-};
-
-export const footer = {
-  title: 'Tell us how your day runs.',
-  line: 'Fifteen minutes, on a call or on WhatsApp. We’ll tell you what we’d build and roughly what it costs.',
-  whatsapp: 'WhatsApp us',
 };
 
 export const notFound = {

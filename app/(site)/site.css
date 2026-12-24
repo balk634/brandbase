@@ -464,31 +464,93 @@ html:is([data-tone='yellow'], [data-tone='mint'], [data-tone='pink'], [data-tone
 
 /* ---------- Footer ---------- */
 .foot { --logo-a: var(--c-white); --logo-b: var(--c-white); background: var(--c-ink); color: var(--c-white); overflow: clip; }
-.foot__top { padding-block: var(--s-section) var(--s-block); row-gap: var(--s-gap); align-items: end; }
-.foot__title { grid-column: 1 / -1; max-width: 10ch; }
-.foot__side { grid-column: 1 / -1; }
-.foot__side p { max-width: 34ch; font-size: var(--t-m); line-height: 1.38; color: var(--c-soft); }
-.foot__side .btns { margin-top: 1.75rem; }
-@media (min-width: 1024px) { .foot__title { grid-column: 1 / span 7; } .foot__side { grid-column: 8 / -1; } }
-.foot__phone { display: inline-block; margin-top: 1.25rem; padding-block: 0.4rem; font-family: var(--f-display); font-size: var(--t-l); line-height: 1.1; font-variant-numeric: tabular-nums lining-nums; }
-.foot__nav { padding-block: clamp(2.5rem, 6vh, 4rem); border-top: 1px solid var(--c-line-light); }
-.foot__nav .grid { row-gap: 2.25rem; }
-.foot__col { grid-column: span 2; }
-@media (min-width: 768px) { .foot__col { grid-column: span 3; } }
-.foot__col h3 { font-family: var(--f-text); font-weight: 600; font-size: 1rem; margin-bottom: 0.6rem; }
-.foot__col a, .foot__base a { display: inline-block; padding-block: 0.32rem; color: var(--c-soft); transition: color 0.25s var(--e-soft); }
-.foot__col li { font-size: 1.0625rem; line-height: 1.35; }
-@media (max-width: 479px) { .foot__nav .grid { column-gap: 1rem; } .foot__col li { font-size: 1rem; } }
-@media (hover: hover) { .foot :is(.foot__col, .foot__base) a:hover { color: var(--c-white); text-decoration: underline; text-underline-offset: 0.2em; } }
-.foot__base { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.25rem 2rem; padding-block: 0 1.5rem; font-size: 1rem; color: var(--c-soft); }
-.foot__base ul { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
-/* The wordmark stands on the bottom edge of the page */
-.foot__mark { margin-bottom: -2.2vw; }
+.foot__top { padding-block: var(--s-section) var(--s-block); row-gap: clamp(2.75rem, 2rem + 2vw, 4rem); }
+.foot__say, .ask { grid-column: 1 / -1; }
+.foot__say .h-hero { max-width: 9ch; }
+.foot__say p { margin-top: clamp(1.5rem, 1rem + 1.4vw, 2.5rem); max-width: 32ch; font-size: var(--t-m); line-height: 1.38; color: var(--c-soft); }
+.foot__say .btn { margin-top: 1.75rem; }
+@media (min-width: 1024px) { .foot__say { grid-column: 1 / span 6; } .ask { grid-column: 7 / -1; } }
+
+/* The message: two answers, and what they say in the colour of what we would build */
+.ask { display: grid; gap: 1.5rem; align-content: start; }
+.ask fieldset { min-width: 0; padding: 0; border: 0; }
+.ask legend { padding: 0; margin-bottom: 0.7rem; font-weight: 500; font-size: 1.0625rem; line-height: 1.3; }
+.ask .pick { background: rgb(255 255 255 / 0.14); cursor: pointer; }
+.ask .pick:has(input:checked) { background: var(--c-white); color: var(--c-ink); }
+.ask__msg { position: relative; container-type: inline-size; margin: 0.75rem 1.1rem 0 0; background: var(--s-bg); color: var(--s-fg); border-radius: 1.5rem 1.5rem 0 1.5rem; transition: background-color 0.5s var(--e-soft), color 0.3s var(--e-soft); }
+.ask__msg::after { content: ''; position: absolute; left: calc(100% - 1px); bottom: 0; width: 1.2rem; height: 1.5rem; background: inherit; clip-path: path('M0 0C0 13 7 21 19 24H0Z'); }
+.ask__in { position: relative; min-height: clamp(19.5rem, 15rem + 10vw, 25rem); padding: clamp(1.35rem, 1rem + 1.4vw, 2.25rem); border-radius: inherit; overflow: clip; }
+.ask__text { position: relative; z-index: 1; max-width: 15em; font-family: var(--f-display); font-size: clamp(1.625rem, 6.6cqi, 2.875rem); line-height: 1.08; text-wrap: balance; }
+@container (min-width: 26rem) { .ask__text { max-width: 61cqi; } }
+@container (min-width: 40rem) { .ask__in { min-height: 25rem; } }
+.ask__text span { display: block; }
+.ask__text span + span { margin-top: 0.28em; }
+.ask__pic { position: absolute; right: -3%; bottom: -14%; width: clamp(9rem, 34cqi, 16rem); }
+.ask__pic img { width: 100%; }
+[data-subject='medbase'] :is(.ask__pic, .foot__pic) img { scale: -1 1; }
+/* The button is the end of the message, so it takes the message's colour */
+.ask__send { display: flex; flex-wrap: wrap; align-items: center; gap: 0.9rem 1.25rem; }
+.foot .ask__send .btn.btn { --btn-bg: var(--s-bg); --btn-fg: var(--s-fg); --btn-fill: var(--c-white); --btn-fill-fg: var(--c-ink); }
+.ask__send p { flex: 1 1 14rem; max-width: 30ch; font-size: 1rem; line-height: 1.4; color: var(--c-soft); }
+@media (prefers-reduced-motion: no-preference) {
+  .ask[data-moved] .ask__text span { animation: say-in 0.7s var(--e-out) backwards; }
+  .ask[data-moved] .ask__pic { animation: ask-pic 0.8s var(--e-out) backwards; }
+}
+@keyframes ask-pic { from { transform: translateY(70%) rotate(-14deg); } }
+
+/* Everything we make: one panel each, in its own colour */
+.foot__index ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.foot__index a { position: relative; display: block; height: 100%; min-height: 9.25rem; padding: 0.9rem 1rem; overflow: clip; background: var(--s-bg); color: var(--s-fg); }
+.foot__index li:nth-child(2n + 1) a { padding-left: var(--gutter); }
+.foot__index a[data-subject='websites'] { box-shadow: inset 1px 0 0 rgb(14 15 43 / 0.16); }
+.foot__name { position: relative; z-index: 1; display: block; max-width: 9ch; font-family: var(--f-display); font-size: clamp(1.25rem, 1.05rem + 0.6vw, 1.75rem); line-height: 1.05; }
+.foot__for { position: relative; z-index: 1; display: block; margin-top: 0.4rem; max-width: 13ch; font-size: 1rem; line-height: 1.3; color: var(--s-2); }
+.foot__pic { position: absolute; right: -6%; bottom: -18%; width: 6.4rem; transition: translate 0.7s var(--e-out), rotate 0.7s var(--e-out); }
+.foot__pic img { width: 100%; }
+.foot__index a:focus-visible { outline-offset: -0.5rem; }
+@media (hover: hover) { .foot__index a:hover .foot__pic { translate: 0 -9%; rotate: -5deg; } }
+@media (min-width: 600px) {
+  .foot__index ul { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .foot__index a { min-height: 14rem; }
+  .foot__index li:nth-child(n) a { padding: 1.1rem; }
+  .foot__index li:nth-child(4n + 1) a { padding-left: var(--gutter); }
+  .foot__pic { width: 72%; }
+}
+@media (min-width: 1200px) {
+  .foot__index ul { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+  .foot__index a { min-height: clamp(15rem, 19vw, 21rem); }
+  .foot__index li:nth-child(n) a { padding: 1.25rem 1rem 1.25rem 1.25rem; }
+  .foot__name { font-size: min(1.65vw, 1.875rem); }
+  .foot__pic { width: 94%; bottom: -12%; }
+}
+
+.foot__base { row-gap: 2.25rem; padding-block: clamp(2.75rem, 2rem + 2.6vw, 4.5rem) clamp(2rem, 1rem + 3vw, 4rem); font-size: 1.0625rem; line-height: 1.35; }
+.foot__base > * { grid-column: span 2; }
+.foot__reach { grid-column: 1 / -1; display: grid; justify-items: start; align-content: start; font-family: var(--f-display); font-size: var(--t-l); line-height: 1.15; font-variant-numeric: tabular-nums lining-nums; }
+.foot__base a { display: inline-block; padding-block: 0.32rem; }
+.foot__base :is(ul a, p) { color: var(--c-soft); transition: color 0.25s var(--e-soft); }
+.foot__copy { padding-block: 0.32rem; }
+@media (max-width: 767px) { .foot__base > :is(.foot__legal, .foot__copy) { grid-column: 1 / -1; } .foot__legal ul { display: flex; flex-wrap: wrap; gap: 0 1.5rem; } .foot__copy { margin-top: -1.75rem; } }
+@media (hover: hover) { .foot__base a:hover { color: var(--c-white); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; } }
+@media (min-width: 768px) { .foot__base > * { grid-column: span 3; } .foot__reach { grid-column: 1 / -1; } }
+@media (min-width: 1200px) { .foot__reach { grid-column: 1 / span 6; grid-row: 1 / span 2; } .foot__base > :not(.foot__reach) { grid-column: span 2; } .foot__base > .foot__copy { grid-column: 7 / -1; } }
+
+/* The wordmark closes the page with the same space under it as beside it. Its letters come up one at a time */
+.foot__mark { margin-bottom: var(--edge); padding-bottom: 2px; overflow-x: visible; overflow-y: clip; }
 .foot__mark svg { width: 100%; height: auto; }
+@media (prefers-reduced-motion: no-preference) {
+  .foot__mark path { transition: translate 1.1s var(--e-out) calc(var(--i, 0) * 45ms); }
+  .motion .foot__mark:not(.is-in) path { translate: 0 170px; transition: none; }
+  .foot__mark path:nth-child(2) { --i: 1; } .foot__mark path:nth-child(3) { --i: 2; } .foot__mark path:nth-child(4) { --i: 3; } .foot__mark path:nth-child(5) { --i: 4; }
+  .foot__mark g + g path { --i: 5; }
+  .foot__mark g + g path:nth-child(2) { --i: 6; } .foot__mark g + g path:nth-child(3) { --i: 7; } .foot__mark g + g path:nth-child(4) { --i: 8; } .foot__mark g + g path:nth-child(n + 5) { --i: 10; }
+  .foot__pic img { transition: transform 1s var(--e-out) calc(var(--i, 0) * 60ms); }
+  .motion .foot__index:not(.is-in) .foot__pic img { transform: translateY(75%) rotate(-12deg); transition: none; }
+  .foot__index li:nth-child(2) { --i: 1; } .foot__index li:nth-child(3) { --i: 2; } .foot__index li:nth-child(4) { --i: 3; } .foot__index li:nth-child(5) { --i: 4; } .foot__index li:nth-child(6) { --i: 5; } .foot__index li:nth-child(7) { --i: 6; } .foot__index li:nth-child(8) { --i: 7; }
+}
 
 /* The contact page has already asked */
 body:has(.ct) .foot__top { display: none; }
-body:has(.ct) .foot__nav { border-top: 0; }
 
 /* ---------- 404 ---------- */
 #main.lost { min-height: 100dvh; display: flex; flex-direction: column; background: var(--c-white); }

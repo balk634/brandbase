@@ -44,7 +44,8 @@ code. When something new is needed, write it here first, then build it.
 - Put `data-subject="medbase"` (or `foodbase`, `custom`, `websites`, `growth`, `brand`, `studio`) on an element
   and use `--s-bg`, `--s-fg` and `--s-2` inside it. Don't write a subject's hex by hand.
 - An offer's colour never decorates another offer. Two places use all of them on purpose, because what they say
-  is true of every offer: the house rules on About and the five links on the 404.
+  is true of every offer: the house rules on About and the five links on the 404. The menus and the footer show every
+  offer side by side, each in its own colour.
 - A page may add colours of its own when they mean something (MedBase's three queue stages, a client's own
   colour on Our work). They stay in that page's stylesheet.
 - Every section names its ground with `data-tone="…"`, and the header takes that colour as it passes over.
@@ -88,8 +89,20 @@ once, in `site.css`.
 | Phone menu | `Header.tsx` | Every page at once, no second level, as coloured bands. |
 | Questions | `Faq` in `Page.tsx` | White rows on paper, native `<details>`, with the phone number beside them. |
 | Next page | `NextPage` in `Page.tsx` | One band in the next page's colour, with its picture. Words and pictures come from `data/subjects.ts`. |
-| Footer | `Footer.tsx` | Asks for the call, lists every page, and ends on the wordmark. The contact page leaves out the ask. |
+| Footer | `Footer.tsx`, `FootAsk.tsx` | See Footer. |
 | Demo | `useDemo.ts` | See Motion. |
+
+## Footer
+
+On ink, in three parts.
+
+- **The message.** "Tell us how your day runs", and the page helps: pick what you run and what you would fix first, and a
+  WhatsApp message writes itself, in the colour and with the picture of what we would build. It opens in WhatsApp ready
+  to send, and nothing goes to us before that. It is never blank: each page starts on its own message (`start` in `data/footer.ts`).
+  Every line has to read like something an owner would type. The contact page leaves this part out, it has already asked.
+- **What we make.** One panel for each offer, in its colour, with its picture from `data/subjects.ts`.
+- **The studio.** Phone and email set big, the other links, then the wordmark. It keeps the same space under it as
+  beside it and never touches an edge.
 
 ## Motion
 
@@ -302,11 +315,12 @@ app/(site)/studio.css        work, about, contact, pricing
 app/(site)/error.tsx         when a page fails to load
 app/(site)/<page>/*.css      a page's own stylesheet
 app/global-not-found.tsx     404
-components/site/             Button, Header, Footer, Page (questions, next page), LegalPage, Logo, Frame, useDemo
+components/site/             Button, Header, Footer, FootAsk, Page (questions, next page), LegalPage, Logo, Frame, Arrive, useDemo
 components/site/<page>/      a page's demos and its driver
 data/subjects.ts             each offer's colour, name and picture
 data/shell.ts                contact details, navigation, error text: all the browser needs on every page. Keep it small
-data/site.ts                 systems, client list, questions, footer, 404; re-exports shell.ts
+data/footer.ts               the footer's words and the messages it writes
+data/site.ts                 systems, client list, questions, 404; re-exports shell.ts
 data/home.ts, medbase.ts, foodbase.ts, custom.ts, websites.ts, growth.ts, brand.ts   page copy
 data/pages.ts                metadata, FAQ, fit and steps of every page; copy of the studio pages
 engine/                      page lifecycle, reveals, transitions, eases, Flip on demand, header tone

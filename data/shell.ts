@@ -51,7 +51,7 @@ export const nav = {
     { label: 'Work', href: '/our-work' },
     { label: 'About', href: '/about' },
   ] as NavEntry[],
-  /** The footer and the structured data. */
+  /** The structured data. The footer takes the studio links, the last group, from here. */
   groups: [
     {
       title: 'Systems',
