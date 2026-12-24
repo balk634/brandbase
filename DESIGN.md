@@ -3,9 +3,6 @@
 Source of truth for how brandbase.in looks, moves and reads. `app/(site)/site.css` holds the same tokens in
 code. When something new is needed, write it here first, then build it.
 
-December 2026: this replaces the earlier system ("The Counter": shutters, slips, carbon copies, a day clock,
-mono labels). None of that comes back. Every page on the site now runs on this system, `/calc` included.
-
 ## Who it is for
 
 - **BrandBase** is a small studio in Mumbai. It makes the software a business runs on (MedBase for clinics,
