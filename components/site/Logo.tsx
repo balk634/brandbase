@@ -2,7 +2,8 @@
 // from --logo-a and --logo-b so the mark can sit on any ground.
 export function Logo({ className, title = 'BrandBase' }: { className?: string; title?: string | null }) {
   return (
-    <svg className={className} viewBox="3.71 24.22 1024.26 138.77" role={title ? 'img' : undefined} aria-label={title ?? undefined} aria-hidden={title ? undefined : true} focusable="false">
+    // The drawing touches its frame on every side, so it may paint past it: otherwise the last stroke of "in" is shaved.
+    <svg className={className} overflow="visible" viewBox="3.71 24.22 1024.26 138.77" role={title ? 'img' : undefined} aria-label={title ?? undefined} aria-hidden={title ? undefined : true} focusable="false">
       <g fill="var(--logo-a, #3436C6)">
         <path d="M79.87,160.74H3.71v-6.32l5.02-.37c8.73-.56,12.44-5.02,12.44-13.37V50.78c0-8.36-3.71-12.82-12.44-13.37l-5.02-.37v-6.31h70.03c28.05,0,46.44,12.07,46.44,31.58,0,13-10.22,25.45-31.21,29.16,25.45,2.79,38.08,17.46,38.08,33.43,0,22.1-18.76,35.85-47.18,35.85ZM89.71,63.22c0-15.6-10.4-24.33-28.6-24.33h-16.53v3.9h7.43v45.51h9.29c18.02,0,28.42-10.03,28.42-25.08ZM96.03,124.71c0-17.46-10.59-28.6-28.79-28.6h-15.23v52.38h-7.43v3.9h22.66c18.2,0,28.79-10.03,28.79-27.68Z" />
         <path d="M139.12,81.05l-6.87-3.34,41.61-10.96v13.19c-.93,1.67-5.39,9.47-6.13,11.33v8.92c7.99-21.55,20.8-32.69,33.99-32.69,11.7,0,17.65,6.87,17.65,15.42,0,7.99-5.57,12.82-12.07,12.82s-11.52-4.83-11.52-10.4c0-2.04.93-4.64,1.86-5.02h2.79v-3.53c-10.22-1.11-19.69,7.62-26.56,23.03v43.28c0,7.06,2.79,10.96,9.1,11.52l4.27.37v5.76h-52.75v-5.76l4.27-.37c6.32-.56,9.1-4.46,9.1-11.52v-50.15c0-5.94-1.3-8.17-8.73-11.89Z" />
