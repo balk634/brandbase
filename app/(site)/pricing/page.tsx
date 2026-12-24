@@ -12,7 +12,8 @@ export const metadata: Metadata = buildSiteMetadata({
   title: pricingPage.meta.title,
   description: pricingPage.meta.description,
   path: '/pricing',
-  noIndex: true,
+  image: { url: '/images/og/pricing.png', width: 1200, height: 630, alt: 'BrandBase pricing: Foodbase from ₹2,499 and MedBase from ₹3,999 a month' },
+  keywords: ['medbase price', 'foodbase price', 'clinic management software price india', 'restaurant pos price india', 'brandbase pricing'],
 });
 
 export default function PricingPage() {
@@ -39,6 +40,8 @@ export default function PricingPage() {
         title={pricingPage.meta.title}
         description={pricingPage.meta.description}
         crumbs={pricingPage.hero.crumb}
+        imageUrl="/images/og/pricing.png"
+        imageCaption="BrandBase pricing"
         dateModified="2026-12-24"
         extra={[faqNode]}
       />

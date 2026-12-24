@@ -344,6 +344,8 @@ html:is([data-tone='yellow'], [data-tone='mint'], [data-tone='pink'], [data-tone
 .hdr__menu { margin-right: -0.95rem; }
 @media (min-width: 900px) { .hdr__menu { display: none; } }
 @media (max-width: 899px) { .hdr__nav { display: none; } }
+/* Six links only just fit a narrow desktop: tighten them so the call button stays on screen */
+@media (min-width: 900px) and (max-width: 1023px) { .hdr__nav .hdr__item { padding-inline: 0.55rem; } }
 @media (max-width: 479px) { .hdr .btn { display: none; } }
 
 /* The panels: full-width bands, one per page, each in its own colour */

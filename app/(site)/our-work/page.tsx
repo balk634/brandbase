@@ -20,7 +20,7 @@ export const metadata: Metadata = buildSiteMetadata({
     url: '/images/og/our-work.png',
     width: 1200,
     height: 630,
-    alt: 'BrandBase portfolio: nine live client websites, MedBase, Foodbase and custom systems',
+    alt: 'Some of the websites and systems BrandBase has designed',
   },
   keywords: [
     'brandbase portfolio',
@@ -37,7 +37,7 @@ const baseUrl = site.url.replace(/\/+$/, '');
 const portfolioListNode = {
   '@type': 'ItemList',
   '@id': `${baseUrl}/our-work#portfolio`,
-  name: 'Live websites and systems built by BrandBase',
+  name: 'Websites and systems designed by BrandBase',
   itemListElement: work.map((w, index) => ({
     '@type': 'ListItem',
     position: index + 1,
@@ -60,7 +60,7 @@ const customSystemNode = {
   applicationSubCategory: 'M&A Deal Tracker',
   operatingSystem: 'Web',
   description: workPage.custom.intro,
-  screenshot: `${baseUrl}${workPage.custom.screens[0].src}`,
+  screenshot: `${baseUrl}${workPage.backOffices.screens.find((s) => s.href === '/custom-systems')!.src}`,
   provider: { '@id': `${baseUrl}/#organization` },
 };
 
@@ -102,14 +102,6 @@ export default function WorkPage() {
               <Button href={custom.href} arrow="→">{custom.cta ?? 'See custom systems'}</Button>
             </div>
           </div>
-          <ul className="blank__all">
-            {custom.screens.map((s) => (
-              <li key={s.src} data-strip={s.strip || undefined}>
-                <span><Image src={s.src} alt={s.alt} width={s.width} height={s.height} sizes={s.strip ? '(min-width: 900px) 91vw, 160vw' : '(min-width: 900px) 44vw, 91vw'} /></span>
-                <p>{s.name}</p>
-              </li>
-            ))}
-          </ul>
         </div>
       </section>
 
@@ -121,7 +113,7 @@ export default function WorkPage() {
         pageType="CollectionPage"
         crumbs={workPage.hero.crumb}
         imageUrl="/images/og/our-work.png"
-        imageCaption="BrandBase portfolio: nine live client websites and business systems"
+        imageCaption="Some of the websites and systems BrandBase has designed"
         dateModified="2026-12-24"
         speakableSelectors={['.h-hero', '.lead']}
         extra={[portfolioListNode, customSystemNode]}

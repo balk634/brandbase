@@ -33,8 +33,7 @@ export function WorkList() {
           {['all', ...kinds].map((k) => (
             <button key={k} type="button" className="pick" aria-pressed={kind === k} onClick={() => pick(k)}>{k === 'all' ? index.all : k}</button>
           ))}
-        </div>
-        <p aria-live="polite">{index.showing(list.length)}</p>
+        </div>
       </div>
       <ul className="wk" id="sites" ref={root}>
         {list.map((w, i) => (

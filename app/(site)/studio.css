@@ -9,8 +9,7 @@
 .top__in { padding-bottom: var(--s-gap); }
 
 /* ---------- Work: a panel for each site, in a colour taken from the site ---------- */
-.wk__bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.9rem 2rem; padding-block: clamp(1rem, 2vw, 2rem) clamp(1.5rem, 2.5vw, 2.5rem); }
-.wk__bar p { color: var(--c-muted); }
+.wk__bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.9rem 2rem; padding-block: clamp(1rem, 2vw, 2rem) clamp(1.5rem, 2.5vw, 2.5rem); }
 .wk { display: grid; }
 .wk > li { --w-bg: var(--c-paper); --w-fg: var(--c-ink); background: var(--w-bg); color: var(--w-fg); overflow: clip; }
 .wk a { position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: clamp(2rem, 4vw, 4rem); height: 100%; padding: clamp(1.75rem, 3vw, 3.5rem) var(--gutter) 0; }
@@ -20,9 +19,10 @@
 .wk__go { display: inline-flex; align-items: center; gap: 0.5em; margin-top: 0.9rem; font-weight: 500; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.24em; }
 .wk__go .arrow { transition: translate 0.4s var(--e-out); }
 .wk__pics { position: relative; display: block; }
-.wk__desk { display: block; border-radius: 0.8rem 0.8rem 0 0; overflow: clip; transition: translate 0.7s var(--e-out); }
+/* The desktop shot stops short of the right edge, so the phone sits beside it and covers none of its words */
+.wk__desk { display: block; width: 81%; border-radius: 0.8rem 0.8rem 0 0; overflow: clip; transition: translate 0.7s var(--e-out); }
 .wk__desk img { width: 100%; }
-.wk__phone { position: absolute; right: 4%; bottom: -16%; width: 24%; font-size: clamp(0.4rem, 0.95vw, 0.95rem); box-shadow: 0 0 0 0.5em var(--w-bg); transition: translate 0.7s var(--e-out) 0.05s; }
+.wk__phone { position: absolute; right: 0; bottom: -16%; width: 21%; font-size: clamp(0.4rem, 0.95vw, 0.95rem); box-shadow: 0 0 0 0.5em var(--w-bg); transition: translate 0.7s var(--e-out) 0.05s; }
 @media (hover: hover) { .wk a:hover .wk__desk { translate: 0 -1.1rem; } .wk a:hover .wk__phone { translate: 0 -2rem; } .wk a:hover .wk__go .arrow { translate: 0.2em -0.2em; } }
 .wk a:focus-visible { outline-offset: -0.75rem; outline-width: 3px; }
 @media (min-width: 900px) {
@@ -33,15 +33,15 @@
   .wk > li:is(:nth-child(3n + 1), :nth-child(3n + 2):last-child) .wk__name { font-size: var(--t-xl); line-height: 0.95; }
   .wk > li:is(:nth-child(3n + 1), :nth-child(3n + 2):last-child) .wk__pics { flex: 1; padding-top: clamp(1rem, 3vw, 3.5rem); }
 }
-[data-site='Lumen Clinic'] { --w-bg: #a5d6d1 !important; }
-[data-site='Baaroq'] { --w-bg: #5e2c17 !important; --w-fg: #ffeede !important; }
-[data-site='Caelum'] { --w-bg: #ff9c84 !important; }
-[data-site='SunBliss Hotel'] { --w-bg: #e9cf98 !important; }
-[data-site='Make My Day Café'] { --w-bg: #33302a !important; --w-fg: #fff3dc !important; }
+[data-site='Lumen Clinic'] { --w-bg: #f2a961 !important; --w-fg: #171918 !important; }
+[data-site='Baaroq'] { --w-bg: #ff6aae !important; --w-fg: #150d18 !important; }
+[data-site='Caelum'] { --w-bg: #f5e8cf !important; --w-fg: #210909 !important; }
+[data-site='SunBliss Hotel'] { --w-bg: #b8421a !important; --w-fg: #fff4e6 !important; }
+[data-site='Make My Day Café'] { --w-bg: #14432c !important; --w-fg: #fbfdf4 !important; }
 [data-site='Muscle Fitness Gym'] { --w-bg: #c4161c !important; --w-fg: #fff !important; }
-[data-site='St. Karen’s School'] { --w-bg: #f2c14a !important; }
-[data-site='SG International'] { --w-bg: #3d2350 !important; --w-fg: #fff !important; }
-[data-site='EduRise'] { --w-bg: #2d309c !important; --w-fg: #fff !important; }
+[data-site='St. Karen’s School'] { --w-bg: #111936 !important; --w-fg: #f7cf46 !important; }
+[data-site='SG International'] { --w-bg: #3b1b6b !important; --w-fg: #fff !important; }
+[data-site='EduRise'] { --w-bg: #1b31c4 !important; --w-fg: #fff !important; }
 
 /* The systems behind them: three panels, three screens */
 .behind__head { padding-block: var(--s-section) var(--s-block); }
@@ -60,19 +60,6 @@
 .blank { background: var(--s-bg); color: var(--s-fg); padding-block: var(--s-section); overflow: clip; }
 .blank .head p { font-size: var(--t-body); line-height: 1.5; color: var(--s-2); }
 .blank .btn { margin-top: 1.5rem; }
-.blank__all { display: grid; gap: clamp(1.75rem, 3vw, 3rem) var(--gutter); margin-top: var(--s-block); }
-.blank__all span { display: block; border-radius: 0.8rem; overflow: clip; }
-.blank__all img { width: 100%; }
-.blank__all p { margin-top: 0.7rem; font-weight: 500; }
-/* The board has all its cards in its top half, so that is the part shown. */
-.blank__all [data-strip] span { min-height: 0; aspect-ratio: 1378 / 660; }
-.blank__all [data-strip] img { width: 175%; max-width: none; }
-@media (min-width: 900px) {
-  .blank__all { grid-template-columns: 1fr 1fr; }
-  .blank__all [data-strip] { grid-column: 1 / -1; }
-  .blank__all [data-strip] span { aspect-ratio: 1378 / 384; }
-  .blank__all [data-strip] img { width: 100%; }
-}
 
 /* ---------- About ---------- */
 .top--about { background: var(--c-paper); min-height: min(100svh, 62rem); display: flex; flex-direction: column; justify-content: space-between; }

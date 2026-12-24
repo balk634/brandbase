@@ -130,8 +130,8 @@ export const foodbase = {
   },
   start: {
     title: 'Ready in 14 to 28 days.',
-    price: '₹18,000 to ₹30,000',
-    priceNote: 'to set up, depending on your outlets, kitchen stations and whether you take orders online.',
+    price: 'From ₹2,499',
+    priceNote: 'a month. Talk to us and we’ll work out yours.',
     priceLink: { label: 'See pricing', href: '/pricing' },
   },
   next: { label: 'Run something else?', name: 'See custom systems', href: '/custom-systems' },

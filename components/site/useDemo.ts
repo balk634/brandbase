@@ -18,10 +18,12 @@ export function useDemo(root: RefObject<HTMLElement | null>, play: () => void, {
     const seen = new IntersectionObserver(([e]) => {
       clearTimeout(timer);
       if (!e.isIntersecting || touched.current) return;
-      timer = window.setTimeout(() => {
+      const go = () => {
+        if (el.closest('[data-shut]')) { timer = window.setTimeout(go, 300); return; } // on screen, but still covered
         seen.disconnect();
         if (!touched.current && !document.hidden) run.current();
-      }, delay);
+      };
+      timer = window.setTimeout(go, delay);
     }, { threshold: share });
     seen.observe(el);
     return () => { clearTimeout(timer); seen.disconnect(); };

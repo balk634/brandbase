@@ -89,7 +89,7 @@ function renderHomeMarkdown(): string {
     "- **Studio location**: Mumbai, Maharashtra, India (serving India and worldwide)",
     "- **Core products**: MedBase (clinics), Foodbase (restaurants and cafés), Custom systems (any business workflow)",
     "- **Websites & Growth**: Premium static websites, Custom Next.js web design, eCommerce stores, Social media management, Brand management",
-    "- **Pricing model**: Flat hosting with zero per-seat login fees; custom systems start at ₹15,000",
+    "- **Pricing model**: Zero per-seat login fees; Foodbase starts at ₹2,499 a month and MedBase at ₹3,999; talk to us about everything else",
     "- **Ownership**: On custom builds, clients own the code, domain and database records from day one",
     "",
     "## Systems",
@@ -99,20 +99,19 @@ function renderHomeMarkdown(): string {
     home.clinics.line,
     `- **Page**: ${baseUrl}/medbase`,
     `- **Live demo**: ${home.clinics.demo.href}`,
-    `- **Setup range**: ${medbase.start.price}`,
+    `- **Price**: ${medbase.start.price} a month`,
     "",
     `### ${home.restaurants.name} — ${home.restaurants.title}`,
     "",
     home.restaurants.line,
     `- **Page**: ${baseUrl}/foodbase`,
     `- **Live demo**: ${home.restaurants.demo.href}`,
-    `- **Setup range**: ${foodbase.start.price}`,
+    `- **Price**: ${foodbase.start.price} a month`,
     "",
     `### ${home.office.name} — ${home.office.title}`,
     "",
     home.office.line,
     `- **Page**: ${baseUrl}/custom-systems`,
-    `- **Starting price**: ${custom.start.price}`,
     "",
     "Example businesses custom systems are built for:",
     "",
@@ -176,7 +175,7 @@ function renderMedbaseMarkdown(): string {
     "",
     "## Key Facts",
     "",
-    `- **Setup fee**: ${medbase.start.price}`,
+    `- **Price**: ${medbase.start.price} a month`,
     `- **Ongoing fees**: Flat monthly hosting and WhatsApp messages; no per-doctor or per-login fee`,
     `- **Build time**: 14 to 28 days`,
     `- **Specialities**: General, skin, hair and dental clinics`,
@@ -233,7 +232,7 @@ function renderFoodbaseMarkdown(): string {
     "",
     "## Key Facts",
     "",
-    `- **Setup fee**: ${foodbase.start.price}`,
+    `- **Price**: ${foodbase.start.price} a month`,
     `- **Online order commission**: None (0%)`,
     `- **Build time**: 14 to 28 days`,
     `- **Hardware needed**: Any tablet, laptop or phone`,
@@ -294,8 +293,8 @@ function renderCustomMarkdown(): string {
     "",
     "## Key Facts",
     "",
-    `- **Starting price**: ${custom.start.price} (fixed price agreed before work starts)`,
-    `- **Per-user fees**: None (hosting and support are a separate monthly fee)`,
+    `- **Price**: A fixed price agreed before work starts`,
+    `- **Per-user fees**: None`,
     `- **Ownership**: Code and data belong to the client from day one`,
     `- **Revisions**: Two rounds of changes included after handover`,
     "",
@@ -360,7 +359,7 @@ function renderStaticWebMarkdown(): string {
       (m) => `- **${m.name}**: ${m.line} [${m.inside.join(" · ")}]`
     ),
     "",
-    `## Live Example`,
+    `## Example`,
     "",
     `- **${staticPage.real.name}**: ${staticPage.real.line}`,
     "",
@@ -394,7 +393,7 @@ function renderCustomWebMarkdown(): string {
     "",
     customPage.keys.intro,
     "",
-    `## Live Examples`,
+    `## Examples`,
     "",
     ...customPage.real.items.map((r) => `- **${r.work}**: ${r.line}`),
     "",
@@ -445,7 +444,7 @@ function renderEcommerceMarkdown(): string {
       (m) => `- **${m.name}**: ${m.line} [${m.inside.join(" · ")}]`
     ),
     "",
-    "## Live Example",
+    "## Example",
     "",
     `- **${storePage.real.work}**: ${storePage.real.line}`,
     "",
@@ -548,7 +547,7 @@ function renderWorkMarkdown(): string {
     "",
     workPage.hero.intro,
     "",
-    "## Live Client Shopfronts",
+    "## Some of the websites we’ve designed",
     "",
     ...work.map(
       (w) =>
@@ -718,21 +717,15 @@ export function resolveRouteMarkdown(rawPath: string): MarkdownResolution {
         return {
           markdown: fs.readFileSync(pricingPath, "utf8"),
           found: true,
-          noIndex: true,
+          noIndex: false,
         };
       }
       return {
         markdown: `# ${pricingPage.hero.title}\n\n${pricingPage.hero.intro}`,
         found: true,
-        noIndex: true,
+        noIndex: false,
       };
     }
-    case "/calc":
-      return {
-        markdown: `# MedBase Quote Calculator\n\nInteractive pricing calculator (${site.url}/calc).`,
-        found: true,
-        noIndex: true,
-      };
     default: {
       const llmsPath = path.join(process.cwd(), "public", "llms.txt");
       const fallback = fs.existsSync(llmsPath)

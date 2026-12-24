@@ -227,8 +227,8 @@ export const medbase = {
   },
   start: {
     title: 'Running in 14 to 28 days.',
-    price: '₹18,000 to ₹32,000',
-    priceNote: 'to set up, depending on doctors, branches and the parts you switch on. After that you pay one flat fee for hosting and WhatsApp messages. Add a doctor later and the fee stays the same.',
+    price: 'From ₹3,999',
+    priceNote: 'a month. Talk to us and we’ll work out yours.',
     priceLink: { label: 'See pricing', href: '/pricing' },
   },
   next: { label: 'Run a restaurant?', name: 'See Foodbase', href: '/foodbase' },

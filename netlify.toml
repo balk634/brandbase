@@ -73,19 +73,9 @@
     X-Robots-Tag = "noindex, nofollow"
 
 [[headers]]
-  for = "/pricing"
-  [headers.values]
-    X-Robots-Tag = "noindex, follow"
-
-[[headers]]
   for = "/pricing.md"
   [headers.values]
-    X-Robots-Tag = "noindex, nofollow"
-
-[[headers]]
-  for = "/calc"
-  [headers.values]
-    X-Robots-Tag = "noindex, nofollow"
+    X-Robots-Tag = "noindex, follow"
 
 [[headers]]
   for = "/llms.txt"

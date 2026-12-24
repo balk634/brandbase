@@ -14,7 +14,7 @@ function Thing({ id }: { id: string }) {
   if (id === 'websites') {
     return (
       <span className="thing thing--phone phone">
-        <span className="phone__screen"><Image src="/images/work/phone/make-my-day.webp" alt="" width={520} height={3333} sizes="(min-width: 900px) 4vw, 7vw" loading="eager" /></span>
+        <span className="phone__screen"><Image src="/images/work/2026-12/phone/make-my-day.webp" alt="" width={520} height={3333} sizes="(min-width: 900px) 4vw, 7vw" loading="eager" /></span>
       </span>
     );
   }
@@ -24,12 +24,12 @@ function Thing({ id }: { id: string }) {
 
 /**
  * What BrandBase does, in one sentence. The coloured words are the way in, each on the colour its page owns.
- * As you scroll, the first of them opens until it is the panel below (HomeDriver).
+ * As you scroll, the first of them opens onto the panel that comes next, passed in as children (HomeDriver).
  */
-export function Hero() {
+export function Hero({ children }: { children: React.ReactNode }) {
   return (
-    <div className="h-open" data-open>
-      <section className="h-say" id="top" data-tone="white" aria-labelledby="page-title">
+    <div className="h-top" data-open>
+      <div className="h-open"><section className="h-say" id="top" data-tone="white" aria-labelledby="page-title">
         <h1 className="h-say__line wrap" id="page-title">
           {hero.parts.map((p, i) => (typeof p === 'string' ? <span key={i}>{p}</span> : (
             <Link prefetch={false} key={i} href={p.href} className="word" data-subject={p.id} style={{ '--i': i } as React.CSSProperties}>
@@ -46,7 +46,11 @@ export function Hero() {
           <p>{hero.note}</p>
         </div>
         <span className="h-open__fill" data-open-fill aria-hidden="true" />
-      </section>
+      </section></div>
+      <div className="h-panel" data-tone="yellow">
+        <span className="h-panel__top" id="systems" />
+        {children}
+      </div>
     </div>
   );
 }

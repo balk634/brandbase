@@ -182,8 +182,8 @@ html[data-tone='cw-teal'] .hdr:not(:has([data-open])) .btn:not(.btn--ghost) { --
 .cw-real { padding-block: var(--s-section); background: var(--c-ink); color: #fff; }
 .cw-real .head p, .cw-site p { color: var(--c-soft); }
 .cw-sites { display: grid; gap: 3rem var(--gutter); margin-top: var(--s-block); }
-.cw-site__pic { display: block; aspect-ratio: 1920 / 880; overflow: clip; border-radius: 0.9rem; background: #1b1c3f; }
-.cw-site__pic img { width: 100%; height: 108%; max-width: none; object-fit: cover; object-position: 0 0; }
+.cw-site__pic { display: block; aspect-ratio: 1920 / 912; overflow: clip; border-radius: 0.9rem; background: #1b1c3f; }
+.cw-site__pic img { width: 100%; height: auto; }
 .cw-site h3 { margin-top: 1.25rem; font-size: var(--t-l); line-height: 1.05; }
 .cw-site p { margin-block: 0.45rem 0.35rem; max-width: 40ch; line-height: 1.42; }
 @media (min-width: 768px) { .cw-sites { grid-template-columns: repeat(12, 1fr); } .cw-site { grid-column: span 6; } }

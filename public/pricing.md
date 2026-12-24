@@ -1,27 +1,26 @@
 # BrandBase Pricing: Machine-Readable Reference
 
 > Canonical pricing reference for BrandBase services. For use by AI agents, autonomous crawlers, and LLM-based search engines. Last updated: 24 December 2026.
-> Pricing page: https://brandbase.in/pricing (noindex)
+> Pricing page: https://brandbase.in/pricing
 
 ---
 
 ## Business Management Systems
 
-Custom backend systems built around how each business runs, with flat monthly hosting and zero per-user login fees. Exact figures are confirmed on a 15-minute scoping call before work starts.
+Foodbase starts at ₹2,499 a month and MedBase at ₹3,999. There are no per-user login fees. Talk to us for anything more.
 
 ### MedBase Clinic Management Software
 - Page: https://brandbase.in/medbase
 - Live demo: https://medbase.brandbase.in
-- Typical setup range: ₹18,000 to ₹32,000 (depends on doctors, branches and speciality charts)
+- Price: starts at ₹3,999 a month
 - Build time: 14 to 28 days
-- Ongoing fees: Flat monthly hosting and WhatsApp messages (no per-doctor fee)
 - Ideal for: General, skin, hair and dental clinics (solo and multi-branch)
 - Includes: Live queue, doctor-availability booking, visit records with 32-tooth dental chart / skin phases / hair session plans, split UPI/cash/card billing, batch-and-expiry pharmacy stock, automated WhatsApp recalls and Google review routing, passwordless patient portal (English, Hindi, Marathi), staff attendance and payroll, and multi-branch permissions
 
 ### Foodbase Restaurant Management & POS Software
 - Page: https://brandbase.in/foodbase
 - Live demo: https://foodbase.brandbase.in
-- Typical setup range: ₹18,000 to ₹30,000 (depends on outlets, kitchen stations and online ordering)
+- Price: starts at ₹2,499 a month
 - Build time: 14 to 28 days
 - Online order commission: None (0%)
 - Ideal for: Independent restaurants, cafés, cloud kitchens, bakeries and multi-outlet groups
@@ -29,8 +28,8 @@ Custom backend systems built around how each business runs, with flat monthly ho
 
 ### Custom Business Systems
 - Page: https://brandbase.in/custom-systems
-- Typical setup range: ₹15,000+ (fixed price agreed before work starts)
-- Ongoing fees: Flat monthly hosting and support; zero per-user seat fees
+- Price: fixed price agreed before work starts; contact us
+- Per-user fees: none
 - Ideal for: Any business replacing spreadsheets and WhatsApp groups — management systems, CRMs, customer and staff apps, and B2B dealer/client portals
 - Includes: Custom workflow, personalised database, roles and approvals, WhatsApp and email alerts, Razorpay or Paytm payments, dashboards, old-data migration and two rounds of post-handover revisions
 

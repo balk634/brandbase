@@ -13,12 +13,6 @@ export type PageHero = {
   ledger?: { k: string; v: string }[];
 };
 
-type Moment = {
-  time: string; // 24h clock or a short phrase ("6 months on")
-  title: string;
-  heard: { text: string; by: string }; // spoken, front of house
-  record: { kind: string; row: [string, string, string] }; // recorded, back office
-};
 
 type Screen = { src: string; alt: string; width: number; height: number; caption: string };
 
@@ -42,20 +36,13 @@ export type SystemPage = {
   path: string;
   meta: { title: string; description: string };
   hero: PageHero;
-  day: {
-    title: string;
-    intro: string;
-    moments: Moment[];
-  };
   modules: {
     title: string;
     intro: string;
     planOptions?: PlanOption[];
     platforms?: PlatformOption[];
-    cadence?: { title: string; rows: { k: string; v: string }[] };
     items: { name: string; line: string; inside: [string, string] }[];
     screen: Screen;
-    fitted: { title: string; items: { name: string; line: string }[] };
   };
   /** A look at the running product, with a link to its live demo. Placeholder screens show an empty frame until the file is added. */
   demo?: {
@@ -91,55 +78,6 @@ export const clinic: SystemPage = {
     intro:
       'MedBase runs the clinic from one place: the live queue, visit records, bills, medicine stock and WhatsApp messages. Made for general, skin, hair and dental clinics, and fitted to how yours already works.',
   },
-  day: {
-    title: 'One patient, one morning. Nothing written twice.',
-    intro:
-      'Follow a single visit through the clinic. Above the line is what the patient hears. Below it is what MedBase keeps, without anyone copying it across.',
-    moments: [
-      {
-        time: '09:41',
-        title: 'She books online. The slot already knows the doctor’s leave.',
-        heard: { text: 'You’re booked with Dr. Kulkarni tomorrow at 10:30. Need another time? Change it from your patient link.', by: 'Sent to the patient, WhatsApp' },
-        record: { kind: 'Appointments', row: ['Appt 0193', 'Wed 10:30', 'Confirmed'] },
-      },
-      {
-        time: '10:24',
-        title: 'She checks in. Every screen in the clinic sees her.',
-        heard: { text: 'You’re checked in. Two patients are ahead of you.', by: 'Told at the desk, from the live board' },
-        record: { kind: 'Live queue', row: ['Visit 014', 'Waiting', '2 ahead'] },
-      },
-      {
-        time: '10:52',
-        title: 'The doctor has every past visit before she sits down.',
-        heard: { text: 'Your prescription from today’s visit is attached. Take it with you to the chemist.', by: 'Sent to the patient, WhatsApp' },
-        record: { kind: 'Visit', row: ['Rx 3 items', 'Vitals saved', 'Recall 6 mo'] },
-      },
-      {
-        time: '11:05',
-        title: 'The bill is waiting at the desk. Nobody types it again.',
-        heard: { text: 'Payment received, thank you. Your receipt is attached.', by: 'Sent to the patient, WhatsApp' },
-        record: { kind: 'Billing', row: ['Bill 2214', 'UPI and cash', 'Paid'] },
-      },
-      {
-        time: '11:06',
-        title: 'The medicine comes off the oldest batch first.',
-        heard: { text: 'Amoxicillin 500 is down to 12 strips. Batch B12 expires next month.', by: 'Shown in pharmacy stock' },
-        record: { kind: 'Pharmacy', row: ['Amox 500', '−2 strips', 'Batch B12'] },
-      },
-      {
-        time: 'That evening',
-        title: 'She rates the visit. Happy patients are sent to Google.',
-        heard: { text: 'Glad today went well. Would you share it in a Google review?', by: 'Asked after a five star rating' },
-        record: { kind: 'Feedback', row: ['5 stars', 'To Google', 'Done'] },
-      },
-      {
-        time: 'Six months on',
-        title: 'She’s due. MedBase remembers, so the desk doesn’t have to.',
-        heard: { text: 'It’s been six months since your last check-up. Book a slot from your patient link.', by: 'Sent to the patient, WhatsApp' },
-        record: { kind: 'Recall', row: ['Check-up', 'Due today', 'Sent'] },
-      },
-    ],
-  },
   modules: {
     title: 'What’s inside.',
     intro: 'Nine parts on one database. Start with the ones you need and switch on the rest when the clinic is ready.',
@@ -155,16 +93,6 @@ export const clinic: SystemPage = {
       { name: 'Branches and permissions', line: 'Every branch under one account. You decide who can void a bill, export data or edit notes.', inside: ['Audit trail', 'Your accent colour'] },
     ],
     screen: clinicSystem.screen,
-    fitted: {
-      title: 'Fitted to your speciality',
-      items: [
-        { name: 'Dental', line: '32 tooth chart and lab tracking' },
-        { name: 'Skin', line: 'Treatment plans in phases' },
-        { name: 'Hair', line: 'Plans session by session' },
-        { name: 'General', line: 'Recalls and follow-ups' },
-        { name: 'Groups', line: 'Every branch, one login' },
-      ],
-    },
   },
   demo: {
     href: 'https://medbase.brandbase.in',
@@ -210,7 +138,8 @@ export const clinic: SystemPage = {
       { q: 'Can I try it before we talk?', a: 'Yes. Open the demo at medbase.brandbase.in and move a few patients through a sample clinic. Then call us with what yours does differently.' },
       { q: 'Can you move our patient list over from Excel?', a: 'Yes. Send us the sheet. We clean it up and bring your patients and their past visits into MedBase before you go live.' },
       { q: 'Can patients use it themselves?', a: 'Yes. Each patient gets a link or a QR on their receipt. They see their visits and prescriptions, pay dues and book or move appointments, in English, Hindi or Marathi. No password to remember.' },
-      { q: 'Do you charge per doctor or per login?', a: 'No. You pay for the build, then a flat fee for hosting and WhatsApp messages. Add a doctor and the bill stays the same.' },
+      { q: 'Do you charge per doctor or per login?', a: 'No. Add a doctor and the bill stays the same.' },
+      { q: 'How much does MedBase cost?', a: 'Pricing starts at ₹3,999 a month. Talk to us and we’ll work out the number for your clinic.' },
       { q: 'Is patient data safe?', a: 'Your records sit in their own encrypted database, backed up every day. Each staff member sees only what you allow, and every change is logged with who made it.' },
     ],
   },
@@ -232,55 +161,6 @@ export const restaurant: SystemPage = {
     intro:
       'Foodbase puts table bookings, your own delivery and pickup orders, the kitchen screen and dine-in billing in one place. No commission on orders, and the floor and the pass read from the same board.',
   },
-  day: {
-    title: 'One Saturday night at the pass.',
-    intro:
-      'Follow a booked table and a delivery order through one service. Above the line is what the guest or the floor sees. Below it is what Foodbase keeps, without anyone shouting across the pass.',
-    moments: [
-      {
-        time: '19:12',
-        title: 'A table for four, booked from your website.',
-        heard: { text: 'Your table for four is confirmed for Saturday at 8:00 pm. Need to change it? Use the link in this email.', by: 'Sent to the guest, email' },
-        record: { kind: 'Reservations', row: ['Table 6', 'Sat 20:00', 'Confirmed'] },
-      },
-      {
-        time: '19:12',
-        title: 'You hear about it before the guest closes the tab.',
-        heard: { text: 'New booking: Table 6, four guests, Saturday 8:00 pm.', by: 'Sent to the owner, Telegram' },
-        record: { kind: 'Alerts', row: ['Booking', 'Telegram', 'Sent'] },
-      },
-      {
-        time: '20:18',
-        title: 'Their order goes onto the kitchen screen, dish by dish.',
-        heard: { text: 'Table 6: two dan dan noodles, one gyoza, one crispy chicken. Extra chilli on the side.', by: 'Shown on the kitchen display' },
-        record: { kind: 'Kitchen', row: ['Ticket 6589', '4 items', 'Cooking'] },
-      },
-      {
-        time: '20:26',
-        title: 'A delivery order comes in. The address is checked first.',
-        heard: { text: 'Order 9412 is confirmed. Follow it here while it’s cooked and sent out.', by: 'Sent to the customer, email' },
-        record: { kind: 'Delivery', row: ['Order 9412', '4.2 km', 'In range'] },
-      },
-      {
-        time: '20:40',
-        title: 'The last gyoza of the day sells. It leaves the menu by itself.',
-        heard: { text: 'Shiitake gyoza is sold out for today.', by: 'Shown on the online menu' },
-        record: { kind: 'Stock', row: ['Gyoza', 'Limit 40', 'Sold out'] },
-      },
-      {
-        time: '21:35',
-        title: 'They settle at the counter. Table 6 is free again.',
-        heard: { text: 'Table 6 settled by UPI. Ready for the next guests.', by: 'Shown on POS and tables' },
-        record: { kind: 'Billing', row: ['Table 6', 'Paid', 'Free'] },
-      },
-      {
-        time: 'Monday morning',
-        title: 'The weekend is already counted.',
-        heard: { text: 'Saturday: orders, bookings, top dishes and repeat guests, ready to download.', by: 'Shown in sales reports' },
-        record: { kind: 'Reports', row: ['Saturday', 'Revenue', 'CSV ready'] },
-      },
-    ],
-  },
   modules: {
     title: 'What’s inside.',
     intro: 'Six parts on one database. It runs on any tablet, laptop or phone your floor already uses.',
@@ -293,15 +173,6 @@ export const restaurant: SystemPage = {
       { name: 'Reports and alerts', line: 'Revenue, orders, bookings and repeat guests, ready to download. Every new order and booking pings you on Telegram.', inside: ['CSV export', 'Telegram alerts'] },
     ],
     screen: restaurantSystem.screen,
-    fitted: {
-      title: 'Fitted to your kitchen',
-      items: [
-        { name: 'Cafés', line: 'Pickup orders and walk-in bills' },
-        { name: 'Fine dining', line: 'Bookings and floor tables' },
-        { name: 'Cloud kitchens', line: 'Delivery with a radius check' },
-        { name: 'Groups', line: 'Every outlet, one dashboard' },
-      ],
-    },
   },
   demo: {
     href: 'https://foodbase.brandbase.in',
@@ -347,6 +218,7 @@ export const restaurant: SystemPage = {
     title: 'Restaurant questions.',
     note: 'Running a busy service? Call us and ask how we set up your pass.',
     items: [
+      { q: 'How much does Foodbase cost?', a: 'Pricing starts at ₹2,499 a month. Talk to us and we’ll work out the number for your restaurant.' },
       { q: 'Can I try it before we talk?', a: 'Yes. Open the demo at foodbase.brandbase.in, take an order at a table and watch it reach the kitchen screen.' },
       { q: 'Do you take a cut of online orders?', a: 'No. Customers order from your own menu and pay through Razorpay or on delivery. There is no commission per order.' },
       { q: 'Can guests change a booking?', a: 'Yes. Every booking email carries a link to check, move or cancel it. No account or password needed.' },
@@ -360,7 +232,7 @@ export const restaurant: SystemPage = {
 
 const customSystem = systems.items.find((s) => s.id === 'custom')!;
 
-/** A deal tracker we built, shown as an example (no client or product names). Used on custom systems and Our work. */
+/** A deal tracker we built, shown as an example (no client or product names). Used on custom systems. */
 const dealTrackerScreens: NonNullable<SystemPage['demo']>['screens'] = [
   { ...customSystem.screen, name: 'One deal' },
   { src: '/images/products/custom/conversation.png', alt: 'Custom deal tracker conversation log, with the assistant answering a question about a warning', width: 1381, height: 762, caption: 'Deal tracker / Conversation', name: 'Conversation, with the assistant' },
@@ -372,7 +244,7 @@ export const customSystems: SystemPage = {
   meta: {
     title: 'Custom software, CRMs and B2B systems | BrandBase',
     description:
-      'Management systems, CRMs, customer and staff apps, and B2B software, built from a blank page around how your business works. From ₹15,000, no per-user fees.',
+      'Management systems, CRMs, customer and staff apps, and B2B software, built from a blank page around how your business works. No per-user fees.',
   },
   hero: {
     where: 'Custom systems',
@@ -380,49 +252,6 @@ export const customSystems: SystemPage = {
     title: 'Software built around your business.',
     intro:
       'Management systems, CRMs, apps for your customers and staff, and B2B software for the businesses you sell to. Built from a blank page around how you already work, not bent to fit a template. The code and data are yours.',
-  },
-  day: {
-    title: 'Whatever your business runs on.',
-    intro:
-      'A few of the kinds of software we build. Above the line is what people see and hear. Below it is what the system keeps. Yours is built around your own work, whatever that is.',
-    moments: [
-      {
-        time: 'Management system',
-        title: 'Run the whole operation from one place.',
-        heard: { text: 'Order 5521 is packed and assigned to Ravi for delivery this afternoon.', by: 'Shown to the operations team' },
-        record: { kind: 'Operations', row: ['Order 5521', 'Packed', 'Assigned'] },
-      },
-      {
-        time: 'CRM',
-        title: 'Every lead followed up, nobody forgotten.',
-        heard: { text: 'Follow up with Mehta Traders today. Their quote expires on Friday.', by: 'Reminder to the sales team, WhatsApp' },
-        record: { kind: 'Pipeline', row: ['Lead 218', 'Quote sent', 'Follow up'] },
-      },
-      {
-        time: 'Customer app',
-        title: 'Your customers book, order and track on their phone.',
-        heard: { text: 'Your service visit is booked for Thursday at 11:00. Track the technician from this link.', by: 'Sent to the customer, from your app' },
-        record: { kind: 'Bookings', row: ['Visit 0907', 'Thu 11:00', 'Confirmed'] },
-      },
-      {
-        time: 'B2B software',
-        title: 'Dealers and clients order from their own login.',
-        heard: { text: 'Your reorder of 40 cartons is confirmed at your agreed rate. Dispatch is tomorrow.', by: 'Sent to the dealer, from the portal' },
-        record: { kind: 'Dealer orders', row: ['Dealer 044', '40 cartons', 'Confirmed'] },
-      },
-      {
-        time: 'Staff app',
-        title: 'Your team works from their phones, not a group chat.',
-        heard: { text: 'Site 12 installation is done. Photos and the customer’s sign-off are uploaded.', by: 'Sent from the field team’s app' },
-        record: { kind: 'Field jobs', row: ['Site 12', 'Installed', 'Signed off'] },
-      },
-      {
-        time: 'Owner’s view',
-        title: 'You see how the business is doing without asking.',
-        heard: { text: 'Three deliveries are running late today. Two quotes are waiting on your approval.', by: 'Sent to the owner, every evening' },
-        record: { kind: 'Dashboard', row: ['Today', '3 late', '2 to approve'] },
-      },
-    ],
   },
   modules: {
     title: 'What we build.',
@@ -439,15 +268,6 @@ export const customSystems: SystemPage = {
       { name: 'Your existing tools', line: 'We connect the tools you already use and bring your old data across, so nothing starts from zero.', inside: ['Stack integrations', 'Data brought across'] },
     ],
     screen: customSystem.screen,
-    fitted: {
-      title: 'Built for your kind of business',
-      items: [
-        { name: 'Sales teams', line: 'CRM, quotes and follow-ups' },
-        { name: 'Operations', line: 'Stock, orders and dispatch' },
-        { name: 'B2B sellers', line: 'Dealer and client portals' },
-        { name: 'Service businesses', line: 'Bookings and field teams' },
-      ],
-    },
   },
   demo: {
     href: '/contact',
@@ -473,7 +293,6 @@ export const customSystems: SystemPage = {
     title: 'From idea to working software.',
     facts: [
       { k: 'We reply', v: 'Within 24 hours' },
-      { k: 'Builds start at', v: '₹15,000' },
       { k: 'Price', v: 'Fixed, before work starts' },
       { k: 'Staff logins', v: 'No per-user fees' },
     ],
@@ -490,8 +309,8 @@ export const customSystems: SystemPage = {
     items: [
       { q: 'What kind of software can you build?', a: 'Management systems, CRMs, apps for customers and staff, and B2B software such as dealer and client portals. If your business runs on it, we can build it around how you work.' },
       { q: 'Can you build B2B software?', a: 'Yes. Portals where your dealers, distributors or clients log in, see their own prices, place orders and download invoices, connected to the system your team uses.' },
-      { q: 'How much does it cost?', a: 'Builds start at ₹15,000. The price depends on what the software does, the data it holds and what it connects to. After a 15 minute call we give you a fixed price before any work starts.' },
-      { q: 'Do you charge per user?', a: 'No. Add as many logins as you need. Hosting and support are a separate monthly fee.' },
+      { q: 'How much does it cost?', a: 'It depends on what the software does, the data it holds and what it connects to. Talk to us: after a 15 minute call we give you a fixed price before any work starts.' },
+      { q: 'Do you charge per user?', a: 'No. Add as many logins as you need.' },
       { q: 'Who owns the software?', a: 'You do. The code and the data are yours.' },
       { q: 'What if our needs change later?', a: 'Two rounds of changes are included after hand over. After that we keep building with you as the business grows.' },
     ],
@@ -517,49 +336,6 @@ export const staticSites: SystemPage = {
       { k: 'Launch', v: 'Under 14 business days' },
       { k: 'Billing', v: 'Monthly or annual' },
       { k: 'Upfront fee', v: 'None' },
-    ],
-  },
-  day: {
-    title: 'One visitor on her phone. Forty seconds to your desk.',
-    intro:
-      'Follow someone looking you up before they step out. Above the line is what they see on their screen. Below it is what the site logs and sends to you.',
-    moments: [
-      {
-        time: '0:00',
-        title: 'She searches your business name on her phone.',
-        heard: { text: 'Make My Day Café · Coffee and bakery · Open until 10:00 pm', by: 'Shown on Google Search' },
-        record: { kind: 'Search', row: ['Local query', 'Schema hit', 'Opened'] },
-      },
-      {
-        time: '0:04',
-        title: 'Your site opens fast on mobile data.',
-        heard: { text: 'Single-origin coffee and house bakes, five minutes from the station.', by: 'Shown on the opening screen' },
-        record: { kind: 'Visit', row: ['Static page', 'Mobile view', 'Loaded'] },
-      },
-      {
-        time: '0:09',
-        title: 'She checks today’s hours, menu and directions.',
-        heard: { text: 'Open daily, 8:00 am to 10:00 pm. Tap for the map or full menu.', by: 'Shown on the site' },
-        record: { kind: 'Page view', row: ['Menu + map', 'Phone view', 'Read'] },
-      },
-      {
-        time: '0:21',
-        title: 'She sends an enquiry from the page.',
-        heard: { text: 'Hi, do you take pastry box pre-orders for 15 people on Friday morning?', by: 'Sent by the visitor, form' },
-        record: { kind: 'Enquiry', row: ['Web form', 'Fri order', 'Forwarded'] },
-      },
-      {
-        time: '0:40',
-        title: 'The enquiry lands straight in your business inbox.',
-        heard: { text: 'New website enquiry: Friday pastry box for 15. Reply directly to the customer.', by: 'Forwarded to your desk' },
-        record: { kind: 'Inbox', row: ['Lead logged', 'Email sent', '0:40'] },
-      },
-      {
-        time: 'Next day',
-        title: 'You send a new menu price, and it goes live.',
-        heard: { text: 'Updated your weekend hours and pastry list on the live site.', by: 'Sent by BrandBase, WhatsApp' },
-        record: { kind: 'Update', row: ['Menu edit', 'Deployed', 'Same day'] },
-      },
     ],
   },
   modules: {
@@ -597,20 +373,11 @@ export const staticSites: SystemPage = {
       { name: 'Ongoing upkeep', line: 'Security patches, maintenance and copy or photo updates handled when you reach out.', inside: ['Security patches', 'Direct support'] },
     ],
     screen: {
-      src: '/images/work/cafe-coffee.jpg',
+      src: '/images/work/2026-12/make-my-day.jpg',
       alt: 'Make My Day Café static website built by BrandBase',
       width: 1920,
       height: 912,
       caption: 'Make My Day Café / Live site',
-    },
-    fitted: {
-      title: 'Fitted to your trade',
-      items: [
-        { name: 'Clinics', line: 'Hours, treatments and call link' },
-        { name: 'Cafés', line: 'Live menu and map directions' },
-        { name: 'Hotels', line: 'Rooms, tariff and enquiry form' },
-        { name: 'Schools', line: 'Admissions info and notice page' },
-      ],
     },
   },
   fit: {
@@ -671,49 +438,6 @@ export const customWeb: SystemPage = {
     intro:
       'Custom Next.js websites designed from scratch with built-in appointment booking, dynamic CMS pages, lead capture and structured search schema.',
   },
-  day: {
-    title: 'One booking on the site. Inside your system.',
-    intro:
-      'Follow a visitor booking an appointment through a custom clinic site. Above the line is what they see on their phone. Below it is what updates inside your office.',
-    moments: [
-      {
-        time: '10:08',
-        title: 'She opens the treatment page and picks a slot.',
-        heard: { text: 'Skin consultation, 20 minutes. Choose an open morning slot.', by: 'Shown on the booking page' },
-        record: { kind: 'Booking', row: ['Consult', 'Slot picked', 'Pending'] },
-      },
-      {
-        time: '10:09',
-        title: 'She confirms Tuesday at 11:30 from your real calendar.',
-        heard: { text: 'Booked for Tuesday at 11:30. Complete your intake form before you arrive.', by: 'Sent to the patient, WhatsApp' },
-        record: { kind: 'Calendar', row: ['Tue 11:30', 'Slot locked', 'Confirmed'] },
-      },
-      {
-        time: '10:10',
-        title: 'Her booking lands straight in your staff dashboard.',
-        heard: { text: 'New online booking: Tuesday 11:30 consult. Intake form attached.', by: 'Shown on the desk screen' },
-        record: { kind: 'Dashboard', row: ['Lead 408', 'Front desk', 'Assigned'] },
-      },
-      {
-        time: '10:12',
-        title: 'She signs in to the portal and uploads a past report.',
-        heard: { text: 'Report uploaded. Your doctor can review it before Tuesday’s visit.', by: 'Shown in the patient portal' },
-        record: { kind: 'Portal', row: ['Report PDF', 'Patient ID', 'Attached'] },
-      },
-      {
-        time: '14:30',
-        title: 'Your staff update a service page in the CMS without code.',
-        heard: { text: 'Updated clinic hours and added two treatment guides to the live site.', by: 'Published from the CMS' },
-        record: { kind: 'CMS update', row: ['Service page', 'Text + media', 'Live'] },
-      },
-      {
-        time: 'Two days on',
-        title: 'After the visit, she logs back in for her follow-up notes.',
-        heard: { text: 'Your visit summary and care plan are ready in your portal.', by: 'Sent to the patient, email' },
-        record: { kind: 'Follow-up', row: ['Portal login', 'Notes shared', 'Viewed'] },
-      },
-    ],
-  },
   modules: {
     title: 'What’s inside.',
     intro: 'Custom UI, clean Next.js code and real business plumbing, all owned by you from day one.',
@@ -726,20 +450,11 @@ export const customWeb: SystemPage = {
       { name: 'Hosting and care', line: 'Free hosting setup, branded email configuration, two free revisions and monthly support plans.', inside: ['Two free revisions', 'Support plans'] },
     ],
     screen: {
-      src: '/images/work/clinic.jpg',
+      src: '/images/work/2026-12/lumen.jpg',
       alt: 'Lumen Clinic custom website with online booking and patient portal',
       width: 1920,
       height: 912,
       caption: 'Lumen Clinic / Live site',
-    },
-    fitted: {
-      title: 'Fitted to your trade',
-      items: [
-        { name: 'Clinics', line: 'Doctor slots and patient portal' },
-        { name: 'Restaurants', line: 'Table holds and floor dashboard' },
-        { name: 'Hotels', line: 'Room booking and guest admin' },
-        { name: 'Schools', line: 'News, galleries and parent portal' },
-      ],
     },
   },
   fit: {
@@ -800,49 +515,6 @@ export const ecommerce: SystemPage = {
     intro:
       'Custom Shopify, WooCommerce or headless Next.js stores with clean product pages, gateway checkout, live inventory sync and automated shipping labels.',
   },
-  day: {
-    title: 'One product found. Packed and reordered.',
-    intro:
-      'Follow a single order from catalogue search to dispatch. Above the line is what the buyer sees. Below it is what your store updates on its own.',
-    moments: [
-      {
-        time: '15:02',
-        title: 'She finds the product from Google Shopping on her phone.',
-        heard: { text: 'House Roast Espresso, 500 g whole bean. In stock and ready to ship.', by: 'Shown on the product page' },
-        record: { kind: 'Catalogue', row: ['SKU 104', '500 g pack', 'Viewed'] },
-      },
-      {
-        time: '15:04',
-        title: 'She adds two packs to her bag and enters a coupon.',
-        heard: { text: 'Two packs in bag. Discount code applied; shipping calculated at checkout.', by: 'Shown in the cart drawer' },
-        record: { kind: 'Cart', row: ['Qty 2', 'Promo used', 'Checkout'] },
-      },
-      {
-        time: '15:06',
-        title: 'She pays by UPI in two taps.',
-        heard: { text: 'Order 882 confirmed. We’re packing your two packs now.', by: 'Sent to the buyer, WhatsApp' },
-        record: { kind: 'Payment', row: ['Order 882', 'UPI paid', 'Confirmed'] },
-      },
-      {
-        time: '15:07',
-        title: 'Inventory drops across every channel without manual edits.',
-        heard: { text: 'Order 882 queued for packing. Shipping label generated for dispatch.', by: 'Shown in the store admin' },
-        record: { kind: 'Inventory', row: ['SKU 104', '−2 units', 'Label ready'] },
-      },
-      {
-        time: 'Next day',
-        title: 'The parcel leaves with a tracking link sent to her phone.',
-        heard: { text: 'Order 882 has shipped. Track your parcel with the link below.', by: 'Sent to the buyer, update' },
-        record: { kind: 'Dispatch', row: ['Order 882', 'Shipped', 'Tracking on'] },
-      },
-      {
-        time: 'Thirty days on',
-        title: 'A month later, the store brings her back to reorder.',
-        heard: { text: 'Running low on House Roast? Reorder your two 500 g packs in two taps.', by: 'Sent to the buyer, email' },
-        record: { kind: 'Reorder', row: ['SKU 104', 'Repeat link', 'Sent'] },
-      },
-    ],
-  },
   modules: {
     title: 'What’s inside.',
     intro: 'From storefront UI to inventory, shipping labels and product CMS, built to run cleanly from ten SKUs upwards.',
@@ -875,20 +547,11 @@ export const ecommerce: SystemPage = {
       { name: 'Security and backups', line: 'PCI-compliant checkout, SSL, automated backups, two free revisions and ongoing care.', inside: ['SSL and backups', 'Two free revisions'] },
     ],
     screen: {
-      src: '/images/work/caelum.jpg',
+      src: '/images/work/2026-12/caelum.jpg',
       alt: 'Caelum storefront and order management build by BrandBase',
       width: 1920,
       height: 912,
       caption: 'Caelum / Order management',
-    },
-    fitted: {
-      title: 'Fitted to your catalogue',
-      items: [
-        { name: 'D2C brands', line: 'Headless Next.js storefronts' },
-        { name: 'Food brands', line: 'Fresh packs and local dispatch' },
-        { name: 'Retail shops', line: 'One stock count for shop and site' },
-        { name: 'Digital goods', line: 'Instant checkout and delivery' },
-      ],
     },
   },
   fit: {
@@ -954,60 +617,9 @@ export const brand: SystemPage = {
       { k: 'Masters', v: 'Saved in your Drive' },
     ],
   },
-  day: {
-    title: 'One café, one month on Instagram.',
-    intro:
-      'Follow thirty days from shoot list to monthly wrap. Above the line is what followers ask or read on your feed. Below it is the calendar and asset vault kept behind the scenes.',
-    moments: [
-      {
-        time: 'Day 2 · Audit',
-        title: 'Your profile bio, links and visual kit are aligned.',
-        heard: { text: 'Specialty coffee and all-day kitchen in Bandra. Menu and table bookings below.', by: 'Shown on your Instagram profile' },
-        record: { kind: 'Visual kit', row: ['Figma kit', 'Bio + links', 'Approved'] },
-      },
-      {
-        time: 'Day 5 · Shoot',
-        title: 'A customer question on the counter becomes this week’s shoot brief.',
-        heard: { text: 'Do you bake your sourdough in house every morning?', by: 'Asked by a guest, turned into a reel' },
-        record: { kind: 'Shot list', row: ['Raw clips', 'Phone video', 'Received'] },
-      },
-      {
-        time: 'Day 10 · Edit',
-        title: 'Your raw phone clips are cut, captioned and approved in advance.',
-        heard: { text: 'Three hours of morning fermentation, baked at 7 am sharp.', by: 'Script and hook approved for Reel 02' },
-        record: { kind: 'Calendar', row: ['Reel 02', 'Captions OK', 'Scheduled'] },
-      },
-      {
-        time: 'Day 14 · Post',
-        title: 'The reel goes live when your regulars are scrolling.',
-        heard: { text: 'Fresh trays hit the counter at 7:30 am. Save this for Sunday morning.', by: 'Seen by followers, Instagram' },
-        record: { kind: 'Published', row: ['Reel 02', 'Fri 18:30', 'Live'] },
-      },
-      {
-        time: 'Day 14 · DM',
-        title: 'A follower replies to the reel and gets routed to your table desk.',
-        heard: { text: 'Can we book a table for six tomorrow at 11:00 am?', by: 'Sent by a follower, Instagram DM' },
-        record: { kind: 'Enquiry', row: ['DM screened', 'Table desk', 'Handed off'] },
-      },
-      {
-        time: 'Month end',
-        title: 'Your monthly summary and every master file stay in your Drive.',
-        heard: { text: 'All 4K video masters, post graphics and next month’s calendar are ready for review.', by: 'Monthly wrap sent to the owner' },
-        record: { kind: 'Asset vault', row: ['Month 01', 'Drive saved', 'Report sent'] },
-      },
-    ],
-  },
   modules: {
     title: 'What’s inside.',
     intro: 'Month one sets the visual kit and 90-day roadmap. Every month after runs on pre-approved calendars.',
-    cadence: {
-      title: 'Monthly rhythm',
-      rows: [
-        { k: 'Month 01', v: 'Channel audit, voice guide and reusable Figma templates' },
-        { k: 'Weekly edit', v: 'Phone footage turned into captioned reels with pre-approval' },
-        { k: 'Drive archive', v: 'All 4K video masters, graphics and monthly wraps stored in your folder' },
-      ],
-    },
     items: [
       { name: 'Figma design kit', line: 'Typography rules, colour palette, grid templates and story highlight covers in Figma.', inside: ['Brand palette', 'Reusable templates'] },
       { name: 'Short-form video', line: 'Raw phone footage edited into reels with human hooks, pacing cuts and clean audio.', inside: ['Phone clips welcome', 'Human scripts'] },
@@ -1017,20 +629,11 @@ export const brand: SystemPage = {
       { name: 'Drive asset vault', line: 'All 4K MP4 masters, graphics and Figma files stored permanently in your Google Drive.', inside: ['100% client vault', 'Monthly report'] },
     ],
     screen: {
-      src: '/images/work/barooq.jpg',
+      src: '/images/work/2026-12/baaroq.jpg',
       alt: 'Baaroq Café visual presence and website built by BrandBase',
       width: 1920,
       height: 912,
       caption: 'Baaroq / Live site',
-    },
-    fitted: {
-      title: 'Fitted to your business',
-      items: [
-        { name: 'Clinics', line: 'Doctor explainers and patient trust' },
-        { name: 'Cafés', line: 'Kitchen reels and weekend menus' },
-        { name: 'Founders', line: 'LinkedIn notes in your own voice' },
-        { name: 'Retail brands', line: 'Launches aligned with your store' },
-      ],
     },
   },
   fit: {
@@ -1079,25 +682,24 @@ export const brand: SystemPage = {
 
 export const workPage = {
   meta: {
-    title: 'Our work: live websites and systems | BrandBase',
+    title: 'Our work: websites and systems we’ve designed | BrandBase',
     description:
-      'Live websites and business systems by BrandBase for clinics, cafés, restaurants, hotels, gyms and schools. Every one is running. Open any of them on your phone.',
+      'Some of the websites and business systems BrandBase has designed for clinics, cafés, restaurants, hotels, gyms and schools. Open any of them on your phone.',
   },
   hero: {
     where: 'Our work',
     crumb: [{ label: 'Home', href: '/' }, { label: 'The studio' }, { label: 'Our work' }],
-    title: 'Nine sites, all live. Open any of them.',
-    intro: 'Each one is run by a real business. Try them on your phone, then come back and tell us about yours.',
+    title: 'Some of the things we’ve designed.',
+    intro: 'A few to show you. Try them on your phone, then come back and tell us about yours.',
   } satisfies PageHero,
   index: {
     filter: 'Show',
     all: 'All',
     visit: 'Open the site',
-    showing: (n: number) => `Showing ${n} live ${n === 1 ? 'site' : 'sites'}`,
   },
   backOffices: {
-    title: 'And the systems behind them.',
-    intro: 'Some of these businesses run on systems we built too. These are the screens their staff open every morning.',
+    title: 'And some of our systems.',
+    intro: 'The screens the staff open every morning.',
     screens: systems.items.map((s) => ({ ...s.screen, name: ({ '/medbase': 'MedBase', '/foodbase': 'Foodbase' } as Record<string, string>)[s.href] ?? s.name, href: s.href })),
   },
   custom: {
@@ -1105,8 +707,6 @@ export const workPage = {
     intro: 'One of many: a deal tracker we built this way, for teams running mergers and acquisitions. Every deal moves through five gates, the numbers sit beside their source files, and an assistant answers questions about any deal.',
     href: '/custom-systems',
     cta: 'See custom systems',
-    host: 'A custom system',
-    screens: dealTrackerScreens,
   },
 };
 
@@ -1132,7 +732,7 @@ export const aboutPage = {
     body: [
       'A clinic gets a hospital system with ninety screens and uses four. A restaurant pays every month for a CRM built for sales teams. So the real work goes back to the notebook, the spreadsheet and the WhatsApp group, and somebody stays late copying it all across.',
       'We start by watching. How a request comes in, who writes it down, where it gets lost. Then we build that, and nothing more. When the business grows, we add the next piece.',
-      'Our websites are live for clinics, cafés, restaurants, hotels, a gym and schools, from Mumbai to Patna.',
+      'We’ve designed websites for clinics, cafés, restaurants, hotels, gyms and schools.',
     ],
   },
   rules: {
@@ -1215,26 +815,25 @@ export const contactPage = {
 
 export const pricingPage = {
   meta: {
-    title: 'Pricing: system build ranges and what is included | BrandBase',
+    title: 'Pricing from ₹2,499 a month: Foodbase and MedBase | BrandBase',
     description:
-      'Custom business management systems start at ₹15,000. See typical build ranges for clinics, restaurants and custom workflows, with zero per-user fees.',
+      'Foodbase restaurant software starts at ₹2,499 a month and MedBase clinic software at ₹3,999. For custom systems and websites, talk to us.',
   },
   hero: {
     where: 'Pricing',
     crumb: [{ label: 'Home', href: '/' }, { label: 'Pricing' }],
-    title: 'Custom systems start at ₹15,000.',
-    intro:
-      'No packages to pick from. We scope each system around how your business works, then give you a fixed price before any work starts.',
+    title: 'Pricing starts at ₹2,499 a month.',
+    intro: 'That’s Foodbase. MedBase starts at ₹3,999. For anything else, tell us how your business runs and we’ll talk it through.',
   } satisfies PageHero,
   board: {
-    title: 'Typical build ranges.',
-    intro: 'Your industry, features and whether a website is included set the final price. Exact figures are confirmed on a 15-minute call.',
+    title: 'What do you run?',
+    intro: 'Pick the closest one. We’ll go through the rest with you on a 15-minute call.',
     rows: [
       {
         subject: 'medbase',
         name: 'Clinic system (MedBase)',
-        price: '₹18,000 to ₹32,000',
-        note: 'Depending on the number of doctors and branches, speciality charts such as dental, and which parts you switch on.',
+        price: 'From ₹3,999',
+        note: 'A month.',
         inside: ['Live queue and appointments', 'Visit records', 'Billing and accounts', 'Pharmacy stock', 'WhatsApp and reviews'],
         href: '/medbase',
         cta: 'See MedBase',
@@ -1242,8 +841,8 @@ export const pricingPage = {
       {
         subject: 'foodbase',
         name: 'Restaurant and café (Foodbase)',
-        price: '₹18,000 to ₹30,000',
-        note: 'Depending on the number of outlets, kitchen stations, and whether you take delivery and pickup orders online.',
+        price: 'From ₹2,499',
+        note: 'A month.',
         inside: ['Table bookings', 'Online orders, no commission', 'Kitchen display', 'Dine-in billing', 'Sales reports'],
         href: '/foodbase',
         cta: 'See Foodbase',
@@ -1251,8 +850,8 @@ export const pricingPage = {
       {
         subject: 'custom',
         name: 'Custom business system',
-        price: '₹15,000+',
-        note: 'Depending on your custom workflow, database complexity, integrations and whether a frontend website is included.',
+        price: 'Let’s talk',
+        note: 'Built around the way you already work.',
         inside: ['Custom workflow', 'Personalised database', 'Custom statuses and alerts', 'Stack integrations', 'Responsive dashboard'],
         href: '/custom-systems',
         cta: 'See custom systems',
@@ -1260,40 +859,39 @@ export const pricingPage = {
       {
         subject: 'websites',
         name: 'Websites and extras',
-        price: 'Priced on scope',
-        note: 'Add-on pricing is discussed during your scoping call, with no surprises.',
+        price: 'Let’s talk',
+        note: 'It depends on what the site has to do.',
         inside: ['Website design and build', 'Google Maps visibility', 'Initial social content batch'],
         href: '/website-solutions/custom-web-design',
         cta: 'See websites',
       },
     ],
-    alwaysTitle: 'Included with every system build',
+    alwaysTitle: 'Included with every system',
     always: [
-      'Custom backend system built for your business type, not a generic template',
+      'A backend built for your business type, not a generic template',
       'WhatsApp automation for reminders, invoices and follow-ups',
       'Staff training and complete setup support',
-      'Ongoing hosting and technical support on a separate monthly fee',
       '2 rounds of revisions on database fields and dashboard layout',
     ],
   },
   faq: {
     title: 'Pricing questions.',
-    note: 'In 15 minutes we’ll understand how your business runs and give you a clear number.',
+    note: 'In 15 minutes we’ll understand how your business runs and tell you what it would take.',
     items: [
       {
-        q: 'What affects the final price?',
-        a: 'Your industry type, required features, speciality fields or kitchen displays, and whether you need a website included. Every system is scoped around how your business runs rather than a fixed tier.',
+        q: 'How much do MedBase and Foodbase cost?',
+        a: 'Foodbase starts at ₹2,499 a month and MedBase at ₹3,999. Talk to us and we’ll work out the number for your business.',
       },
       {
-        q: 'How do we get an exact quote instead of a range?',
-        a: 'Book a 15-minute scoping call or send us a message on the contact page. We reply within 24 hours with a clear scope and exact price before you commit to anything.',
+        q: 'How much is a custom system or a website?',
+        a: 'It depends on what it has to do. Book a 15-minute call or send us a message on the contact page. We reply within 24 hours.',
       },
       {
-        q: 'Are there per-user fees or monthly hosting charges?',
-        a: 'There are zero per-user seat licensing fees. Ongoing hosting and technical support are billed separately as a monthly fee.',
+        q: 'Are there per-user fees?',
+        a: 'No. Add the staff logins you need without paying for each one.',
       },
       {
-        q: 'Who owns the system once it is built?',
+        q: 'Who owns a custom system once it is built?',
         a: 'You have 100% ownership from day one, along with 2 included rounds of revisions on database fields and dashboard layout.',
       },
     ],

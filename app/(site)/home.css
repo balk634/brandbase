@@ -8,11 +8,23 @@
 /* ---------- The sentence ---------- */
 .h-say { position: relative; display: grid; grid-template: 1fr auto / minmax(0, 1fr); min-height: min(calc(100svh - 3.5rem), 62rem); padding-top: calc(var(--hdr-h) + 0.75rem); background: var(--c-white); overflow: clip; }
 .h-say__line { align-self: center; width: 100%; max-width: calc(var(--max) + 2 * var(--gutter)); font-size: clamp(2.45rem, min(6.5vw, 10.6svh), 8.25rem); line-height: 1.22; text-wrap: wrap; padding-block: 0.25em; }
-/* The first word opens into the panel below: the sentence holds still for a moment while the yellow grows */
-.h-open { background: var(--c-yellow); }
+/* The first word opens onto the MedBase panel: the two lie one over the other and hold still while the yellow grows */
+.h-top { position: relative; background: var(--c-yellow); }
+.h-panel { position: relative; }
+.h-panel__top { position: absolute; top: 0; }
+.hp__slot { display: none; }
 .h-open__fill { position: absolute; inset: 0; z-index: 2; visibility: hidden; background: var(--c-yellow); }
 @media (prefers-reduced-motion: no-preference) {
-  .js .h-open::after { content: ''; display: block; height: 70svh; }
+  .js .h-top { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .js .h-top > * { grid-area: 1 / 1; min-width: 0; }
+  .js .h-open { align-self: start; }
+  .js :is(.h-open, .h-panel)::after { content: ''; display: block; height: 70svh; }
+  .js .h-panel { z-index: 1; pointer-events: none; }
+  .js .h-panel__top { top: calc(70svh + 4.5rem); }
+  .js .hp--clinics { position: sticky; top: 0; min-height: 100svh; background: none; clip-path: inset(0 0 100% 0); }
+  .js .hp--clinics :is(h2, p, .btns, .hq) { pointer-events: auto; }
+  .js .hp--clinics .hp__in { min-height: 100svh; align-content: center; padding-top: calc(var(--hdr-h) + 0.5rem); }
+  .js .hp__slot { display: block; height: clamp(5rem, min(14vw, 15.5svh), 11.5rem); margin-bottom: 0.5rem; }
   .js .h-say { position: sticky; top: 0; }
   .js .word[data-subject='medbase'] { position: relative; z-index: 3; display: inline-block; }
 }

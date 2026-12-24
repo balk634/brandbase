@@ -52,7 +52,8 @@ export function systemSchema(data: Data): Record<string, unknown>[] {
     },
   };
 
-  // Products with their own name, demo and price range. Prices match data/medbase.ts, data/foodbase.ts, data/custom.ts & /pricing.
+  // Products with their own name, demo and starting price (a month). Prices match data/medbase.ts, data/foodbase.ts & /pricing;
+  // custom systems publish no price.
   const products: Record<
     string,
     {
@@ -61,9 +62,8 @@ export function systemSchema(data: Data): Record<string, unknown>[] {
       os: string;
       demo?: string;
       audience: string;
-      min: number;
-      max?: number;
-      priceNote: string;
+      monthlyFrom?: number;
+      priceNote?: string;
       languages?: string[];
       extraFeatures?: string[];
     }
@@ -74,9 +74,8 @@ export function systemSchema(data: Data): Record<string, unknown>[] {
       os: 'Web, Android, iOS',
       demo: 'https://medbase.brandbase.in',
       audience: medbase.kinds.items.map((k) => `${k.name} clinics`).join(', '),
-      min: 18000,
-      max: 32000,
-      priceNote: '₹18,000 to ₹32,000 setup fee, then flat monthly hosting and WhatsApp messages. No per-doctor fees.',
+      monthlyFrom: 3999,
+      priceNote: 'Pricing starts at ₹3,999 a month. No per-doctor fees.',
       languages: ['en-IN', 'hi-IN', 'mr-IN'],
       extraFeatures: medbase.kinds.items.map((k) => `${k.name}: ${k.line}`),
     },
@@ -86,9 +85,8 @@ export function systemSchema(data: Data): Record<string, unknown>[] {
       os: 'Web',
       demo: 'https://foodbase.brandbase.in',
       audience: 'Independent restaurants, cafés, cloud kitchens, bakeries and multi-outlet groups',
-      min: 18000,
-      max: 30000,
-      priceNote: '₹18,000 to ₹30,000 setup fee. Zero commission on online orders.',
+      monthlyFrom: 2499,
+      priceNote: 'Pricing starts at ₹2,499 a month. No commission on online orders.',
       languages: ['en-IN'],
       extraFeatures: foodbase.delivery.facts.map((f) => `${f.name}: ${f.line}`),
     },
@@ -97,8 +95,6 @@ export function systemSchema(data: Data): Record<string, unknown>[] {
       sub: 'Custom Business Software, CRM and B2B Portals',
       os: 'Web',
       audience: 'Businesses replacing spreadsheets and WhatsApp groups with tailored software',
-      min: 15000,
-      priceNote: 'From ₹15,000 with a fixed price agreed before work starts. No per-user fees.',
       languages: ['en-IN'],
       extraFeatures: [
         ...custom.build.kinds.map((k) => `${k.name}: ${k.line}`),
@@ -140,21 +136,24 @@ export function systemSchema(data: Data): Record<string, unknown>[] {
         countriesSupported: 'IN',
         provider: { '@id': `${baseUrl}/#organization` },
         publisher: { '@id': `${baseUrl}/#organization` },
-        offers: {
-          '@type': 'Offer',
-          url: `${baseUrl}/contact`,
-          priceCurrency: 'INR',
-          price: String(product.min),
-          description: product.priceNote,
-          availability: 'https://schema.org/InStock',
-          seller: { '@id': `${baseUrl}/#organization` },
-          priceSpecification: {
-            '@type': 'PriceSpecification',
-            minPrice: product.min,
-            ...(product.max ? { maxPrice: product.max } : {}),
-            priceCurrency: 'INR',
-          },
-        },
+        ...(product.monthlyFrom
+          ? {
+              offers: {
+                '@type': 'Offer',
+                url: `${baseUrl}/pricing`,
+                priceCurrency: 'INR',
+                description: product.priceNote,
+                availability: 'https://schema.org/InStock',
+                seller: { '@id': `${baseUrl}/#organization` },
+                priceSpecification: {
+                  '@type': 'UnitPriceSpecification',
+                  minPrice: product.monthlyFrom,
+                  priceCurrency: 'INR',
+                  unitCode: 'MON',
+                },
+              },
+            }
+          : {}),
       }
     : null;
 

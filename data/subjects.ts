@@ -40,5 +40,5 @@ export const subjects: Record<string, { id: SubjectId; picture?: keyof typeof pi
   '/growth': { id: 'growth', picture: 'samosa' },
   '/growth-solutions/brand-management': { id: 'brand', picture: 'stamp' },
   '/pricing': { id: 'studio', picture: 'keys' },
-  '/our-work': { id: 'studio', screen: '/images/work/phone/lumen.webp' },
+  '/our-work': { id: 'studio', screen: '/images/work/2026-12/phone/lumen.webp' },
 };

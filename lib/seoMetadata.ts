@@ -2,9 +2,6 @@ import type { Metadata } from "next";
 import { masterConfig } from "@/config/master";
 import { site } from "@/data/site";
 
-export const NON_INDEXABLE_ROUTES = ["/calc", "/pricing"] as const;
-const nonIndexablePathSet = new Set<string>(NON_INDEXABLE_ROUTES);
-
 type PageMetadataInput = {
   title: string;
   description: string;
@@ -44,7 +41,7 @@ export function buildPageMetadata({
   noIndex = false,
 }: PageMetadataInput): Metadata {
   const canonicalPath = normalizePath(path);
-  const shouldNoIndex = noIndex || nonIndexablePathSet.has(canonicalPath);
+  const shouldNoIndex = noIndex;
   const openGraphImages = masterConfig.metadata.openGraph.images?.map((image) => ({
     ...image,
     url: toAbsoluteUrl(image.url),
@@ -118,7 +115,7 @@ export function buildSiteMetadata({
 }: SiteMetadataInput): Metadata {
   const canonicalPath = normalizePath(path);
   const canonicalUrl = toAbsoluteUrl(canonicalPath, site.url);
-  const shouldNoIndex = noIndex || nonIndexablePathSet.has(canonicalPath);
+  const shouldNoIndex = noIndex;
   const ogImageUrl = toAbsoluteUrl(image.url, site.url);
   const markdownUrl = `${site.url}/api/agent-markdown?path=${encodeURIComponent(canonicalPath)}`;
 

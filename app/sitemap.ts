@@ -10,7 +10,6 @@ import {
   restaurant,
   staticSites,
 } from "@/data/pages";
-import { NON_INDEXABLE_ROUTES } from "@/lib/seoMetadata";
 
 export const dynamic = "force-static";
 
@@ -28,7 +27,6 @@ const LEGAL_LAST_MOD = "2026-12-23";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = site.url.replace(/\/+$/, "");
-  const nonIndexablePathSet = new Set<string>(NON_INDEXABLE_ROUTES);
 
   const toImageUrl = (src: string) =>
     `${baseUrl}${encodeURI(src.startsWith("/") ? src : `/${src}`)}`;
@@ -128,9 +126,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
         "/images/og/our-work.png",
         ...work.map((w) => w.image),
         "/images/products/custom/deal.png",
-        "/images/products/custom/conversation.png",
-        "/images/products/custom/board.png",
       ],
+    },
+    {
+      path: "/pricing",
+      priority: 0.9,
+      changeFrequency: "monthly",
+      lastModified: SITE_LAST_MOD,
+      images: ["/images/og/pricing.png"],
     },
     {
       path: "/about",
@@ -167,7 +170,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ];
 
   return entries
-    .filter((entry) => !nonIndexablePathSet.has(entry.path))
     .map((entry) => ({
       url: `${baseUrl}${entry.path}`,
       lastModified: new Date(`${entry.lastModified}T00:00:00.000Z`),

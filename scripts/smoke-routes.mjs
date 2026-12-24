@@ -60,12 +60,7 @@ try {
   await assertResponse("/our-work", 200, "Lumen Clinic");
   await assertResponse("/about", 200, "BrandBase");
   await assertResponse("/contact", 200, "Contact");
-  await assertResponse("/pricing", 200, "noindex", {
-    requiredHeader: { "x-robots-tag": "noindex" },
-  });
-  await assertResponse("/calc", 200, "noindex", {
-    requiredHeader: { "x-robots-tag": "noindex" },
-  });
+  await assertResponse("/pricing", 200, "3,999");
   await assertResponse("/pricing.md", 200, "BrandBase Pricing", {
     requiredHeader: { "x-robots-tag": "noindex" },
   });
@@ -82,10 +77,9 @@ try {
     requiredHeader: { "content-type": "text/markdown", "x-robots-tag": "noindex, nofollow" },
   });
   await assertResponse("/sitemap.xml", 200, "https://brandbase.in/medbase");
-  await assertResponse("/robots.txt", 200, "Disallow: /pricing", {
+  await assertResponse("/robots.txt", 200, "Sitemap:", {
     forbiddenText: "Content-Signal:",
   });
-  await assertResponse("/robots.txt", 200, "Disallow: /calc");
   await assertResponse("/robots.txt", 200, "User-agent: CCBot");
 
   async function assertRedirect(from, expectedTarget) {

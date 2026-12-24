@@ -5,7 +5,7 @@ import { Go } from '../Button';
 
 const { websites } = home;
 
-/** Eight real sites on phones, each a link to the live one. The page scroll moves the sites inside the glass. */
+/** Nine real sites on phones, each a link to the live one. The page scroll moves the sites inside the glass. */
 export function Shops() {
   return (
     <div className="hs">

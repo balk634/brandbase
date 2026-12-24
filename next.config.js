@@ -202,29 +202,11 @@ const nextConfig = {
         ],
       },
       {
-        source: "/pricing",
-        headers: [
-          {
-            key: "X-Robots-Tag",
-            value: "noindex, follow",
-          },
-        ],
-      },
-      {
         source: "/pricing.md",
         headers: [
           {
             key: "X-Robots-Tag",
-            value: "noindex, nofollow",
-          },
-        ],
-      },
-      {
-        source: "/calc",
-        headers: [
-          {
-            key: "X-Robots-Tag",
-            value: "noindex, nofollow",
+            value: "noindex, follow",
           },
         ],
       },

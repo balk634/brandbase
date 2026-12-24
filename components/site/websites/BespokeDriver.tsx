@@ -27,10 +27,6 @@ export function BespokeDriver() {
 
       const weeks = $('.cw-weeks');
       if (weeks) gsap.fromTo(weeks, { '--t': 0 }, { '--t': 4, ease: 'none', scrollTrigger: { trigger: weeks, start: 'top 82%', end: 'bottom 98%', scrub: 0.5 } });
-
-      $$('.cw-site__pic img').forEach((img) => {
-        gsap.fromTo(img, { yPercent: 0 }, { yPercent: -7, ease: 'none', scrollTrigger: { trigger: img.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } });
-      });
     });
   });
   return null;

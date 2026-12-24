@@ -18,7 +18,7 @@ export const custom = {
   hero: {
     title: 'Your business has outgrown this sheet.',
     intro:
-      'We build the software that replaces it: management systems, CRMs, apps and B2B portals, made around the way you already work. From ₹15,000, with a fixed price before we start.',
+      'We build the software that replaces it: management systems, CRMs, apps and B2B portals, made around the way you already work, with a fixed price before we start.',
     more: { label: 'See what we build', href: '#build' },
     columns: ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'],
     /** Row by row, A to H. An empty string is an empty cell. */
@@ -137,8 +137,8 @@ export const custom = {
   },
   start: {
     title: 'You see it before we build it.',
-    price: 'From ₹15,000',
-    points: ['A fixed price before work starts.', 'No charge per login. Hosting and support are a separate monthly fee.', 'The code and the data are yours.'],
+    price: 'Let’s talk.',
+    points: ['A fixed price before work starts.', 'No charge per login.', 'The code and the data are yours.'],
     priceLink: { label: 'See pricing', href: '/pricing' },
     notes: ['Order comes on WhatsApp', 'Ravi writes it in the diary', 'Nobody tells accounts'],
     breaks: 'It breaks here',

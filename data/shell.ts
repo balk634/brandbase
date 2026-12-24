@@ -49,6 +49,7 @@ export const nav = {
       ],
     },
     { label: 'Work', href: '/our-work' },
+    { label: 'Pricing', href: '/pricing' },
     { label: 'About', href: '/about' },
   ] as NavEntry[],
   /** The structured data. The footer takes the studio links, the last group, from here. */
@@ -78,6 +79,7 @@ export const nav = {
       note: 'Who we are',
       links: [
         { label: 'Our work', href: '/our-work' },
+        { label: 'Pricing', href: '/pricing' },
         { label: 'About', href: '/about' },
         { label: 'Contact', href: '/contact' },
       ],

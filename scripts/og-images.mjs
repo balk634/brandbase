@@ -90,11 +90,20 @@ const cards = [
   },
   {
     slug: 'our-work', bg: '#f3f4f8', fg: INK, logo: [BLUE, INK],
-    kicker: 'Our work, live websites and systems',
-    title: 'Nine sites, all live. Open any of them.',
+    kicker: 'Our work, websites and systems',
+    title: 'Some of the things we’ve designed.',
     things: [
-      ['work/phone/baaroq.webp', 920, 40, 220, 'rotate: 4deg; border-radius: 18px; box-shadow: 0 28px 56px -24px rgb(14 15 43 / 0.45)'],
-      ['work/phone/lumen.webp', 748, 86, 232, 'rotate: -4deg; border-radius: 18px; box-shadow: 0 28px 56px -24px rgb(14 15 43 / 0.45)'],
+      ['work/2026-12/phone/baaroq.webp', 920, 40, 220, 'rotate: 4deg; border-radius: 18px; box-shadow: 0 28px 56px -24px rgb(14 15 43 / 0.45)'],
+      ['work/2026-12/phone/lumen.webp', 748, 86, 232, 'rotate: -4deg; border-radius: 18px; box-shadow: 0 28px 56px -24px rgb(14 15 43 / 0.45)'],
+    ],
+  },
+  {
+    slug: 'pricing', bg: '#f3f4f8', fg: INK, logo: [BLUE, INK],
+    kicker: 'Pricing, MedBase and Foodbase',
+    title: 'Pricing starts at ₹2,499 a month.',
+    things: [
+      ['medbase/capsule-strip.webp', 852, 30, 250, 'rotate: 8deg'],
+      ['foodbase/noodle-bowl.webp', 830, 344, 270],
     ],
   },
   {

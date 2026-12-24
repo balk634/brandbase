@@ -18,12 +18,13 @@ const { clinics, restaurants, office, logins, websites, growth } = home;
 
 export function Clinics() {
   return (
-    <section className="hp hp--clinics" id="systems" data-subject="medbase" data-tone="yellow" aria-labelledby="clinics-title">
+    <section className="hp hp--clinics" data-subject="medbase" aria-labelledby="clinics-title">
       <div className="hp__in wrap grid">
         <div className="hp__copy">
+          <span className="hp__slot" data-open-slot aria-hidden="true" />{/* where "clinics" comes to rest */}
           <p className="hp__name">{clinics.name}</p>
-          <h2 className="h-xl" id="clinics-title" data-split="lines">{clinics.title}</h2>
-          <p className="hp__line" data-reveal="up">{clinics.line}</p>
+          <h2 className="h-xl" id="clinics-title">{clinics.title}</h2>
+          <p className="hp__line">{clinics.line}</p>
           <div className="btns">
             <Button href="/medbase" arrow="→">{clinics.more}</Button>
             <Button href={clinics.demo.href} variant="ghost" arrow="↗" newTab>{clinics.demo.label}</Button>

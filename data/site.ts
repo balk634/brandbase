@@ -9,7 +9,6 @@
 type System = {
   id: string;
   name: string;
-  forWho: string;
   what: string; // what it is, in one breath
   solves: string; // the problem it takes off your hands
   modules: string[]; // what the staff run (recorded)
@@ -40,7 +39,6 @@ export const systems = {
     {
       id: 'clinic',
       name: 'Clinics',
-      forWho: 'For doctors, dentists and the people at their front desk.',
       what: 'MedBase, our own system for general, skin, hair and dental clinics. The live queue, visit records, bills, medicine stock and a patient app, all in one place.',
       solves: 'No paper registers, retyped bills or lost case files. Receipts, prescriptions and recalls go out on WhatsApp by themselves, and happy patients are sent to Google.',
       modules: ['Live queue', 'Appointments', 'Visit records', 'Billing and accounts', 'Pharmacy stock', 'WhatsApp and reviews', 'Patient app'],
@@ -57,7 +55,6 @@ export const systems = {
     {
       id: 'restaurant',
       name: 'Restaurants and cafés',
-      forWho: 'For kitchens that get busy at eight and tables that turn twice.',
       what: 'Foodbase, our own restaurant system. Table bookings, delivery and pickup orders, the kitchen screen and dine-in billing in one place.',
       solves: 'No commission on your own online orders, and no paper slips between the floor and the kitchen. Dishes sell out on their own, and every new order pings you on Telegram.',
       modules: ['Table bookings', 'Online orders', 'Kitchen display', 'Dine-in billing', 'Menu and stock', 'Sales reports'],
@@ -74,7 +71,6 @@ export const systems = {
     {
       id: 'custom',
       name: 'Custom systems',
-      forWho: 'For any business. Management systems, CRMs, apps for customers and staff, and B2B software for the businesses you sell to.',
       what: 'Built from a blank page around how your team already works. The deal tracker shown here is one of many we’ve built, with an assistant that answers questions about each deal.',
       solves: 'Work that lives in spreadsheets, WhatsApp groups and one person’s memory moves into one place. Everyone sees what’s next, what’s stuck and who has it.',
       modules: ['Management systems', 'CRM and sales pipeline', 'Customer and staff apps', 'B2B and dealer portals', 'WhatsApp and email alerts', 'Razorpay or Paytm payments'],
@@ -91,15 +87,15 @@ export const systems = {
 };
 
 export const work: Work[] = [
-  { name: 'Lumen Clinic', kind: 'Clinics', sector: 'Dermatology clinic', city: 'Patna', built: ['Website', 'Bookings', 'Patient portal'], url: 'https://lumen-clinic.vercel.app/', image: '/images/work/clinic.jpg', phone: '/images/work/phone/lumen.webp' },
-  { name: 'Baaroq', kind: 'Food and cafés', sector: 'Café', city: 'Mumbai', built: ['Website', 'Table reservations', 'Dashboard'], url: 'https://baaroq-mumbai.vercel.app/', image: '/images/work/barooq.jpg', phone: '/images/work/phone/baaroq.webp' },
-  { name: 'Caelum', kind: 'Food and cafés', sector: 'Fine dining', city: 'Patna', built: ['Website', 'Order management', 'Dashboard'], url: 'https://caelum-patna.vercel.app/', image: '/images/work/caelum.jpg', phone: '/images/work/phone/caelum.webp' },
-  { name: 'SunBliss Hotel', kind: 'Hotels', sector: 'Hotel', city: 'Patna', built: ['Website', 'Room booking', 'Dashboard'], url: 'https://sunblisspatna.vercel.app/', image: '/images/work/sunbliss.jpg', phone: '/images/work/phone/sunbliss.webp' },
-  { name: 'Make My Day Café', kind: 'Food and cafés', sector: 'Coffee shop', built: ['Static website', 'Menu updates', 'Local SEO'], url: 'https://make-my-day-cafe.vercel.app/', image: '/images/work/cafe-coffee.jpg', phone: '/images/work/phone/make-my-day.webp' },
-  { name: 'Muscle Fitness Gym', kind: 'Fitness', sector: 'Fitness club', built: ['Website', 'Memberships', 'Class bookings'], url: 'https://muscle-fitness-gym.vercel.app/', image: '/images/work/gym.jpg', phone: '/images/work/phone/muscle-fitness.webp' },
-  { name: 'St. Karen’s School', kind: 'Schools', sector: 'Secondary school', built: ['Website', 'Gallery and news', 'School dashboard'], url: 'https://stkarens.vercel.app/', image: '/images/work/stkarens.jpg' },
-  { name: 'SG International', kind: 'Hotels', sector: 'Hotel', built: ['Website', 'Room booking', 'Dashboard'], url: 'https://sg-international.vercel.app/', image: '/images/work/sg-inter.jpg', phone: '/images/work/phone/sg-international.webp' },
-  { name: 'EduRise', kind: 'Schools', sector: 'Coaching centre', built: ['Website', 'Admissions', 'Local SEO'], url: 'https://edurise-neon.vercel.app/', image: '/images/work/edurise.jpg', phone: '/images/work/phone/edurise.webp' },
+  { name: 'Lumen Clinic', kind: 'Clinics', sector: 'Dermatology clinic', city: 'Patna', built: ['Website', 'Bookings', 'Patient portal'], url: 'https://lumen-clinic.vercel.app/', image: '/images/work/2026-12/lumen.jpg', phone: '/images/work/2026-12/phone/lumen.webp' },
+  { name: 'Baaroq', kind: 'Food and cafés', sector: 'Bar and kitchen', city: 'Mumbai', built: ['Website', 'Table reservations', 'Dashboard'], url: 'https://baaroq-mumbai.vercel.app/', image: '/images/work/2026-12/baaroq.jpg', phone: '/images/work/2026-12/phone/baaroq.webp' },
+  { name: 'Caelum', kind: 'Food and cafés', sector: 'Fine dining', city: 'Patna', built: ['Website', 'Order management', 'Dashboard'], url: 'https://caelum-patna.vercel.app/', image: '/images/work/2026-12/caelum.jpg', phone: '/images/work/2026-12/phone/caelum.webp' },
+  { name: 'SunBliss Hotel', kind: 'Hotels', sector: 'Hotel', city: 'Patna', built: ['Website', 'Room booking', 'Dashboard'], url: 'https://sunblisspatna.vercel.app/', image: '/images/work/2026-12/sunbliss.jpg', phone: '/images/work/2026-12/phone/sunbliss.webp' },
+  { name: 'Make My Day Café', kind: 'Food and cafés', sector: 'Coffee shop', built: ['Static website', 'Menu updates', 'Local SEO'], url: 'https://make-my-day-cafe.vercel.app/', image: '/images/work/2026-12/make-my-day.jpg', phone: '/images/work/2026-12/phone/make-my-day.webp' },
+  { name: 'Muscle Fitness Gym', kind: 'Fitness', sector: 'Fitness club', built: ['Website', 'Memberships', 'Class bookings'], url: 'https://muscle-fitness-gym.vercel.app/', image: '/images/work/2026-12/muscle-fitness.jpg', phone: '/images/work/2026-12/phone/muscle-fitness.webp' },
+  { name: 'St. Karen’s School', kind: 'Schools', sector: 'Secondary school', built: ['Website', 'Gallery and news', 'School dashboard'], url: 'https://stkarens.vercel.app/', image: '/images/work/2026-12/stkarens.jpg', phone: '/images/work/2026-12/phone/stkarens.webp' },
+  { name: 'SG International', kind: 'Hotels', sector: 'Hotel', built: ['Website', 'Room booking', 'Dashboard'], url: 'https://sg-international.vercel.app/', image: '/images/work/2026-12/sg-international.jpg', phone: '/images/work/2026-12/phone/sg-international.webp' },
+  { name: 'EduRise', kind: 'Schools', sector: 'Coaching centre', built: ['Website', 'Admissions', 'Local SEO'], url: 'https://edurise-neon.vercel.app/', image: '/images/work/2026-12/edurise.jpg', phone: '/images/work/2026-12/phone/edurise.webp' },
 ];
 
 export const process = {

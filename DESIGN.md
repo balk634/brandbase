@@ -124,7 +124,7 @@ On ink, in three parts.
 
   | Page | What the scroll does | What it says |
   |---|---|---|
-  | Home | "Clinics" grows out of the sentence until it is the MedBase panel | Each coloured word is a way in |
+  | Home | "Clinics" goes to the top of the MedBase panel, and its yellow uncovers the rest | Each coloured word is a way in |
   | MedBase | Ten capsules leave the strip and 12 strips left becomes 11 | Your medicine stock counts itself |
   | Foodbase | The noodles go from the waiter's phone to the kitchen's line to the bill's, then the gyoza sell one by one | One order, typed once |
   | Custom systems | Everything typed into the sheet falls out | Your business has outgrown this sheet |
@@ -201,8 +201,8 @@ On ink, in three parts.
 
 - **The sentence** is the hero and the menu: "We make the software that runs clinics, restaurants and any other
   business, and the websites and posts that bring people in." Each coloured word is a link in its offer's colour,
-  with its object standing before it. As you scroll, "clinics" opens until it is the panel below
-  (`components/site/home/opening.ts`).
+  with its object standing before it. As you scroll, "clinics" goes to the top of the MedBase panel
+  and its yellow uncovers the rest, so the screen is never only a colour (`components/site/home/opening.ts`).
 - **Systems, about half the page:** MedBase (send the next patient in), Foodbase (table 6, seen from above: a plus
   on each dish turns into a tick and the dish is on the bill), custom systems (pick a business and see its screen), and what it costs to add
   staff (nothing: add ten logins and the bill stays put).
@@ -240,13 +240,12 @@ Our work, About, Contact, Pricing, the legal pages and the 404. White or paper t
 - **Contact:** the form is the page. Say what you run and the whole page takes that offer's colour and object. The
   enquiry still sends without choosing.
 - **Pricing:** four panels, each in its offer's colour the price on one line, then what it includes with its
-  object whole beside the list. `noindex`, but linked from the site.
+  object whole beside the list. In the header and footer and open to search. The only figure published is the monthly
+  starting price for MedBase and Foodbase; custom systems and websites carry none.
 - **Legal:** plain columns, a short summary on top, the clauses beside the text. The wording is the lawyer's.
 - **404:** says so, and offers the five places people usually want, each with its object.
 - **Error** (`app/(site)/error.tsx`): says it broke, offers another try and WhatsApp. It switches the animations off, so
   nothing on a half-loaded page stays hidden.
-- **Quote tool** (`/calc`, `components/site/calc/`): our own MedBase calculator, `noindex` and out of the menus. The
-  prices, discounts and the text it copies live in `Calculator.tsx` only.
 
 ## Systems pages
 

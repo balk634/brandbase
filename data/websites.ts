@@ -85,9 +85,9 @@ export const staticPage = {
     keys: { src: '/images/objects/keys-ring.webp', width: 1200, height: 1000 },
   },
   real: {
-    title: 'This one is open now.',
+    title: 'One we’ve designed.',
     name: 'Make My Day Café',
-    line: 'A coffee shop with its menu, its hours and the way there on one quick site. When the menu changes, they tell us and we change it.',
+    line: 'A coffee shop with its menu, its hours and the way there on one quick site.',
     link: 'Open the café’s site',
   },
   weeks: {
@@ -180,12 +180,12 @@ export const customPage = {
     others: 'The same thing works for a doctor’s slots, a table at eight or a place in a class.',
   },
   real: {
-    title: 'Four of ours, open now.',
+    title: 'Some we’ve designed.',
     intro: 'Open one and look around. Each does a front desk’s work of its own.',
     link: 'Open the site',
     items: [
       { work: 'Lumen Clinic', line: 'Patients book a slot and see their records in a login of their own.' },
-      { work: 'Baaroq', line: 'Guests reserve a table. The café sees the evening on a dashboard.' },
+      { work: 'Baaroq', line: 'Guests reserve a table. The bar sees the evening on a dashboard.' },
       { work: 'SunBliss Hotel', line: 'Rooms are booked on the site and managed from one screen.' },
       { work: 'Muscle Fitness Gym', line: 'Members join and book their classes.' },
     ],
@@ -295,7 +295,7 @@ export const storePage = {
   },
   how: { title: 'Four to eight weeks.', intro: 'It depends on the platform and how many products you have. We run full test orders before anyone pays you for real.', },
   inside: { title: 'What’s in the store.' },
-  real: { work: 'Caelum', title: 'This restaurant takes its own orders.', line: 'Caelum, in Patna, has ordering on its own site and runs it from its own dashboard.', link: 'Open Caelum’s site' },
+  real: { work: 'Caelum', title: 'A restaurant site that takes orders.', line: 'Caelum, in Patna: ordering on the restaurant’s own site, with a dashboard behind it.', link: 'Open Caelum’s site' },
   next: { label: 'Next', name: 'Social media', href: '/growth' },
 };
 

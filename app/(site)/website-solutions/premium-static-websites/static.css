@@ -200,9 +200,9 @@ html[data-tone='ps-thread'] .hdr .btn { --btn-fill: #fff; }
 .ps-real__copy p { margin-block: 0.7rem 1rem; max-width: 38ch; line-height: 1.45; }
 .ps-real__shots { position: relative; padding-bottom: 4.5rem; }
 .ps-real__desk { display: block; border-radius: 0.9rem; overflow: clip; box-shadow: 0 0 0 1px var(--c-line); }
-.ps-real__desk img { width: 100%; min-height: 15rem; object-fit: cover; object-position: 0 0; }
+.ps-real__desk img { width: 100%; height: auto; }
 .ps-real .phone { position: absolute; right: 5%; bottom: 0; width: clamp(7rem, 15vw, 14rem); }
-@media (min-width: 1024px) { .ps-real__in { grid-template-columns: 5fr 8fr; } .ps-real__shots { margin-right: calc(var(--edge) * -1); padding-bottom: 6rem; } .ps-real__desk { border-radius: 0.9rem 0 0 0.9rem; } .ps-real__desk img { min-height: 30rem; } .ps-real .phone { right: auto; left: -4%; } }
+@media (min-width: 1024px) { .ps-real__in { grid-template-columns: 5fr 8fr; } .ps-real__shots { padding-bottom: 6rem; } .ps-real .phone { right: auto; left: -4%; } }
 
 /* ==========================================================================
    TWO WEEKS: a calendar

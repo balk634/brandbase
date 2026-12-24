@@ -81,8 +81,7 @@ const portfolioListNode = {
 export default function Home() {
   return (
     <>
-      <Hero />
-      <Clinics />
+      <Hero><Clinics /></Hero>
       <Restaurants />
       <Office />
       <Fees />

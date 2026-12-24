@@ -14,6 +14,7 @@ export function Engine({ setup }: { setup?: () => void }) {
   const pathname = usePathname();
   const mode = useRef<'idle' | 'push' | 'pop'>('idle');
   const first = useRef(true);
+  const shown = useRef(pathname); // the page these animations belong to
 
   // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(() => { boot(setup); }, []);
@@ -54,7 +55,11 @@ export function Engine({ setup }: { setup?: () => void }) {
       if (!a || a.origin !== location.origin || a.pathname === location.pathname || (a.target && a.target !== '_self') || a.hasAttribute('download')) return;
       aim = setTimeout(() => router.prefetch(a.pathname + a.search), e.type === 'pointerdown' ? 0 : 70);
     };
-    const onPop = () => { mode.current = 'pop'; cleanup(); };
+    const onPop = () => {
+      if (location.pathname === shown.current) return; // only the #part changed: same page, nothing to tear down
+      mode.current = 'pop';
+      cleanup();
+    };
     const onShow = (e: PageTransitionEvent) => {
       if (!e.persisted) return;
       mode.current = 'idle';
@@ -77,6 +82,7 @@ export function Engine({ setup }: { setup?: () => void }) {
   }, [router]);
 
   useEffect(() => {
+    shown.current = pathname;
     if (first.current) { first.current = false; return; }
     const pop = mode.current === 'pop';
     mode.current = 'idle';

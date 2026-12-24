@@ -5,9 +5,6 @@ export const dynamic = "force-static";
 const DISALLOWED_PATHS = [
   "/private/",
   "/admin/",
-  "/pricing",
-  "/pricing.md",
-  "/calc",
 ];
 
 // Explicit allowlist for search, citation, and live user-fetch bots.

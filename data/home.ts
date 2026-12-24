@@ -169,9 +169,9 @@ export const home = {
         { time: '8:00', name: 'The Fernandes family', how: 'from the website' },
         { time: '9:00', name: 'Arjun Shetty', how: 'walked in to ask' },
       ],
-      note: 'Kokum Kitchen is made up. Baaroq, below, takes real bookings like this.',
+      note: 'Kokum Kitchen is made up.',
     },
-    shopsTitle: 'Some of ours. All of them are live.',
+    shopsTitle: 'Some of the things we’ve designed.',
     shopsNote: 'Open any of them on your phone.',
     all: 'See all our work',
     kinds: [

@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert";
 import fs from "node:fs";
 import path from "node:path";
-import { buildSiteMetadata, NON_INDEXABLE_ROUTES } from "@/lib/seoMetadata";
+import { buildSiteMetadata } from "@/lib/seoMetadata";
 import { buildFullLlmsCompendium, prefersMarkdown, resolveRouteMarkdown } from "@/lib/agentMarkdown";
 import { GET as getRobotsTxt } from "@/app/robots.txt/route";
 import { buildBreadcrumbNodes } from "@/components/seo/PageSchema";
@@ -37,22 +37,6 @@ test("buildSiteMetadata - complete OG, Twitter, canonical, and AI markdown alter
   const tw = meta.twitter as Record<string, unknown>;
   assert.strictEqual(tw.card, "summary_large_image");
   assert.strictEqual(tw.title, "MedBase clinic software: queue, records and billing | BrandBase");
-});
-
-test("buildSiteMetadata - respects NON_INDEXABLE_ROUTES", () => {
-  for (const route of NON_INDEXABLE_ROUTES) {
-    const meta = buildSiteMetadata({
-      title: "Private Route",
-      description: "Private description",
-      path: route,
-    });
-    assert.deepStrictEqual(meta.robots, {
-      index: false,
-      follow: true,
-      googleBot: { index: false, follow: true },
-    });
-    assert.strictEqual(meta.alternates?.types, undefined);
-  }
 });
 
 test("buildBreadcrumbNodes - filters non-linked group labels and builds valid BreadcrumbList", () => {
@@ -100,21 +84,21 @@ test("resolveRouteMarkdown - returns page-specific markdown for every indexable 
   }
 
   const medbaseMd = resolveRouteMarkdown("/medbase").markdown;
-  assert.ok(medbaseMd.includes("₹18,000 to ₹32,000"), "/medbase markdown should include setup price range");
+  assert.ok(medbaseMd.includes("From ₹3,999 a month"), "/medbase markdown should include the starting price");
   assert.ok(medbaseMd.includes("English, Hindi, Marathi"), "/medbase markdown should list patient portal languages");
 
   const foodbaseMd = resolveRouteMarkdown("/foodbase").markdown;
-  assert.ok(foodbaseMd.includes("₹18,000 to ₹30,000"), "/foodbase markdown should include setup price range");
+  assert.ok(foodbaseMd.includes("From ₹2,499 a month"), "/foodbase markdown should include the starting price");
   assert.ok(foodbaseMd.includes("Telegram"), "/foodbase markdown should mention Telegram alerts");
 
   const customMd = resolveRouteMarkdown("/custom-systems").markdown;
-  assert.ok(customMd.includes("From ₹15,000"), "/custom-systems markdown should include starting price");
+  assert.ok(!customMd.includes("₹15,000"), "/custom-systems publishes no price");
   assert.ok(customMd.includes("A recruiting desk"), "/custom-systems markdown should include recruiting desk example");
   assert.ok(customMd.includes("A deal tracker"), "/custom-systems markdown should include deal tracker example");
 
   const pricing = resolveRouteMarkdown("/pricing");
   assert.strictEqual(pricing.found, true);
-  assert.strictEqual(pricing.noIndex, true);
+  assert.strictEqual(pricing.noIndex, false);
 
   const missing = resolveRouteMarkdown("/does-not-exist-xyz");
   assert.strictEqual(missing.found, false);
@@ -149,7 +133,7 @@ test("AI discovery files exist and exclude retired URLs", () => {
   }
 });
 
-test("robots.txt separates AI search vs training bots and disallows pricing/calc", async () => {
+test("robots.txt separates AI search vs training bots", async () => {
   const res = getRobotsTxt();
   const body = await res.text();
 
@@ -157,15 +141,14 @@ test("robots.txt separates AI search vs training bots and disallows pricing/calc
   assert.ok(body.includes(`Sitemap: ${site.url}/sitemap.xml`));
   for (const allowedBot of ["Googlebot", "Bingbot", "OAI-SearchBot", "Claude-SearchBot", "PerplexityBot"]) {
     assert.ok(
-      body.includes(`User-agent: ${allowedBot}\nAllow: /\nDisallow: /private/\nDisallow: /admin/\nDisallow: /pricing\nDisallow: /pricing.md\nDisallow: /calc`),
+      body.includes(`User-agent: ${allowedBot}\nAllow: /\nDisallow: /private/\nDisallow: /admin/`),
       `Must allow ${allowedBot} while repeating disallowed paths`
     );
   }
   for (const blockedBot of ["CCBot", "GPTBot", "ClaudeBot", "Google-Extended", "Applebot-Extended", "Bytespider"]) {
     assert.ok(body.includes(`User-agent: ${blockedBot}\nDisallow: /`), `Must disallow training bot ${blockedBot}`);
   }
-  assert.ok(body.includes("Disallow: /pricing"), "Must disallow /pricing in robots.txt");
-  assert.ok(body.includes("Disallow: /calc"), "Must disallow /calc in robots.txt");
+  assert.ok(!body.includes("Disallow: /pricing"), "Pricing is open to search");
   assert.ok(!body.includes("Content-Signal:"), "Must not emit unknown Content-Signal directive in robots.txt");
 });
 
@@ -193,6 +176,7 @@ test("dedicated OG images exist for all indexable primary pages", () => {
     "growth.png",
     "brand-management.png",
     "our-work.png",
+    "pricing.png",
     "about.png",
     "contact.png",
   ];
