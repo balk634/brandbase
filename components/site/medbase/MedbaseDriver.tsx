@@ -64,9 +64,25 @@ export function MedbaseDriver() {
           gsap.to(bill, { clipPath: 'inset(0% 0% 0% 0%)', y: 0, duration: 1.5, ease: 'steps(22)', clearProps: 'clipPath,transform' });
         });
       }
-      const strip = $('[data-strip] img');
+      const strip = $('[data-strip]');
       if (strip) {
-        gsap.fromTo(strip, { xPercent: 26, rotation: 14 }, { xPercent: 0, rotation: 0, ease: 'none', scrollTrigger: { trigger: '[data-strip]', start: 'top bottom', end: 'center 52%', scrub: 0.6 } });
+        gsap.fromTo('[data-strip-pic]', { xPercent: 26, rotation: 14 }, { xPercent: 0, rotation: 0, ease: 'none', scrollTrigger: { trigger: strip, start: 'top bottom', end: 'center 76%', scrub: 0.6 } });
+        // The ten on the bill leave the strip one by one, and the count goes down
+        const empty = $('[data-strip-empty]', strip), [was, now] = $$('[data-strip-left] > span', strip), caps = $$('[data-capsule]', strip);
+        const at = (u: number, v: number) => `${(20.3 + 12.43 * u + 8.9 * v).toFixed(1)}% ${(49.3 - 6.36 * u + 24.9 * v).toFixed(1)}%`;
+        const pockets = (n: number) => { // the pockets already open: the top row first, then the bottom one
+          const c = Math.min(n, 5) === 5 ? 6 : n - 0.5, d = n === 10 ? 6 : n - 5.5;
+          return `polygon(${(n < 1 ? [at(0, 0), at(0, 0), at(0, 0)] : n <= 5 ? [at(-1, -1), at(c, -1), at(c, 0.5), at(-1, 0.5)] : [at(-1, -1), at(6, -1), at(6, 0.5), at(d, 0.5), at(d, 2), at(-1, 2)]).join(', ')})`;
+        };
+        const tl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: strip, start: 'center 70%', end: 'center 24%', scrub: 0.5 } });
+        caps.forEach((cap, i) => {
+          tl.set(empty, { clipPath: pockets(i + 1) }, i + 0.05)
+            .set(cap, { autoAlpha: 1 }, i + 0.05)
+            .to(cap, { xPercent: -120 - (i % 5) * 60, yPercent: -90 - (i % 3) * 34, rotation: -150 + (i % 3) * 50, duration: 2.2, ease: 'power1.in' }, i + 0.05)
+            .to(cap, { scale: 1.45, duration: 1, ease: 'power2.out' }, i + 0.05)
+            .to(cap, { scale: 0.8, autoAlpha: 0, duration: 0.8 }, i + 1.45);
+        });
+        tl.set(now, { yPercent: 100, visibility: 'visible' }, 9.6).to(was, { yPercent: -100, duration: 0.8 }, 9.8).to(now, { yPercent: 0, duration: 0.8 }, 9.8);
       }
 
       // ---------- Phones ----------

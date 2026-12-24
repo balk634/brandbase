@@ -1,12 +1,14 @@
 'use client';
 // Motion on the homepage, apart from the demos (each demo moves itself, see useDemo).
 //   Opening sentence: CSS wipes the colours in and drops the objects beside them, so it starts at first paint.
+//   Then its first word, "clinics", opens until it is the MedBase panel.
 //   Register: slides off the page as the queue takes over.  Phones: the sites scroll inside the glass.
 //   Stairs: rise one after another. Reduced motion and no JS show the finished page.
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { usePage } from '@/engine/next';
 import { ease } from '@/engine';
+import { opening } from './opening';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -14,6 +16,9 @@ export function HomeDriver() {
   usePage(() => {
     const mm = gsap.matchMedia();
     mm.add('(prefers-reduced-motion: no-preference)', () => {
+      const open = document.querySelector<HTMLElement>('[data-open]');
+      const close = open ? opening(open) : undefined;
+
       const register = document.querySelector('[data-register]');
       if (register) {
         gsap.fromTo(register, { yPercent: -16, rotation: -6 }, {
@@ -42,6 +47,7 @@ export function HomeDriver() {
           onEnter: () => gsap.to(steps, { yPercent: 0, duration: 1.1, stagger: 0.1, ease: ease.out }),
         });
       }
+      return close;
     });
     return () => mm.revert();
   });

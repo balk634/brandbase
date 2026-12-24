@@ -20,6 +20,11 @@ html[data-tone='ps-thread'] .hdr .btn { --btn-fill: #fff; }
 .ps-sign { align-self: center; width: min(19rem, 62vw); margin-block: 0.25rem 0.5rem; transform-origin: 50% 5.8%; perspective: 1200px; -webkit-tap-highlight-color: transparent; }
 /* Drops onto its nail and swings until it hangs still. After that StaticDriver leans it with the scroll, through `rotate`. */
 .motion .ps-sign { animation: ps-drop 0.95s cubic-bezier(0.165, 0.84, 0.44, 1) backwards, ps-swing 4.62s cubic-bezier(0.37, 0, 0.63, 1) backwards; }
+/* It arrives saying Closed, then turns to Open */
+.motion .ps-sign__turn { animation: ps-open 1.15s 1.35s var(--e-inout) backwards; }
+.motion .ps-sign__turn img + img { animation: ps-back 2.6s backwards; }
+@keyframes ps-open { from { transform: rotateY(180deg); } }
+@keyframes ps-back { from, 99% { visibility: visible; } }
 @keyframes ps-drop { from { translate: 0 -118%; } }
 @keyframes ps-swing {
   0%, 9.1% { rotate: 7deg; }
@@ -82,6 +87,7 @@ html[data-tone='ps-thread'] .hdr .btn { --btn-fill: #fff; }
 .kj__pic { position: relative; display: grid; flex: 1; background: var(--indigo); color: var(--chalk); }
 .kj__pic p { padding: clamp(1.4rem, 2.4vw, 2.5rem) clamp(1.1rem, 2vw, 2rem); font-family: var(--f-display); font-size: clamp(2rem, 1.1rem + 2.6vw, 3.75rem); line-height: 1.02; }
 .kj__pic img { grid-area: 2 / 1; width: 100%; height: 100%; object-fit: cover; aspect-ratio: 4 / 3; }
+.kj__second { object-position: 50% 8%; }
 .kj__second { clip-path: inset(100% 0 0 0); transition: clip-path 1s var(--e-inout); }
 [data-new] > .kj__second { clip-path: inset(0); }
 .kj__foot { display: grid; gap: 1.25rem 2rem; align-items: end; padding: clamp(1.1rem, 2vw, 2rem); }
@@ -95,6 +101,7 @@ html[data-tone='ps-thread'] .hdr .btn { --btn-fill: #fff; }
   .kj__pic { grid-template-columns: 0.85fr 1fr; align-items: end; }
   .kj__pic { min-height: clamp(20rem, 32vw, 32rem); }
   .kj__pic img { grid-area: auto; position: absolute; inset: 0 0 0 46%; width: 54%; aspect-ratio: auto; }
+  .kj__pic img:not(.kj__second) { object-position: 78% 50%; }
   .kj__foot { grid-template-columns: 1fr auto; }
 }
 @media (min-width: 900px) {

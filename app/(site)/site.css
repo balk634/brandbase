@@ -152,12 +152,12 @@ html:has(dialog.menu[open]) { overflow: hidden; }
 .split-line { padding-bottom: 0.24em; margin-bottom: -0.24em; }
 [data-split] > *, [data-split] > * > * { text-indent: 0; }
 
-/* A quick fade between pages. No intro screen. */
-#fade { position: fixed; inset: 0; z-index: var(--z-fade); pointer-events: none; visibility: hidden; background: var(--c-white); }
+/* The layer between pages: the next page's own colour, or white (engine/setup.ts). No intro screen. */
+#fade { position: fixed; inset: 0; z-index: var(--z-fade); pointer-events: none; visibility: hidden; background: var(--s-bg, var(--c-white)); }
 
 /* ---------- Shared type ---------- */
-.h-hero { font-size: var(--t-hero); line-height: 0.98; }
-.h-xl { font-size: var(--t-xl); line-height: 0.95; }
+.h-hero { font-size: var(--t-hero); line-height: 1.02; }
+.h-xl { font-size: var(--t-xl); line-height: 1.02; }
 .h-l { font-size: var(--t-l); line-height: 1.05; }
 .lead { font-size: var(--t-m); line-height: 1.4; max-width: 40ch; }
 
@@ -364,11 +364,13 @@ html:is([data-tone='yellow'], [data-tone='mint'], [data-tone='pink'], [data-tone
 .bands li + li .band[data-subject='websites'] { box-shadow: inset 1px 0 0 rgb(14 15 43 / 0.16); }
 .band__name { display: block; font-family: var(--f-display); font-size: clamp(1.75rem, 1rem + 1.6vw, 2.75rem); line-height: 1; }
 .band__note { display: block; margin-top: 0.6rem; font-size: 1.0625rem; line-height: 1.35; max-width: 22ch; color: var(--s-2); }
-.band__pic { position: absolute; right: -4%; bottom: -34%; height: 104%; aspect-ratio: 1; transition: translate 0.7s var(--e-out), rotate 0.7s var(--e-out); }
+.band__pic { position: absolute; right: -0.5rem; bottom: -5%; height: 86%; aspect-ratio: 1; transition: translate 0.7s var(--e-out), rotate 0.7s var(--e-out); }
 .band__pic:not(.phone) img { width: 100%; height: 100%; object-fit: contain; }
 .band__pic.phone { position: absolute; right: 8%; bottom: auto; top: 24%; height: auto; width: clamp(6.5rem, 10.5vw, 11rem); aspect-ratio: auto; }
 /* The tube is cut at the picture's left edge: mirrored, it runs in from the side of the panel */
 [data-subject='medbase'] :is(.band__pic, .next__pic) img, [data-subject='medbase'] .menu__pic { scale: -1 1; }
+/* These pictures are two things in one, so they are shown whole: cut in half, the idea is lost */
+:is([data-subject='foodbase'], [data-subject='websites'], [data-subject='growth']) .band__pic:not(.phone) { right: 1.25rem; bottom: 7%; height: 74%; }
 @media (hover: hover) { .band:hover .band__pic { translate: 0 -7%; rotate: -5deg; } }
 .band:focus-visible { outline-offset: -0.6rem; }
 .band[aria-current='page'] .band__name { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.18em; }
@@ -404,9 +406,11 @@ html:is([data-tone='yellow'], [data-tone='mint'], [data-tone='pink'], [data-tone
 .menu__band--one { flex-grow: 2; }
 .menu__band--many { padding-block: 0.6rem; }
 .menu__name { font-family: var(--f-display); font-size: 1.5rem; line-height: 1.1; }
-.menu__band--one .menu__name { font-size: clamp(1.9rem, 8.5vw, 3rem); line-height: 1; }
-.menu__note { margin-top: 0.3rem; font-size: 1rem; line-height: 1.25; color: var(--s-2); }
-.menu__pic { position: absolute; right: -1.9rem; top: 50%; width: 7rem; translate: 0 -50%; }
+.menu__band--one .menu__name { font-size: clamp(1.6rem, 7.7vw, 3rem); line-height: 1; }
+.menu__note { margin-top: 0.3rem; font-size: clamp(0.9375rem, 4.1vw, 1.0625rem); line-height: 1.25; color: var(--s-2); }
+.menu__pic { position: absolute; right: 0.25rem; top: 50%; width: clamp(4.75rem, 22vw, 7.75rem); translate: 0 -50%; }
+:is([data-subject='foodbase'], [data-subject='growth']) .menu__pic { right: 0.75rem; width: clamp(4.1rem, 18.5vw, 6.5rem); }
+.menu [data-subject='medbase'] .menu__pic { right: 0; width: clamp(4.5rem, 20.5vw, 7.5rem); }
 .menu__small { position: absolute; right: calc(var(--gutter) - 0.25rem); top: 50%; width: 3.1rem; height: 2.9rem; object-fit: contain; translate: 0 -50%; }
 .menu__foot { flex: none; display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 0 1rem; padding: 0.75rem var(--gutter) max(1.25rem, env(safe-area-inset-bottom)); }
 .menu__foot a:not(.btn) { display: flex; align-items: center; min-height: 3rem; font-size: 1.125rem; }
@@ -454,10 +458,11 @@ html:is([data-tone='yellow'], [data-tone='mint'], [data-tone='pink'], [data-tone
 .next__last { white-space: nowrap; }
 .next__go { display: inline-block; margin-left: 0.22em; vertical-align: -0.04em; transition: translate 0.5s var(--e-out); }
 .next__go .arrow { width: 0.72em; height: 0.72em; stroke-width: 1.7; }
-.next__pic { position: absolute; right: calc(var(--edge) - 2vw); top: 50%; width: clamp(12rem, 32vw, 34rem); translate: 0 -46%; transition: translate 0.9s var(--e-out), rotate 0.9s var(--e-out); }
+.next__pic { position: absolute; right: calc(var(--edge) - 2vw); top: 50%; width: clamp(12rem, 27vw, 28rem); translate: 0 -48%; transition: translate 0.9s var(--e-out), rotate 0.9s var(--e-out); }
 .next__pic--phone { width: clamp(8rem, 17vw, 17rem); right: calc(var(--edge) + 5vw); top: 12%; translate: none; }
 .next__pic img { width: 100%; }
-@media (max-width: 599px) { .next__name { font-size: 2.35rem; } .next__pic { right: -3.5rem; width: 14rem; } .next__pic--phone { right: var(--edge); width: 7.5rem; } }
+@media (max-width: 599px) { .next__name { font-size: 2.35rem; } .next__pic { right: 0; width: 10.75rem; } .next__pic--phone { right: var(--edge); width: 7.5rem; } }
+:is([data-subject='foodbase'], [data-subject='websites'], [data-subject='growth']) .next__pic:not(.phone) { right: var(--edge); width: clamp(9rem, 23vw, 25rem); translate: 0 -50%; }
 @media (hover: hover) { .next__link:hover .next__go { translate: 0.2em 0; } .next__link:hover .next__pic { translate: -2% -50%; rotate: -4deg; } .next__link:hover .next__pic--phone { translate: 0 -4%; } }
 .next__link:focus-visible { outline-offset: -0.75rem; }
 @media (prefers-reduced-motion: reduce) { .next__go, .next__pic { transition: none; } }
@@ -477,17 +482,17 @@ html:is([data-tone='yellow'], [data-tone='mint'], [data-tone='pink'], [data-tone
 .ask legend { padding: 0; margin-bottom: 0.7rem; font-weight: 500; font-size: 1.0625rem; line-height: 1.3; }
 .ask .pick { background: rgb(255 255 255 / 0.14); cursor: pointer; }
 .ask .pick:has(input:checked) { background: var(--c-white); color: var(--c-ink); }
-.ask__msg { position: relative; container-type: inline-size; margin: 0.75rem 1.1rem 0 0; background: var(--s-bg); color: var(--s-fg); border-radius: 1.5rem 1.5rem 0 1.5rem; transition: background-color 0.5s var(--e-soft), color 0.3s var(--e-soft); }
-.ask__msg::after { content: ''; position: absolute; left: calc(100% - 1px); bottom: 0; width: 1.2rem; height: 1.5rem; background: inherit; clip-path: path('M0 0C0 13 7 21 19 24H0Z'); }
+.ask__msg { position: relative; container-type: inline-size; margin-top: 0.75rem; background: var(--s-bg); color: var(--s-fg); border-radius: 1.5rem 1.5rem 0.3rem 1.5rem; transition: background-color 0.5s var(--e-soft), color 0.3s var(--e-soft); }
 .ask__in { position: relative; min-height: clamp(19.5rem, 15rem + 10vw, 25rem); padding: clamp(1.35rem, 1rem + 1.4vw, 2.25rem); border-radius: inherit; overflow: clip; }
 .ask__text { position: relative; z-index: 1; max-width: 15em; font-family: var(--f-display); font-size: clamp(1.625rem, 6.6cqi, 2.875rem); line-height: 1.08; text-wrap: balance; }
 @container (min-width: 26rem) { .ask__text { max-width: 61cqi; } }
 @container (min-width: 40rem) { .ask__in { min-height: 25rem; } }
 .ask__text span { display: block; }
 .ask__text span + span { margin-top: 0.28em; }
-.ask__pic { position: absolute; right: -3%; bottom: -14%; width: clamp(9rem, 34cqi, 16rem); }
+.ask__pic { position: absolute; right: -3%; bottom: -4%; width: clamp(9rem, 34cqi, 16rem); }
 .ask__pic img { width: 100%; }
 [data-subject='medbase'] :is(.ask__pic, .foot__pic) img { scale: -1 1; }
+.ask:is([data-subject='foodbase'], [data-subject='websites'], [data-subject='growth']) .ask__pic, :is([data-subject='foodbase'], [data-subject='websites'], [data-subject='growth']) .ask__pic { right: 3%; bottom: 5%; width: clamp(7.5rem, 30cqi, 14rem); }
 /* The button is the end of the message, so it takes the message's colour */
 .ask__send { display: flex; flex-wrap: wrap; align-items: center; gap: 0.9rem 1.25rem; }
 .foot .ask__send .btn.btn { --btn-bg: var(--s-bg); --btn-fg: var(--s-fg); --btn-fill: var(--c-white); --btn-fill-fg: var(--c-ink); }
@@ -505,8 +510,10 @@ html:is([data-tone='yellow'], [data-tone='mint'], [data-tone='pink'], [data-tone
 .foot__index a[data-subject='websites'] { box-shadow: inset 1px 0 0 rgb(14 15 43 / 0.16); }
 .foot__name { position: relative; z-index: 1; display: block; max-width: 9ch; font-family: var(--f-display); font-size: clamp(1.25rem, 1.05rem + 0.6vw, 1.75rem); line-height: 1.05; }
 .foot__for { position: relative; z-index: 1; display: block; margin-top: 0.4rem; max-width: 13ch; font-size: 1rem; line-height: 1.3; color: var(--s-2); }
-.foot__pic { position: absolute; right: -6%; bottom: -18%; width: 6.4rem; transition: translate 0.7s var(--e-out), rotate 0.7s var(--e-out); }
+.foot__pic { position: absolute; right: -3%; bottom: -4%; width: 5.75rem; transition: translate 0.7s var(--e-out), rotate 0.7s var(--e-out); }
 .foot__pic img { width: 100%; }
+.foot__index [data-subject='websites'] .foot__pic { bottom: 4%; }
+.foot__index a:is([data-subject='foodbase'], [data-subject='growth']) .foot__pic { right: 4%; bottom: 5%; width: 5rem; }
 .foot__index a:focus-visible { outline-offset: -0.5rem; }
 @media (hover: hover) { .foot__index a:hover .foot__pic { translate: 0 -9%; rotate: -5deg; } }
 @media (min-width: 600px) {
@@ -515,13 +522,15 @@ html:is([data-tone='yellow'], [data-tone='mint'], [data-tone='pink'], [data-tone
   .foot__index li:nth-child(n) a { padding: 1.1rem; }
   .foot__index li:nth-child(4n + 1) a { padding-left: var(--gutter); }
   .foot__pic { width: 72%; }
+  .foot__index a:is([data-subject='foodbase'], [data-subject='growth']) .foot__pic { width: 62%; }
 }
 @media (min-width: 1200px) {
   .foot__index ul { grid-template-columns: repeat(8, minmax(0, 1fr)); }
   .foot__index a { min-height: clamp(15rem, 19vw, 21rem); }
   .foot__index li:nth-child(n) a { padding: 1.25rem 1rem 1.25rem 1.25rem; }
-  .foot__name { font-size: min(1.65vw, 1.875rem); }
-  .foot__pic { width: 94%; bottom: -12%; }
+  .foot__name { font-size: min(1.6vw, 1.875rem); }
+  .foot__pic { width: 88%; }
+  .foot__index a:is([data-subject='foodbase'], [data-subject='growth']) .foot__pic { right: 6%; bottom: 5%; width: 78%; }
 }
 
 .foot__base { row-gap: 2.25rem; padding-block: clamp(2.75rem, 2rem + 2.6vw, 4.5rem) clamp(2rem, 1rem + 3vw, 4rem); font-size: 1.0625rem; line-height: 1.35; }
@@ -564,8 +573,9 @@ body:has(.ct) .foot__top { display: none; }
 @media (min-width: 900px) { .lost__bands { grid-template-columns: repeat(5, 1fr); } }
 .lost__bands a { position: relative; overflow: clip; display: flex; align-items: end; min-height: clamp(4.25rem, 24vh, 15rem); padding: 1rem var(--gutter) 1.1rem; background: var(--s-bg); color: var(--s-fg); font-family: var(--f-display); font-size: clamp(1.5rem, 1rem + 1.4vw, 2.5rem); line-height: 1.05; transition: padding-bottom 0.5s var(--e-out); }
 .lost__bands span { position: relative; z-index: 1; }
+.lost__bands [data-subject='medbase'] img { scale: -1 1; right: 0; }
 .lost__bands img { position: absolute; right: -1rem; top: 50%; width: 5.5rem; translate: 0 -50%; transition: translate 0.5s var(--e-out); }
 @media (max-width: 899px) { .lost__bands a { min-height: 4.75rem; align-items: center; } }
-@media (min-width: 900px) { .lost__bands a { min-height: clamp(11rem, 38vh, 24rem); } .lost__bands img { right: -14%; top: -10%; width: 88%; translate: none; } }
+@media (min-width: 900px) { .lost__bands a { min-height: clamp(11rem, 38vh, 24rem); } .lost__bands img { right: 3%; top: 6%; width: 74%; translate: none; } }
 @media (min-width: 900px) and (hover: hover) { .lost__bands a:hover { padding-bottom: 2.25rem; } .lost__bands a:hover img { translate: -0.5rem 0.75rem; } }
 .lost__bands a:focus-visible { outline-offset: -0.5rem; }

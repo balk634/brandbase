@@ -54,7 +54,7 @@ export default function MedbasePage() {
             <Button href={demo.href} variant="ghost" arrow="↗" newTab>View demo</Button>
           </div>
           <div className="mb-hero__register" data-register>
-            <Image src="/images/medbase/register.webp" alt={hero.register} width={1240} height={1440} sizes="(min-width: 1024px) 36vw, 67vw" priority />
+            <Image src="/images/medbase/opd-register.webp" alt={hero.register} width={1240} height={1440} sizes="(min-width: 1024px) 36vw, 67vw" priority />
           </div>
         </div>
         <p className="mb-hero__hint wrap">{queue.hint}</p>
@@ -183,7 +183,7 @@ export default function MedbasePage() {
         crumbs={clinic.hero.crumb}
         imageUrl="/images/og/medbase.png"
         imageCaption="MedBase clinic management software: the front desk, without the register"
-        dateModified="2026-12-23"
+        dateModified="2026-12-24"
         speakableSelectors={['.mb-hero__title', '.mb-hero__intro', '.faq__a']}
         extra={systemSchema(clinic)}
       />

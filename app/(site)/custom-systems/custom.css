@@ -13,6 +13,7 @@
   --grey: #5b5e76;
 }
 html[data-tone='cs-paper'] .hdr { --hdr-bg: #fff; }
+html[data-tone='cs-paper'] .hdr::before { opacity: 1; } /* the sheet starts right under it, so it is never see-through */
 html[data-tone='cs-ops'] .hdr { --hdr-bg: #3436c6; }
 html[data-tone='cs-crm'] .hdr { --hdr-bg: #ffb8ca; }
 html[data-tone='cs-apps'] .hdr { --hdr-bg: #0a4a52; }
@@ -36,7 +37,8 @@ html:is([data-tone='cs-crm'], [data-tone='cs-b2b']) .hdr .btn { --btn-fill: #fff
 .sh__col { grid-row: 1; grid-column: calc(var(--c) + 2); }
 .sh__n { grid-column: 1; grid-row: calc(var(--r) + 2); }
 .sh__cell { position: relative; display: flex; align-items: center; min-width: 0; grid-column: calc(var(--c) + 2); grid-row: calc(var(--r) + 2); padding-inline: 0.6rem; border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); color: var(--grey); font-size: 1rem; line-height: 1.2; cursor: cell; }
-.sh__text { overflow: hidden; white-space: nowrap; text-overflow: clip; }
+.sh__drop { display: block; min-width: 0; }
+.sh__text { display: block; overflow: hidden; white-space: nowrap; text-overflow: clip; }
 .sh__cell[data-head] { background: #f7f8fb; font-weight: 600; color: var(--c-ink); }
 @media (hover: hover) { .sh__cell:hover { box-shadow: inset 0 0 0 2px var(--c-ink); color: var(--c-ink); } }
 .sh__cell[data-live] { z-index: 3; box-shadow: inset 0 0 0 2px var(--c-ink); color: var(--c-ink); }

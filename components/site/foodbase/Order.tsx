@@ -1,6 +1,7 @@
 'use client';
 // One order in three places: the waiter's phone, the kitchen screen and the bill, all reading the same list.
 // Once in view it adds one dish and marks one ready by itself, once, so the link between the three is plain.
+// With the scroll, the noodles go from the phone to the kitchen's line and on to the bill's (FoodbaseDriver).
 import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';
@@ -12,6 +13,7 @@ const { order, dishes } = foodbase;
 const { waiter, kitchen, bill } = order;
 const dish = (id: DishId) => dishes.find((d) => d.id === id)!;
 const calm = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const trip = dish(order.start[0].id);
 type Pay = (typeof bill.pay)[number];
 
 export function Order() {
@@ -42,8 +44,8 @@ export function Order() {
       .to(ghost, { autoAlpha: 0, duration: 0.15 }, 0.58);
   };
 
-  const add = (id: DishId) => {
-    send(id);
+  const add = (id: DishId, fly = true) => {
+    if (fly) send(id);
     setRows((l) => (l.some((r) => r.id === id) ? l.map((r) => (r.id === id ? { ...r, qty: Math.min(9, r.qty + 1), ready: false } : r)) : [...l, { id, qty: 1, ready: false }]));
     setSaid(`${dish(id).name} sent to the kitchen and added to the bill`);
   };
@@ -64,7 +66,7 @@ export function Order() {
   useEffect(() => { auto.current = { add, ready }; });
   const second = useRef(0);
   const mine = useDemo(waiterRef, () => {
-    auto.current.add('chicken');
+    auto.current.add('chicken', false); // one plate in the air at a time
     second.current = window.setTimeout(() => auto.current.ready('gyoza'), 1800);
   }, { delay: 1500, share: 0.5 });
   useEffect(() => () => window.clearTimeout(second.current), []);
@@ -105,7 +107,7 @@ export function Order() {
             <p className="tkt__note">{kitchen.note}</p>
             <ul>
               {rows.map((r) => (
-                <li key={r.id} data-ready={r.ready ? '' : undefined}>
+                <li key={r.id} data-line={r.id} data-ready={r.ready ? '' : undefined}>
                   <span className="tkt__item"><b key={r.qty}>{r.qty}</b> × {dish(r.id).name}</span>
                   {r.ready ? <span className="tkt__done">{kitchen.done}</span> : <button type="button" onClick={() => byHand(() => ready(r.id))} disabled={paid}>{kitchen.ready}<span className="sr-only">, {dish(r.id).name}</span></button>}
                 </li>
@@ -128,7 +130,7 @@ export function Order() {
         <div className="tab__paper" data-tab>
           <p className="tab__table">{bill.table}</p>
           <ul className="tab__rows">
-            {rows.map((r) => <li key={r.id}><span>{r.qty} × {dish(r.id).name}</span> <span>{rupees(r.qty * dish(r.id).price)}</span></li>)}
+            {rows.map((r) => <li key={r.id} data-line={r.id}><span>{r.qty} × {dish(r.id).name}</span> <span>{rupees(r.qty * dish(r.id).price)}</span></li>)}
             {rows.length === 0 ? <li>{bill.empty}</li> : null}
           </ul>
           <p className="tab__total"><span>{bill.total}</span> <b>{rupees(total)}</b></p>
@@ -146,6 +148,7 @@ export function Order() {
         </div>
         <p className="tab__note">{bill.note}</p>
       </section>
+      <span className="order__trip" data-trip={trip.id} aria-hidden="true"><Image src={trip.src} alt="" width={1100} height={1100} sizes="150px" /></span>
       <p className="sr-only" role="status">{said}</p>
     </div>
   );

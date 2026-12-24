@@ -66,7 +66,7 @@ export default function GrowthPage() {
         crumbs={[{ label: 'Home', href: '/' }, { label: growth.name }]}
         imageUrl={OG_IMAGE}
         imageCaption="BrandBase Growth: social media management for clinics, cafés and shops"
-        dateModified="2026-12-23"
+        dateModified="2026-12-24"
         speakableSelectors={['.g-hero__title', '.g-hero__intro', '.faq__a']}
         extra={schema}
       />

@@ -4,7 +4,7 @@ import { pictures, type Picture } from '@/data/subjects';
 import { Go } from '../Button';
 
 const { board } = pricingPage;
-const PIC: Record<string, Picture> = { medbase: pictures.strip, foodbase: pictures.noodles, custom: pictures.carton, websites: pictures.sign };
+const PIC: Record<string, Picture> = { medbase: pictures.strip, foodbase: pictures.clock, custom: pictures.carton, websites: pictures.sign };
 
 /** Four panels, four prices, all in view. Each in the colour of what it buys. */
 export function Prices() {
@@ -17,11 +17,13 @@ export function Prices() {
       <ul className="pr__all">
         {board.rows.map((r) => (
           <li key={r.name} data-subject={r.subject}>
-            <span className="pr__pic" aria-hidden="true"><Image {...PIC[r.subject]} alt="" sizes="(min-width: 900px) 18vw, 10rem" /></span>
             <h3>{r.name}</h3>
             <p className="pr__price h-xl">{r.price}</p>
             <p className="pr__note">{r.note}</p>
-            <ul>{r.inside.map((x) => <li key={x}>{x}</li>)}</ul>
+            <div className="pr__body">
+              <ul>{r.inside.map((x) => <li key={x}>{x}</li>)}</ul>
+              <span className="pr__pic" aria-hidden="true"><Image {...PIC[r.subject]} alt="" sizes="(min-width: 900px) 20vw, 34vw" /></span>
+            </div>
             <Go href={r.href}>{r.cta}</Go>
           </li>
         ))}

@@ -49,7 +49,7 @@ export default function RestaurantPage() {
               <Image src={d.src} alt="" width={1100} height={1100} sizes={PLATES[i]} priority={i < 2} />
             </div>
           ))}
-          <div className="plate plate--sticks" data-plate><Image src="/images/foodbase/chopsticks.webp" alt="" width={1100} height={380} sizes="24vw" /></div>
+          <div className="plate plate--sticks" data-plate><Image src="/images/foodbase/chopsticks-rest.webp" alt="" width={1100} height={380} sizes="24vw" /></div>
         </div>
         <div className="fb-hero__copy wrap">
           <Image className="fb-hero__logo" src="/images/foodbase/logo-white.svg" alt="Foodbase" width={833} height={256} priority />
@@ -106,7 +106,7 @@ export default function RestaurantPage() {
               <h2 className="fb-title h-xl" id="delivery-title" data-split="lines">{delivery.title}</h2>
               <p className="fb-intro" data-reveal="up">{delivery.intro}</p>
             </div>
-            <div className="fb-out__bag" data-bag><Image src="/images/foodbase/delivery-bag.webp" alt={delivery.bag} width={900} height={1000} sizes="(min-width: 900px) 32vw, (min-width: 600px) 50vw, 70vw" /></div>
+            <div className="fb-out__bag" data-bag><Image src="/images/foodbase/paper-bag.webp" alt={delivery.bag} width={900} height={1000} sizes="(min-width: 900px) 32vw, (min-width: 600px) 50vw, 70vw" /></div>
             <Keep />
           </div>
           <dl className="fb-out__facts">
@@ -200,7 +200,7 @@ export default function RestaurantPage() {
         crumbs={restaurant.hero.crumb}
         imageUrl="/images/og/foodbase.png"
         imageCaption="Foodbase restaurant software: table bookings, online orders, kitchen display and POS billing"
-        dateModified="2026-12-23"
+        dateModified="2026-12-24"
         speakableSelectors={['.fb-hero__title', '.fb-hero__intro', '.faq__a']}
         extra={systemSchema(restaurant)}
       />

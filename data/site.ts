@@ -6,7 +6,7 @@
 //   Live links point at the published *.vercel.app builds.
 // - There are no testimonials on the site: the old ones could not be verified. Add a section when a real one exists.
 
-export type System = {
+type System = {
   id: string;
   name: string;
   forWho: string;

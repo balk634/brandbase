@@ -1,6 +1,7 @@
 'use client';
 // The spreadsheet itself, with the headline sitting in it like one big merged cell.
 // Two people edit the same cells for a few seconds after load, then it rests: "paid", "NOT paid".
+// Scroll on and everything typed into it falls out (CustomDriver).
 import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
 import { custom } from '@/data/custom';
 
@@ -33,7 +34,7 @@ export function Sheet({ children }: { children: ReactNode }) {
                 const live = now && now.at[0] === r && now.at[1] === c;
                 return (
                   <span key={c} className="sh__cell" data-c={c} data-head={r === 0 ? '' : undefined} data-live={live ? '' : undefined} style={{ '--r': r, '--c': c } as CSSProperties}>
-                    <span key={e?.text} className="sh__text">{e?.text ?? text}</span>
+                    <span className="sh__drop" data-drop={r > 0 && (e?.text ?? text) ? '' : undefined}><span key={e?.text} className="sh__text">{e?.text ?? text}</span></span>
                     {live ? <span className="sh__who">{now.who}</span> : null}
                   </span>
                 );

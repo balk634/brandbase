@@ -81,7 +81,7 @@ export function GrowthDriver() {
       versions.forEach((v, i) => { v.toggleAttribute('data-on', i === k); v.toggleAttribute('data-ahead', i > k); });
     };
     if (stage && steps.length) {
-      const phone = matchMedia('(max-width: 1023px)').matches;
+      const phone = matchMedia('(max-width: 719px)').matches;
       steps.forEach((s, k) => {
         ScrollTrigger.create({
           trigger: s,

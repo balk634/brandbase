@@ -36,7 +36,7 @@ export default function ContactPage() {
         crumbs={contactPage.hero.crumb}
         imageUrl="/images/og/contact.png"
         imageCaption="Contact BrandBase: book a 15-minute call or send a scoping message"
-        dateModified="2026-12-23"
+        dateModified="2026-12-24"
         speakableSelectors={['.h-hero', '.lead']}
       />
       <StudioDriver />

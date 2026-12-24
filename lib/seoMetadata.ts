@@ -23,7 +23,7 @@ type SiteMetadataInput = PageMetadataInput & {
   };
 };
 
-export function normalizePath(path: string) {
+function normalizePath(path: string) {
   if (!path || path === "/") return "/";
   const normalized = path.startsWith("/") ? path : `/${path}`;
   return normalized.replace(/\/+$/, "") || "/";

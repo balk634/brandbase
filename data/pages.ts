@@ -13,14 +13,14 @@ export type PageHero = {
   ledger?: { k: string; v: string }[];
 };
 
-export type Moment = {
+type Moment = {
   time: string; // 24h clock or a short phrase ("6 months on")
   title: string;
   heard: { text: string; by: string }; // spoken, front of house
   record: { kind: string; row: [string, string, string] }; // recorded, back office
 };
 
-export type Screen = { src: string; alt: string; width: number; height: number; caption: string };
+type Screen = { src: string; alt: string; width: number; height: number; caption: string };
 
 export type PlanOption = {
   id: string;
@@ -30,7 +30,7 @@ export type PlanOption = {
   details: string[];
 };
 
-export type PlatformOption = {
+type PlatformOption = {
   label: string;
   fit: string;
   note: string;
@@ -1186,10 +1186,10 @@ export const contactPage = {
     /** Each answer turns the page into the colour of what we would build, with its picture */
     kinds: [
       { value: 'A clinic', subject: 'medbase', tone: 'yellow', picture: 'strip' },
-      { value: 'A restaurant or café', subject: 'foodbase', tone: 'red', picture: 'noodles' },
+      { value: 'A restaurant or café', subject: 'foodbase', tone: 'red', picture: 'clock' },
       { value: 'Something else', subject: 'custom', tone: 'blue', picture: 'carton' },
       { value: 'I only need a website', subject: 'websites', tone: 'mint', picture: 'sign' },
-      { value: 'I need help with social media', subject: 'growth', tone: 'pink', picture: 'tray' },
+      { value: 'I need help with social media', subject: 'growth', tone: 'pink', picture: 'samosa' },
     ] as const,
     message: 'What keeps going wrong?',
     placeholder: 'We still take bookings in a notebook, and on Saturdays…',

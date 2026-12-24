@@ -31,7 +31,7 @@ export const metadata: Metadata = buildSiteMetadata({
   ],
 });
 
-const { hero, checkout, stock, platforms, month, how, inside, real, next } = storePage;
+const { hero, checkout, packing, stock, platforms, month, how, inside, real, next } = storePage;
 const caelum = work.find((w) => w.name === real.work)!;
 
 /** One order, from the shelf to the next one: a small soap shop you can buy from. DESIGN.md, "Website pages". */
@@ -60,6 +60,21 @@ export default function EcommercePage() {
             </ul>
           </div>
           <Checkout />
+        </div>
+      </section>
+
+      <section className="st-pack" data-packing data-tone="mint" aria-labelledby="pack-title">
+        <div className="st-pack__stage">
+          <div className="wrap st-pack__in">
+            <h2 className="h-xl" id="pack-title" data-split="lines">{packing.title}</h2>
+            <div className="st-pack__pic">
+              <Image src={packing.still.src} alt={packing.alt} width={packing.still.width} height={packing.still.height} sizes="(min-width: 900px) 46vw, 88vw" />
+              <canvas width={720} height={720} aria-hidden="true" />
+            </div>
+            <ol className="st-pack__steps">
+              {packing.steps.map((s) => <li key={s.name} data-step data-on=""><h3>{s.name}</h3><p>{s.line}</p></li>)}
+            </ol>
+          </div>
         </div>
       </section>
 
@@ -130,7 +145,7 @@ export default function EcommercePage() {
         crumbs={ecommerce.hero.crumb}
         imageUrl="/images/og/ecommerce.png"
         imageCaption="BrandBase eCommerce development: Shopify, WooCommerce and headless Next.js stores"
-        dateModified="2026-12-23"
+        dateModified="2026-12-24"
         speakableSelectors={['.h-hero', '.st-hero__intro', '.faq__a']}
         extra={systemSchema(ecommerce)}
       />

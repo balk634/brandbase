@@ -1,6 +1,7 @@
 'use client';
 // A website that feeds the system behind it: book a time on the phone and it appears in the restaurant's list,
 // and that time is full from then on.
+import Image from 'next/image';
 import { useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { gsap } from 'gsap';
@@ -37,6 +38,7 @@ export function Booking() {
     <div className="hb" ref={root} role="group" aria-label={b.label}>
       <div className="hb__phone phone">
         <div className="phone__screen hb__site">
+          <Image className="hb__bun" src="/images/growth/bun-butter.webp" alt="" width={900} height={900} sizes="(min-width: 640px) 22rem, 90vw" />
           <p className="hb__place">{b.place}</p>
           {booked ? (
             <div className="hb__done" role="status">

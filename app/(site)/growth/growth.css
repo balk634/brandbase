@@ -16,7 +16,7 @@
 .g-head__title, .g-head__intro { grid-column: 1 / -1; }
 .g-head__title { max-width: 14ch; }
 .g-head__intro { max-width: 36ch; font-size: var(--t-m); line-height: 1.38; color: var(--c-muted); }
-@media (min-width: 768px) {
+@media (min-width: 900px) {
   .g-head__title { grid-column: 1 / span 8; }
   .g-head__intro { grid-column: 9 / span 4; }
 }
@@ -230,7 +230,7 @@ html:not(.js) .feed__pause { display: none; }
 .g-redo__steps h3 { font-size: var(--t-l); line-height: 1.05; }
 .g-redo__steps p { margin-top: 0.9rem; max-width: 34ch; font-size: var(--t-m); line-height: 1.4; color: var(--c-soft); }
 .g-redo__close { margin-top: var(--s-block); font-family: var(--f-display); font-size: var(--t-l); line-height: 1.12; }
-@media (min-width: 1024px) {
+@media (min-width: 720px) {
   .g-redo__body { margin-top: var(--s-block); }
   .g-redo__stage { grid-column: 1 / span 7; top: 0; height: 100svh; padding: 0; justify-content: flex-start; gap: clamp(1.25rem, 2vw, 2.5rem); background: none; }
   .g-redo__stage > .redo { width: min(calc(100% - 9rem), 68svh); }
@@ -239,6 +239,12 @@ html:not(.js) .feed__pause { display: none; }
   .g-redo__steps li, .g-redo__steps li:last-child { min-height: 78svh; padding: 0; display: grid; align-content: center; transition: opacity 0.5s var(--e-soft); }
   .js .g-redo__steps li:not([data-on]) { opacity: 0.55; }
   .g-redo__close { max-width: calc(34ch + 2 * var(--edge)); }
+}
+@media (min-width: 720px) and (max-width: 1023px) {
+  .g-redo__stage > .redo { width: calc(100% - 4.75rem); }
+  .g-redo__stage > .versions { width: 2.75rem; }
+  .g-redo__stage { top: 14svh; height: 72svh; }
+  .g-redo__steps { padding-block: 0; }
 }
 
 .redo { transition: background-color 0.7s var(--e-soft), color 0.7s var(--e-soft); }
@@ -414,6 +420,8 @@ html:not(.js) .feed__pause { display: none; }
 .month__pic { position: relative; }
 .g-split__you li .month__what { margin-top: 0.5rem; font-size: 0.9375rem; line-height: 1.3; font-weight: 500; }
 .month__what > span { display: block; font-size: 0.875rem; font-weight: 400; font-variant-numeric: tabular-nums; }
+/* On the smallest phones the logo goes above the name, so "Instagram" stays inside its own column */
+@container (max-width: 18rem) { .g-split__you .month__ch { flex-direction: column; align-items: flex-start; gap: 0.3rem; } }
 @container (min-width: 31rem) {
   .month__post { display: grid; grid-template-columns: clamp(4rem, 12cqw, 6rem) minmax(0, 1fr); gap: clamp(0.65rem, 1.9cqw, 0.85rem); align-items: center; }
   .g-split__you li .month__what { margin-top: 0; font-size: clamp(0.9375rem, 0.7rem + 0.7cqw, 1rem); }

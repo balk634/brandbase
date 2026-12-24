@@ -39,7 +39,7 @@ export default function PricingPage() {
         title={pricingPage.meta.title}
         description={pricingPage.meta.description}
         crumbs={pricingPage.hero.crumb}
-        dateModified="2026-12-23"
+        dateModified="2026-12-24"
         extra={[faqNode]}
       />
       <StudioDriver />

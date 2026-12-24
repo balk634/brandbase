@@ -35,7 +35,10 @@ export function Table() {
           return (
             <li key={d.id} data-plate={d.id} data-on={here || undefined}>
               <button type="button" aria-pressed={here} onClick={() => { mine(); toggle(d.id); }}>
-                <span className="ht__dish"><Image src={d.src} alt={d.alt} width={1100} height={1100} sizes="(min-width: 900px) 17vw, (min-width: 600px) 27vw, 45vw" /></span>
+                <span className="ht__dish">
+                  <Image src={d.src} alt={d.alt} width={1100} height={1100} sizes="(min-width: 900px) 17vw, (min-width: 600px) 27vw, 45vw" />
+                  <span className="ht__mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d={here ? 'M5 12.5l4.6 4.6L19 7.4' : 'M12 5v14M5 12h14'} /></svg></span>
+                </span>
                 <span className="ht__name">{d.name}<b>{rupees(d.price)}</b></span>
               </button>
             </li>

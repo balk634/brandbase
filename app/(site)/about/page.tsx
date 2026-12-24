@@ -121,7 +121,7 @@ export default function AboutPage() {
         crumbs={aboutPage.hero.crumb}
         imageUrl="/images/og/about.png"
         imageCaption="About BrandBase: Mumbai studio building software, websites and brand systems"
-        dateModified="2026-12-23"
+        dateModified="2026-12-24"
         speakableSelectors={['.h-hero', '.lead', '.story__lead']}
       />
       <StudioDriver />

@@ -127,7 +127,7 @@ export default function StaticWebsitesPage() {
         crumbs={staticSites.hero.crumb}
         imageUrl="/images/og/static-websites.png"
         imageCaption="BrandBase premium static websites: fast websites on monthly or annual plans"
-        dateModified="2026-12-23"
+        dateModified="2026-12-24"
         speakableSelectors={['.h-hero', '.ps-hero__intro', '.faq__a']}
         extra={systemSchema(staticSites)}
       />

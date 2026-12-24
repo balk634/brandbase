@@ -39,7 +39,7 @@ function runPageFn(fn: PageFn) {
 }
 
 // Flags on <html>. Re-applied on every page because some routers swap root attributes.
-export function syncFlags() {
+function syncFlags() {
   const h = document.documentElement.classList;
   h.add('js', 'is-booted');
   h.toggle('motion', !prefersReducedMotion());
@@ -90,9 +90,9 @@ export async function boot(setup?: () => void) {
 }
 
 /** Play the leave animation (resolve when the screen is covered). */
-export async function leave() {
+export async function leave(link?: HTMLAnchorElement) {
   stopScroll();
-  await playLeave();
+  await playLeave(link);
 }
 
 /** Tear down the current page: reverts every tween, ScrollTrigger and split. */

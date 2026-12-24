@@ -626,7 +626,7 @@ function renderContactMarkdown(): string {
   return lines.join("\n");
 }
 
-export type MarkdownResolution = {
+type MarkdownResolution = {
   markdown: string;
   found: boolean;
   noIndex: boolean;

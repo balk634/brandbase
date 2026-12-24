@@ -28,7 +28,7 @@ export const footer = {
         ],
       },
       {
-        id: 'restaurant', label: 'A restaurant', says: 'a restaurant', subject: 'foodbase', picture: 'noodles',
+        id: 'restaurant', label: 'A restaurant', says: 'a restaurant', subject: 'foodbase', picture: 'clock',
         fixes: [
           { label: 'Table bookings', says: 'We write table bookings in a book.' },
           { label: 'Kitchen orders', says: 'Orders get lost on the way to the kitchen.' },
@@ -42,7 +42,7 @@ export const footer = {
           { label: 'No website', says: 'We don’t have a website yet.' },
           { label: 'An old website', says: 'Our website is old and slow.', picture: 'bell' },
           { label: 'Selling online', says: 'We want to sell online.', picture: 'box' },
-          { label: 'Social media', says: 'Nobody has time for our social media.', subject: 'growth', picture: 'tray' },
+          { label: 'Social media', says: 'Nobody has time for our social media.', subject: 'growth', picture: 'samosa' },
         ],
       },
       {

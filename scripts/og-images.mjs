@@ -4,6 +4,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
+import sharp from 'sharp';
 import { launch } from '../.agents/skills/awwwards/scripts/browser.mjs';
 
 const root = process.cwd();
@@ -30,52 +31,52 @@ const cards = [
     title: 'Software that runs your clinic, restaurant or business.',
     blocks: ['#ffd161', '#b91c1c', BLUE],
     things: [
-      ['medbase/strip.webp', 846, 14, 270, 'rotate: 8deg'],
-      ['foodbase/dan-dan-noodles.webp', 872, 214, 216],
-      ['objects/parcel-box.webp', 862, 408, 236],
+      ['medbase/capsule-strip.webp', 846, 14, 270, 'rotate: 8deg'],
+      ['foodbase/noodle-bowl.webp', 872, 214, 216],
+      ['objects/parcel-kraft.webp', 862, 408, 236],
     ],
   },
   {
     slug: 'medbase', bg: '#ffd161', fg: INK, logo: [INK, INK],
     kicker: 'MedBase, for clinics',
     title: 'The front desk, without the register.',
-    things: [['medbase/register.webp', 716, 34, 520]],
+    things: [['medbase/opd-register.webp', 684, 48, 500]],
   },
   {
     slug: 'foodbase', bg: '#b91c1c', fg: CREAM, logo: [CREAM, CREAM],
     kicker: 'Foodbase, for restaurants and cafés',
     title: 'Take the order once.',
-    things: [['foodbase/dan-dan-noodles.webp', 700, 74, 640]],
+    things: [['offers/noodle-clock.webp', 672, 52, 520]],
   },
   {
     slug: 'custom-systems', bg: BLUE, fg: WHITE, logo: [WHITE, WHITE],
     kicker: 'Custom systems',
     title: 'Software built around your business.',
-    things: [['objects/parcel-box.webp', 668, 40, 620]],
+    things: [['objects/parcel-kraft.webp', 644, 60, 560]],
   },
   {
     slug: 'static-websites', bg: '#a9e8c8', fg: INK, logo: [INK, INK],
     kicker: 'Premium static websites',
     title: 'A fast website, without the upfront bill.',
-    things: [['websites/sign-open.webp', 690, 40, 580]],
+    things: [['offers/browser-sign-open.webp', 664, 66, 520]],
   },
   {
     slug: 'custom-web-design', bg: '#a9e8c8', fg: INK, logo: [INK, INK],
     kicker: 'Custom web design',
     title: 'A website that does the front desk’s work.',
-    things: [['websites/bell.webp', 700, 70, 540]],
+    things: [['websites/desk-bell.webp', 700, 70, 540]],
   },
   {
     slug: 'ecommerce', bg: '#a9e8c8', fg: INK, logo: [INK, INK],
     kicker: 'eCommerce',
     title: 'An online store people finish paying in.',
-    things: [['websites/box-packed.webp', 690, 78, 600]],
+    things: [['websites/carton-packed.webp', 650, 96, 520]],
   },
   {
     slug: 'brand-management', bg: '#cdc6ff', fg: INK, logo: [INK, INK],
     kicker: 'Brand management',
     title: 'One look, everywhere people see you.',
-    things: [['objects/rubber-stamp.webp', 690, 60, 560]],
+    things: [['objects/stamp-wood.webp', 690, 60, 560]],
   },
   {
     slug: 'growth', bg: '#ffb8ca', fg: INK, logo: [INK, INK],
@@ -83,8 +84,8 @@ const cards = [
     title: 'You run the business. We run its social media.',
     // Example posts from /growth, saved in public/images/growth
     things: [
-      ['growth/dental.png', 908, 44, 330, 'rotate: 5deg; border-radius: 14px'],
-      ['growth/bakery.png', 700, 170, 360, 'rotate: -4deg; border-radius: 14px; box-shadow: 0 30px 60px -30px rgb(14 15 43 / 0.5)'],
+      ['growth/dental.png', 846, 40, 318, 'rotate: 5deg; border-radius: 14px'],
+      ['growth/bakery.png', 668, 186, 340, 'rotate: -4deg; border-radius: 14px; box-shadow: 0 30px 60px -30px rgb(14 15 43 / 0.5)'],
     ],
   },
   {
@@ -100,13 +101,13 @@ const cards = [
     slug: 'about', bg: '#f3f4f8', fg: INK, logo: [BLUE, INK],
     kicker: 'About BrandBase, Mumbai',
     title: 'We build for the busiest person in the room.',
-    things: [['objects/tape.webp', 690, 86, 540]],
+    things: [['objects/tape-measure.webp', 690, 86, 540]],
   },
   {
     slug: 'contact', bg: '#f3f4f8', fg: INK, logo: [BLUE, INK],
     kicker: 'Contact BrandBase, reply within 24 hours',
     title: 'Tell us how your day runs.',
-    things: [['objects/keys.webp', 700, 96, 520]],
+    things: [['objects/keys-ring.webp', 700, 96, 520]],
   },
 ];
 
@@ -137,7 +138,8 @@ for (const c of cards) {
   fs.writeFileSync(tmp, html(c));
   await page.goto(pathToFileURL(tmp).href, { waitUntil: 'load' });
   await page.evaluate(() => document.fonts.ready);
-  await page.screenshot({ path: path.join(outDir, `${c.slug}.png`) });
+  // 256 colours keeps every card well under the 300 KB some chat apps stop at.
+  await sharp(await page.screenshot()).png({ palette: true, quality: 95, effort: 10, dither: 1 }).toFile(path.join(outDir, `${c.slug}.png`));
   fs.rmSync(tmp);
   console.log(`wrote public/images/og/${c.slug}.png`);
 }

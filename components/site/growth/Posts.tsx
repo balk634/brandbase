@@ -6,10 +6,10 @@ import Image from 'next/image';
 
 /** name used here: [file in public/images/growth, width, height] */
 const SHOTS = {
-  tray: ['pav-tray', 1200, 1200], loose: ['pav-loose', 1200, 1200], slab: ['pav-slab', 1000, 1000], butter: ['pav-butter', 900, 900], one: ['pav-single', 700, 700],
-  torn1: ['pav-left', 1100, 1100], torn2: ['pav-right', 1100, 1100], crumb: ['pav-macro', 810, 1440], chai: ['chai-yellow', 1000, 1000],
-  orange: ['clock-orange', 1200, 1200], clock: ['clock-plain', 1200, 1200], hand: ['clock-minute', 1200, 1200], hand0: ['clock-hour', 1200, 1200],
-  plate: ['gym-plate', 1200, 1200], ice: ['ice-cubes', 1000, 1000], brush: ['toothbrush', 900, 1200], chaim: ['chai-mint', 900, 900],
+  tray: ['buns-tray', 1200, 1200], loose: ['buns-loose', 1200, 1200], slab: ['buns-slab', 1000, 1000], butter: ['bun-butter', 900, 900], one: ['bun-single', 700, 700],
+  torn1: ['bun-left', 1100, 1100], torn2: ['bun-right', 1100, 1100], crumb: ['bun-macro', 810, 1440], chai: ['chai-cup-yellow', 1000, 1000],
+  orange: ['oclock-orange', 1200, 1200], clock: ['oclock-plain', 1200, 1200], hand: ['oclock-minute', 1200, 1200], hand0: ['oclock-hour', 1200, 1200],
+  plate: ['iron-plate', 1200, 1200], ice: ['ice-three', 1000, 1000], brush: ['toothbrush-mint', 900, 1200], chaim: ['chai-cup-mint', 900, 900],
 } as const;
 type ShotName = keyof typeof SHOTS;
 // On a phone these run past the edges. Asked for at about twice the pixels shown, which is as fine as the eye gets there.
@@ -47,7 +47,7 @@ export function BakeryPost(p: Pic) {
 }
 
 /** A clock whose first half hour is an orange. --sweep is how much of the orange the hand has uncovered. */
-export function OrangeClock(p: Pic) {
+function OrangeClock(p: Pic) {
   return (
     <span className="oclock" data-clock>
       <Shot n="clock" {...p} /><Shot n="orange" {...p} data-orange="" />
@@ -82,7 +82,7 @@ export function GymPost(p: Pic) {
 }
 
 /** A pav pulled in two. The halves are separate pictures, so the scroll can pull them. */
-export function Torn(p: Pic) {
+function Torn(p: Pic) {
   return <span className="torn" data-torn><Shot n="torn1" {...p} data-half="-1" /><Shot n="torn2" {...p} data-half="1" /></span>;
 }
 

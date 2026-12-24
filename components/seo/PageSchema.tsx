@@ -1,6 +1,6 @@
 import { site } from "@/data/site";
 
-export type CrumbItem = {
+type CrumbItem = {
   label: string;
   href?: string;
 };

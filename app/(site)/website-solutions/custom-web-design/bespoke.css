@@ -152,22 +152,28 @@ html[data-tone='cw-teal'] .hdr:not(:has([data-open])) .btn:not(.btn--ghost) { --
    TWO TO FOUR WEEKS: the bars
    ========================================================================== */
 .cw-time { padding-block: var(--s-section); background: var(--brass); color: var(--c-ink); }
-.cw-weeks { margin-top: var(--s-block); }
+/* Each stage is a sheet as long as the weeks it takes. --t is the week it is now: the scroll runs it from 0 to 4
+   (BespokeDriver). Left alone it is 4, so every week has gone by and the whole plan is there. */
+.cw-weeks { --t: 4; margin-top: var(--s-block); }
 .cw-weeks__names { display: grid; grid-template-columns: repeat(4, 1fr); padding-bottom: 0.7rem; font-weight: 500; font-size: 1rem; line-height: 1.3; }
-.cw-weeks ol { background: linear-gradient(to right, rgb(14 15 43 / 0.3) 1.5px, transparent 1.5px) 0 0 / 25% 100%; }
-.cw-weeks li { padding-block: 0.35rem 1.5rem; }
-.cw-weeks__bar { display: block; height: 1.6rem; width: calc(var(--len) * 25%); margin-left: calc(var(--from) * 25%); border-radius: 0.5rem; background: var(--teal); }
-.cw-weeks li:last-child .cw-weeks__bar { background: var(--c-ink); }
-.cw-weeks li > div { margin-top: 0.8rem; padding: 0.1rem 1rem 0.2rem 0; background: var(--brass); }
+.cw-weeks li { --done: clamp(0, var(--t) - var(--from), var(--len)); padding-bottom: 1.6rem; }
+.cw-weeks__bar { display: block; height: 1.1rem; border-radius: 0.4rem; background: linear-gradient(var(--teal) 0 0) calc(var(--from) / (4 - var(--done)) * 100%) 0 / calc(var(--done) * 25%) 100% no-repeat rgb(14 15 43 / 0.1); }
+.cw-weeks li:last-child .cw-weeks__bar { background-image: linear-gradient(var(--c-ink) 0 0); }
+.cw-weeks li > div { margin-top: 0.85rem; }
 .cw-weeks h3 { font-size: var(--t-l); line-height: 1.05; }
 .cw-weeks li p { margin-top: 0.35rem; max-width: 40ch; line-height: 1.42; }
 @media (min-width: 900px) {
   .cw-weeks__names { font-size: 1.125rem; }
-  .cw-weeks ol { padding-bottom: 0.5rem; }
-  .cw-weeks li { padding-block: 0.5rem 1.25rem; }
-  .cw-weeks__bar { height: 3.25rem; border-radius: 0.7rem; }
-  .cw-weeks li > div { width: 25%; min-width: 19rem; margin-left: calc(var(--from) * 25% + 1.5px); padding-left: 0.15rem; }
-  .cw-weeks li:last-child > div { margin-left: auto; margin-right: 0; min-width: 0; }
+  .cw-weeks ol { container-type: inline-size; position: relative; display: grid; gap: 0.6rem; padding-block: 0.25rem 2.5rem; background: linear-gradient(to right, rgb(14 15 43 / 0.3) 1.5px, transparent 1.5px) 0 0 / 25% 100%; }
+  .cw-weeks li { padding: 0; }
+  .cw-weeks__bar { display: none; }
+  .cw-weeks li > div { width: calc(var(--len) * 25%); min-width: 16.5rem; margin: 0 0 0 calc(var(--from) * 25%); padding: 1.35rem 1.5rem 1.6rem; border-radius: 0.9rem; background: var(--teal); color: var(--c-white); }
+  .cw-weeks li:last-child > div { margin-left: auto; background: var(--c-ink); }
+  /* A line for today passes over the weeks, and each sheet is there as far as the line has come */
+  .cw-weeks li > div { clip-path: inset(0 max(0px, 100% - (var(--t) - var(--from)) * 25cqw) 0 0 round 0.9rem); }
+  .cw-weeks li:last-child > div { clip-path: inset(0 max(0px, (4 - var(--t)) * 25cqw) 0 0 round 0.9rem); }
+  .cw-weeks ol::after { content: ''; position: absolute; top: 0; bottom: 0; left: calc(var(--t) * 25%); width: 11px; margin-left: -5.5px; background: radial-gradient(circle at 50% 5.5px, var(--c-ink) 5px, transparent 5.5px), linear-gradient(var(--c-ink) 0 0) 50% 0 / 2px 100% no-repeat; opacity: calc(min(var(--t), 4 - var(--t)) * 16); }
+  .cw-weeks li p { margin-top: 0.5rem; }
 }
 
 /* ==========================================================================

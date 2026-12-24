@@ -55,10 +55,10 @@ export function Room() {
           return (
             <li key={x.n} className="tbl" data-seats={x.seats} data-is={s.is} data-table>
               <div className="tbl__pic" aria-hidden="true">
-                <Image src={`/images/foodbase/seats-${x.seats}.webp`} alt="" width={SIZE[x.seats][0]} height={SIZE[x.seats][1]} sizes={x.seats === 8 ? '(min-width: 900px) 34vw, 68vw' : '(min-width: 900px) 22vw, 45vw'} />
+                <Image src={`/images/foodbase/table-${x.seats}.webp`} alt="" width={SIZE[x.seats][0]} height={SIZE[x.seats][1]} sizes={x.seats === 8 ? '(min-width: 900px) 34vw, 68vw' : '(min-width: 900px) 22vw, 45vw'} />
                 {s.is === 'booked' ? <span className="tbl__card" key="card">Reserved<b>{s.at}</b></span> : null}
                 {s.is === 'kitchen' ? SPOTS[x.seats].map(([l, y], i) => (
-                  <span className="tbl__on tbl__on--sticks" key={`k${i}`} style={{ left: `${l}%`, top: `${y}%`, '--i': i } as React.CSSProperties}><Image src="/images/foodbase/chopsticks.webp" alt="" width={1100} height={380} sizes="64px" /></span>
+                  <span className="tbl__on tbl__on--sticks" key={`k${i}`} style={{ left: `${l}%`, top: `${y}%`, '--i': i } as React.CSSProperties}><Image src="/images/foodbase/chopsticks-rest.webp" alt="" width={1100} height={380} sizes="64px" /></span>
                 )) : null}
                 {s.is === 'served' ? SPOTS[x.seats].map(([l, y], i) => (
                   <span className="tbl__on" key={`d${i}`} style={{ left: `${l}%`, top: `${y}%`, '--i': i } as React.CSSProperties}><Image src={dishes[(i * 3 + x.n) % 4].src} alt="" width={1100} height={1100} sizes="68px" /></span>

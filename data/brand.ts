@@ -20,12 +20,12 @@ export const brandPage = {
     again: 'Put it back',
     done: 'Fifteen good seconds, captioned and ready for your yes.',
     clips: [
-      { s: 8, what: 'Fridge humming', src: 'clip-fridge', w: 780, h: 1120 },
-      { s: 5, what: 'Tray comes out', keep: 'Out at 6\u00a0am.', src: 'pav-tray' },
-      { s: 7, what: '“Is it recording?”', src: 'clip-fan', w: 1120, h: 1000 }, // the phone is pointing at the ceiling
-      { s: 4, what: 'Butter goes\u00a0on', keep: 'Still hot.', src: 'pav-butter' },
-      { s: 10, what: 'Scooter outside', src: 'clip-scooter', w: 1120, h: 840 },
-      { s: 6, what: 'First bite', keep: 'Listen to that crust.', src: 'pav-left' },
+      { s: 8, what: 'Fridge humming', src: 'reel-fridge', w: 780, h: 1120 },
+      { s: 5, what: 'Tray comes out', keep: 'Out at 6\u00a0am.', src: 'buns-tray' },
+      { s: 7, what: '“Is it recording?”', src: 'reel-fan', w: 1120, h: 1000 }, // the phone is pointing at the ceiling
+      { s: 4, what: 'Butter goes\u00a0on', keep: 'Still hot.', src: 'bun-butter' },
+      { s: 10, what: 'Scooter outside', src: 'reel-scooter', w: 1120, h: 840 },
+      { s: 6, what: 'First bite', keep: 'Listen to that crust.', src: 'bun-left' },
       { s: 5, what: 'Thumb over the lens', src: 'clip-thumb', w: 700, h: 700 },
     ] as { s: number; what: string; keep?: string; src: string; w?: number; h?: number }[],
   },

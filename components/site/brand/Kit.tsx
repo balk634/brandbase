@@ -1,11 +1,10 @@
 'use client';
-// Six things one small bakery already has, in six different styles. One press and they are one brand.
-// Both versions are in the page; the first is wiped off the second, piece by piece (all of it CSS).
+// Six things one small bakery already has, in six different styles. Scroll, and each joins the brand as you reach it.
+// Both versions are in the page; the first is wiped off the second (all of it CSS).
 import Image from 'next/image';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { brandPage } from '@/data/brand';
 import { BakeryPost } from '../growth/Posts';
-import { useDemo } from '../useDemo';
 
 const { kit } = brandPage;
 const Mark = () => <span className="bk__mark">Subah<br />Bakery</span>;
@@ -15,7 +14,7 @@ const PIECES: { id: keyof typeof kit.names; was: React.ReactNode; now: React.Rea
   {
     id: 'sign',
     was: <><b>SUBAH BAKERY</b><i>Cakes ★ Bread ★ Biscuits ★ Cold Drinks</i></>,
-    now: <><Mark /><Pav n="pav-tray" w={1200} sizes="(min-width: 900px) 33vw, 54vw" first /></>,
+    now: <><Mark /><Pav n="buns-tray" w={1200} sizes="(min-width: 900px) 33vw, 54vw" first /></>,
   },
   {
     id: 'card',
@@ -45,22 +44,45 @@ const PIECES: { id: keyof typeof kit.names; was: React.ReactNode; now: React.Rea
 ];
 
 export function Kit() {
-  const root = useRef<HTMLDivElement>(null);
-  const [on, setOn] = useState(false);
-  const mine = useDemo(root, () => setOn(true), { delay: 1500, share: 0.3 });
-  const pick = (v: boolean) => { mine(); setOn(v); };
+  const set = useRef<HTMLUListElement>(null);
+  const touched = useRef(false); // once a button is pressed, nothing changes by itself
+  const [on, setOn] = useState(() => PIECES.map(() => false));
+  const after = on.some(Boolean);
+  const pick = (v: boolean) => { touched.current = true; setOn(PIECES.map(() => v)); };
+
+  // Every piece is seen as it was, then changes. None of it happens off the screen.
+  useEffect(() => {
+    const list = set.current;
+    if (!list || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const pieces = [...list.children];
+    const timers: number[] = [];
+    const began = performance.now();
+    const seen = new IntersectionObserver((entries) => entries.forEach((e) => {
+      const i = pieces.indexOf(e.target);
+      clearTimeout(timers[i]);
+      if (!e.isIntersecting || touched.current) return;
+      const wait = Math.max(350, 1500 - (performance.now() - began)); // the first ones, once the headline has been read
+      timers[i] = window.setTimeout(() => {
+        seen.unobserve(e.target);
+        if (!touched.current) setOn((was) => was.map((x, k) => x || k === i));
+      }, wait);
+    }), { threshold: 0.6 });
+    pieces.forEach((p) => seen.observe(p));
+    return () => { timers.forEach((t) => clearTimeout(t)); seen.disconnect(); };
+  }, []);
+
   return (
-    <div className="bk wrap" ref={root} data-on={on || undefined}>
+    <div className="bk wrap">
       <div className="bk__bar">
         <div className="picks" role="group" aria-label={kit.label}>
-          <button type="button" className="pick" aria-pressed={!on} onClick={() => pick(false)}>{kit.before}</button>
-          <button type="button" className="pick" aria-pressed={on} onClick={() => pick(true)}>{kit.after}</button>
+          <button type="button" className="pick" aria-pressed={!after} onClick={() => pick(false)}>{kit.before}</button>
+          <button type="button" className="pick" aria-pressed={after} onClick={() => pick(true)}>{kit.after}</button>
         </div>
         <p>{kit.note}</p>
       </div>
-      <ul className="bk__set">
+      <ul className="bk__set" ref={set}>
         {PIECES.map((p, i) => (
-          <li key={p.id} className={`bk__one bk__one--${p.id}`} style={{ '--i': i } as React.CSSProperties}>
+          <li key={p.id} className={`bk__one bk__one--${p.id}`} data-on={on[i] || undefined} style={{ '--i': i } as React.CSSProperties}>
             <div className="bk__thing" aria-hidden="true"><div className="bk__was">{p.was}</div><div className="bk__now">{p.now}</div></div>
             <p>{kit.names[p.id]}</p>
           </li>

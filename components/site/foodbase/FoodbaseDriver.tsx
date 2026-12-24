@@ -1,7 +1,8 @@
 'use client';
 // Motion for /foodbase. Each move is something a restaurant does:
 //   Hero: plates are set down on the table, then cleared to the sides as you scroll.
-//   Room: tables are laid one after another.  Order: the bill slides out sideways, like paper from a printer.
+//   Room: tables are laid one after another.  Order: the bill slides out sideways, like paper from a printer,
+//   and one plate goes from the waiter's phone to the kitchen's line to the bill's.
 //   Gyoza: sold one by one with the scroll.  Bag: handed over.  Owner: messages drop in.
 // Everything is visible without it: no JS and reduced motion show the finished page.
 import { gsap } from 'gsap';
@@ -54,6 +55,32 @@ export function FoodbaseDriver() {
         once(tab.parentElement, 'top 92%', () => { gsap.to(tab, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.3, delay: 0.2, ease: 'steps(20)', clearProps: 'clipPath' }); });
       }
 
+      const plate = $('[data-trip]');
+      const order = plate?.closest<HTMLElement>('[data-order]');
+      if (plate && order) {
+        const id = plate.dataset.trip;
+        const from = () => $(`[data-dish="${id}"] img`, order), lines = () => $$(`[data-line="${id}"]`, order);
+        const mid = (el: Element, share: number, o: DOMRect) => { const r = el.getBoundingClientRect(); return { x: r.left - o.left + r.width * share, y: r.top - o.top + r.height / 2 }; };
+        const swing = gsap.parseEase('sine.inOut');
+        const run = { p: 0 };
+        const draw = () => {
+          const start = from(), [ticket, bill] = lines(), p = run.p;
+          const flying = p > 0.004 && p < 0.996 && !!start && !!ticket && !!bill;
+          plate.style.visibility = flying ? 'visible' : 'hidden';
+          ticket?.style.setProperty('--lit', flying ? Math.max(0, 1 - Math.abs(p - 0.47) * 9).toFixed(2) : '0');
+          bill?.style.setProperty('--lit', p > 0.9 ? Math.max(0, 1 - Math.abs(p - 0.97) * 14).toFixed(2) : '0');
+          if (!flying) return;
+          const o = order.getBoundingClientRect();
+          const a = mid(start, 0.5, o), b = mid(ticket, 0.6, o), c = mid(bill, 0.68, o); // between the name and the price
+          // Two hops: phone to kitchen, kitchen to bill. Big in the air, small when it lands.
+          const [m, n, t] = p < 0.47 ? [a, b, p / 0.47] : [b, c, (p - 0.47) / 0.53];
+          const w = start.getBoundingClientRect().width / 150, last = p < 0.47 ? 0.42 : 0.24, first = p < 0.47 ? w : 0.42;
+          const lift = Math.sin(Math.PI * t);
+          gsap.set(plate, { x: gsap.utils.interpolate(m.x, n.x, swing(t)), y: gsap.utils.interpolate(m.y, n.y, t) - lift * 26, scale: gsap.utils.interpolate(first, last, t) + lift * 0.62, rotation: p * 200 });
+        };
+        gsap.to(run, { p: 1, ease: 'none', onUpdate: draw, scrollTrigger: { trigger: from(), start: 'center 58%', endTrigger: lines()[1], end: 'center 52%', scrub: 0.4 } });
+      }
+
       // ---------- Forty gyoza ----------
       const tray = $('[data-gyoza]');
       if (tray) {
@@ -79,7 +106,7 @@ export function FoodbaseDriver() {
       // ---------- The bag ----------
       const bag = $('[data-bag] img');
       if (bag) {
-        gsap.fromTo(bag, { yPercent: 24, rotation: -12 }, { yPercent: -4, rotation: 5, ease: 'none', scrollTrigger: { trigger: '[data-bag]', start: 'top bottom', end: 'bottom 30%', scrub: 0.6 } });
+        gsap.fromTo(bag, { yPercent: 9, rotation: -8 }, { yPercent: -5, rotation: 4, ease: 'none', scrollTrigger: { trigger: '[data-bag]', start: 'top bottom', end: 'bottom 30%', scrub: 0.6 } });
       }
 
       // ---------- Messages ----------

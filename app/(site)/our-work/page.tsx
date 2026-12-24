@@ -122,7 +122,7 @@ export default function WorkPage() {
         crumbs={workPage.hero.crumb}
         imageUrl="/images/og/our-work.png"
         imageCaption="BrandBase portfolio: nine live client websites and business systems"
-        dateModified="2026-12-23"
+        dateModified="2026-12-24"
         speakableSelectors={['.h-hero', '.lead']}
         extra={[portfolioListNode, customSystemNode]}
       />

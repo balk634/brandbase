@@ -1,7 +1,6 @@
 'use client';
 // Two sections that share one visit: what the doctor marks in the record is what the bill charges for.
 // The record changes with the kind of clinic. It opens on General, because most visits are.
-import Image from 'next/image';
 import { useEffect, useId, useState } from 'react';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { medbase, type Kind } from '@/data/medbase';
@@ -9,6 +8,7 @@ import type { Treatment } from './Teeth';
 import { rupees } from './Queue';
 import { Dental, General, Plan, treatment, type Marks } from './Records';
 import { Status } from './Status';
+import { Strip } from './Strip';
 import { shareVisit } from './visitStore';
 
 const { consult, desk } = medbase;
@@ -163,10 +163,7 @@ export function Visit() {
             </div>
 
             <div className="stock">
-              <div className="stock__pic" data-strip>
-                <Image src="/images/medbase/strip.webp" alt={desk.stock.alt} width={1200} height={1000} sizes="(min-width: 1024px) 53vw, 100vw" />
-                <p className="stock__tag"><b>{desk.stock.item}</b><span>{desk.stock.left}</span><span>{desk.stock.batch}</span></p>
-              </div>
+              <Strip />
               <h3 className="stock__title" data-split="lines">{desk.stock.title}</h3>
               <p className="stock__text" data-reveal="up">{desk.stock.text}</p>
             </div>

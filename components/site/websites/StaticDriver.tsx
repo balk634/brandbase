@@ -1,6 +1,6 @@
 'use client';
 // Motion for the premium static websites page.
-//   Sign: leans with the scroll (it drops and swings in CSS, static.css).  Visit: a thread runs through the five screens, in order.
+//   Sign: leans with the scroll (it drops, swings and turns to Open in CSS, static.css).  Visit: a thread runs through the five screens, in order.
 //   Year: the months fill one after another.  Calendar: the days are taken up in turn.  Café: its phone scrolls with you.
 // Everything is there without it: no JS and reduced motion show the finished page.
 import { gsap } from 'gsap';

@@ -1,5 +1,5 @@
 'use client';
-// Motion for /custom-systems. The sheet is still; the finished tools move.
+// Motion for /custom-systems. The mess falls out of the sheet as you leave it; the finished tools move.
 //   Tools: stock bars fill, the van drives its route.  Steps: a pen circles the place where the work breaks.
 // Everything is visible without it: no JS and reduced motion show the finished page.
 import { gsap } from 'gsap';
@@ -30,6 +30,18 @@ export function CustomDriver() {
       const once = (trigger: Element | null, start: string, onEnter: () => void) => {
         if (trigger) ScrollTrigger.create({ trigger, start, once: true, onEnter });
       };
+
+      const hero = $('.cs-hero');
+      const drops = $$('[data-drop]', hero ?? document);
+      if (hero && drops.length) {
+        const deep = (el: HTMLElement) => hero.getBoundingClientRect().bottom - el.getBoundingClientRect().top + 60; // past the foot of the sheet
+        const fall = gsap.timeline({ paused: true });
+        drops.forEach((el, i) => {
+          const odd = (i * 37) % 17; // looks random, falls the same way every time
+          fall.to(el, { y: () => deep(el), rotation: (odd - 8) * 7, color: '#0e0f2b', duration: 0.95, ease: 'power2.in' }, odd * 0.035);
+        });
+        ScrollTrigger.create({ trigger: hero, start: 'top top-=110', onEnter: () => fall.timeScale(1).play(), onLeaveBack: () => fall.timeScale(1.6).reverse() });
+      }
 
       $$('.tl').forEach((el) => {
         gsap.set(el, { y: 90, rotation: 2.5 });

@@ -121,7 +121,7 @@ export default function CustomWebDesignPage() {
         crumbs={customWeb.hero.crumb}
         imageUrl="/images/og/custom-web-design.png"
         imageCaption="BrandBase custom web design: websites with bookings, CMS and client portals"
-        dateModified="2026-12-23"
+        dateModified="2026-12-24"
         speakableSelectors={['.h-hero', '.cw-hero__intro', '.faq__a']}
         extra={systemSchema(customWeb)}
       />

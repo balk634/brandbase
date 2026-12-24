@@ -20,10 +20,10 @@ export const foodbase = {
       'Foodbase puts it on the kitchen screen and on the bill. Table bookings and your own delivery orders come to the same place, with no commission.',
   },
   dishes: [
-    { id: 'noodles', name: 'Dan dan noodles', price: 380, veg: false, src: '/images/foodbase/dan-dan-noodles.webp', alt: 'Dan dan noodles with minced topping, spring onion and half an egg' },
-    { id: 'gyoza', name: 'Shiitake gyoza', price: 320, veg: true, src: '/images/foodbase/gyoza.webp', alt: 'Five shiitake gyoza in a bamboo steamer' },
-    { id: 'chicken', name: 'Sesame chicken', price: 420, veg: false, src: '/images/foodbase/sesame-chicken.webp', alt: 'Crispy sesame chicken on a white plate' },
-    { id: 'edamame', name: 'Salted edamame', price: 260, veg: true, src: '/images/foodbase/edamame.webp', alt: 'A bowl of salted edamame' },
+    { id: 'noodles', name: 'Dan dan noodles', price: 380, veg: false, src: '/images/foodbase/noodle-bowl.webp', alt: 'Dan dan noodles with minced topping, spring onion and half an egg' },
+    { id: 'gyoza', name: 'Shiitake gyoza', price: 320, veg: true, src: '/images/foodbase/gyoza-basket.webp', alt: 'Five shiitake gyoza in a bamboo steamer' },
+    { id: 'chicken', name: 'Sesame chicken', price: 420, veg: false, src: '/images/foodbase/chicken-plate.webp', alt: 'Crispy sesame chicken on a white plate' },
+    { id: 'edamame', name: 'Salted edamame', price: 260, veg: true, src: '/images/foodbase/edamame-bowl.webp', alt: 'A bowl of salted edamame' },
   ] satisfies Dish[],
   room: {
     title: '“Is there a table for four at 8?”',
@@ -117,10 +117,10 @@ export const foodbase = {
   kinds: {
     label: 'Who uses it',
     lines: [
-      { lead: 'Cafés', src: '/images/foodbase/coffee.webp', rest: 'take pickup orders and walk-in bills.' },
-      { lead: 'Fine dining', src: '/images/foodbase/sesame-chicken.webp', rest: 'takes bookings and runs the floor.' },
-      { lead: 'Cloud kitchens', src: '/images/foodbase/delivery-bag.webp', rest: 'deliver as far as they choose.' },
-      { lead: 'Groups', src: '/images/foodbase/seats-6.webp', rest: 'see every outlet in one place.' },
+      { lead: 'Cafés', src: '/images/foodbase/coffee-cup.webp', rest: 'take pickup orders and walk-in bills.' },
+      { lead: 'Fine dining', src: '/images/foodbase/chicken-plate.webp', rest: 'takes bookings and runs the floor.' },
+      { lead: 'Cloud kitchens', src: '/images/foodbase/paper-bag.webp', rest: 'deliver as far as they choose.' },
+      { lead: 'Groups', src: '/images/foodbase/table-6.webp', rest: 'see every outlet in one place.' },
     ],
   },
   screens: {

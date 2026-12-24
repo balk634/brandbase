@@ -170,19 +170,23 @@
 .pr__all { display: grid; }
 .pr__all > li { position: relative; overflow: clip; display: flex; flex-direction: column; background: var(--s-bg); color: var(--s-fg); padding: clamp(2rem, 4vw, 4rem) var(--gutter) clamp(1.5rem, 3vw, 2.75rem); }
 .pr__all h3 { font-family: var(--f-text); font-weight: 500; font-size: var(--t-m); }
-/* The object sits in the free corner beside the price, half off the panel */
-.pr__pic { position: absolute; right: -2.25rem; top: 3.1rem; width: 8.25rem; pointer-events: none; }
+.pr__price { margin-block: 0.7rem 1.1rem; font-size: clamp(1.75rem, 9.4vw, 5.25rem); font-variant-numeric: lining-nums; line-height: 1; white-space: nowrap; }
+.pr__note { max-width: 60ch; min-height: 3em; line-height: 1.45; }
+/* What it includes, and the object it is known by standing whole beside the list */
+.pr__body { display: grid; grid-template-columns: minmax(0, 1fr) clamp(7.25rem, 34%, 12rem); align-items: center; gap: 1.25rem; margin-block: 1.6rem 1.5rem; }
+.pr__body ul { align-self: start; border-top: 1px solid color-mix(in srgb, currentColor 30%, transparent); }
+.pr__body li { padding-block: 0.65rem; border-bottom: 1px solid color-mix(in srgb, currentColor 30%, transparent); line-height: 1.35; }
+.pr__pic { pointer-events: none; transition: translate 0.7s var(--e-out), rotate 0.7s var(--e-out); }
 .pr__pic img { width: 100%; }
-@media (min-width: 900px) { .pr__pic { right: clamp(-3.5rem, -2vw, -1rem); top: clamp(0.5rem, 1vw, 1.5rem); width: clamp(12rem, 18vw, 21rem); } }
-/* The websites panel has a longer line and a shorter list, so its sign hangs at the foot */
-[data-subject='websites'] > .pr__pic { top: auto; bottom: 1rem; right: -0.5rem; width: 9.5rem; }
-@media (min-width: 900px) { [data-subject='websites'] > .pr__pic { right: clamp(1rem, 3vw, 3.5rem); bottom: 1.5rem; width: clamp(11rem, 16vw, 19rem); } }
-.pr__price { margin-block: 0.7rem 1.1rem; font-variant-numeric: lining-nums; text-wrap: balance; }
-.pr__note { max-width: 44ch; line-height: 1.45; }
-.pr__all ul { margin-block: 1.6rem 1.25rem; border-top: 1px solid color-mix(in srgb, currentColor 30%, transparent); }
-.pr__all ul li { padding-block: 0.65rem; border-bottom: 1px solid color-mix(in srgb, currentColor 30%, transparent); line-height: 1.35; }
 .pr__all .go { margin-top: auto; align-self: start; font-size: 1.125rem; }
-@media (min-width: 900px) { .pr__all { grid-template-columns: 1fr 1fr; } .pr__all > li:nth-child(odd) { padding-left: var(--edge); } .pr__all > li:nth-child(even) { padding-right: var(--edge); } }
+@media (hover: hover) { .pr__all > li:hover .pr__pic { translate: 0 -0.6rem; rotate: -4deg; } }
+@media (min-width: 900px) {
+  .pr__all { grid-template-columns: 1fr 1fr; }
+  .pr__all > li:nth-child(odd) { padding-left: var(--edge); }
+  .pr__all > li:nth-child(even) { padding-right: var(--edge); }
+  .pr__price { font-size: clamp(2.75rem, 4.55vw, 5.75rem); }
+  .pr__body { grid-template-columns: minmax(0, 1fr) minmax(0, 46%); gap: clamp(1.25rem, 2.5vw, 3rem); }
+}
 .pr__always { padding-block: var(--s-section); row-gap: var(--s-gap); }
 .pr__always > * { grid-column: 1 / -1; }
 .pr__always li { padding-block: 1.05rem; border-bottom: 1px solid var(--c-line); font-size: var(--t-m); line-height: 1.38; }

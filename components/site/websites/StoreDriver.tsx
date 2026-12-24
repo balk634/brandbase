@@ -1,12 +1,13 @@
 'use client';
 // Motion for the eCommerce page.
 //   (The box lands and the bars line up in CSS, store.css.)  Checkout: each obstacle is struck out as you reach it.
-//   Shelf: the bars slide in.  Month: the soap arrives whole and is worn down day by day.  Weeks: the squares fill.
+//   Packing: the box fills, closes and gets its label as you scroll (packing.ts).  Shelf: the bars slide in.  Month: the soap arrives whole and is worn down day by day.  Weeks: the squares fill.
 // Everything is there without it: no JS and reduced motion show the finished page.
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { usePage } from '@/engine/next';
 import { ease } from '@/engine';
+import { packing } from './packing';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -16,6 +17,10 @@ const $$ = <T extends Element = HTMLElement>(s: string, root: ParentNode = docum
 export function StoreDriver() {
   usePage(() => {
     const mm = gsap.matchMedia();
+    mm.add('(prefers-reduced-motion: no-preference) and (min-height: 560px)', () => {
+      const box = $('[data-packing]');
+      return box ? packing(box) : undefined;
+    });
     mm.add('(prefers-reduced-motion: no-preference)', () => {
       const once = (trigger: Element | null, start: string, onEnter: () => void) => {
         if (trigger) ScrollTrigger.create({ trigger, start, once: true, onEnter });

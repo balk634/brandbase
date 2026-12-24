@@ -10,7 +10,7 @@ const HEADER_OFFSET = 72;
 let started = false;
 const listeners = new Set<(s: ScrollState) => void>();
 
-export type ScrollState = { y: number; velocity: number };
+type ScrollState = { y: number; velocity: number };
 const state: ScrollState = { y: 0, velocity: 0 };
 
 export function initScroll() {
@@ -47,7 +47,8 @@ export function scrollToTarget(target: string | HTMLElement | number) {
   if (typeof target === 'number') { scrollTo({ top: target, behavior: behavior() }); return; }
   const el = typeof target === 'string' ? document.querySelector<HTMLElement>(target) : target;
   if (!el) return;
-  const top = el.getBoundingClientRect().top + scrollY - HEADER_OFFSET;
+  // A band has room of its own above its words, so it fills the screen from the very top. Anything else clears the header.
+  const top = el.getBoundingClientRect().top + scrollY - (el.hasAttribute('data-tone') ? 0 : HEADER_OFFSET);
   scrollTo({ top, behavior: behavior() });
 }
 /** Scroll the page to an absolute y, with no header offset (focus-driven moves inside pinned sections). */

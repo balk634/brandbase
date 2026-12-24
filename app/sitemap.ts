@@ -23,8 +23,8 @@ type SitemapEntryConfig = {
 };
 
 // Grounded in actual content modification dates across routes.
-const REVAMP_LAST_MOD = "2026-12-23";
-const CUSTOM_LAST_MOD = "2026-12-24";
+const SITE_LAST_MOD = "2026-12-24";
+const LEGAL_LAST_MOD = "2026-12-23";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = site.url.replace(/\/+$/, "");
@@ -38,7 +38,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       path: "/",
       priority: 1,
       changeFrequency: "weekly",
-      lastModified: REVAMP_LAST_MOD,
+      lastModified: SITE_LAST_MOD,
       images: [
         "/images/og/home.png",
         clinic.modules.screen.src,
@@ -50,7 +50,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       path: clinic.path,
       priority: 0.9,
       changeFrequency: "weekly",
-      lastModified: REVAMP_LAST_MOD,
+      lastModified: SITE_LAST_MOD,
       images: [
         "/images/og/medbase.png",
         ...(clinic.demo?.screens.map((s) => s.src) ?? [clinic.modules.screen.src]),
@@ -60,7 +60,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       path: restaurant.path,
       priority: 0.9,
       changeFrequency: "weekly",
-      lastModified: REVAMP_LAST_MOD,
+      lastModified: SITE_LAST_MOD,
       images: [
         "/images/og/foodbase.png",
         ...(restaurant.demo?.screens.map((s) => s.src) ?? [
@@ -72,7 +72,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       path: customSystems.path,
       priority: 0.9,
       changeFrequency: "weekly",
-      lastModified: CUSTOM_LAST_MOD,
+      lastModified: SITE_LAST_MOD,
       images: [
         "/images/og/custom-systems.png",
         ...(customSystems.demo?.screens.map((s) => s.src) ?? [
@@ -84,28 +84,28 @@ export default function sitemap(): MetadataRoute.Sitemap {
       path: staticSites.path,
       priority: 0.9,
       changeFrequency: "weekly",
-      lastModified: REVAMP_LAST_MOD,
+      lastModified: SITE_LAST_MOD,
       images: ["/images/og/static-websites.png", staticSites.modules.screen.src],
     },
     {
       path: customWeb.path,
       priority: 0.9,
       changeFrequency: "weekly",
-      lastModified: REVAMP_LAST_MOD,
+      lastModified: SITE_LAST_MOD,
       images: ["/images/og/custom-web-design.png", customWeb.modules.screen.src],
     },
     {
       path: ecommerce.path,
       priority: 0.9,
       changeFrequency: "weekly",
-      lastModified: REVAMP_LAST_MOD,
+      lastModified: SITE_LAST_MOD,
       images: ["/images/og/ecommerce.png", ecommerce.modules.screen.src],
     },
     {
       path: growth.path,
       priority: 0.9,
       changeFrequency: "weekly",
-      lastModified: REVAMP_LAST_MOD,
+      lastModified: SITE_LAST_MOD,
       images: [
         "/images/og/growth.png",
         "/images/growth/dental.png",
@@ -116,14 +116,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
       path: brand.path,
       priority: 0.9,
       changeFrequency: "weekly",
-      lastModified: REVAMP_LAST_MOD,
+      lastModified: SITE_LAST_MOD,
       images: ["/images/og/brand-management.png", brand.modules.screen.src],
     },
     {
       path: "/our-work",
       priority: 0.9,
       changeFrequency: "weekly",
-      lastModified: REVAMP_LAST_MOD,
+      lastModified: SITE_LAST_MOD,
       images: [
         "/images/og/our-work.png",
         ...work.map((w) => w.image),
@@ -136,33 +136,33 @@ export default function sitemap(): MetadataRoute.Sitemap {
       path: "/about",
       priority: 0.8,
       changeFrequency: "monthly",
-      lastModified: REVAMP_LAST_MOD,
+      lastModified: SITE_LAST_MOD,
       images: ["/images/og/about.png"],
     },
     {
       path: "/contact",
       priority: 0.8,
       changeFrequency: "monthly",
-      lastModified: REVAMP_LAST_MOD,
+      lastModified: SITE_LAST_MOD,
       images: ["/images/og/contact.png"],
     },
     {
       path: "/legal-notice",
       priority: 0.4,
       changeFrequency: "yearly",
-      lastModified: REVAMP_LAST_MOD,
+      lastModified: LEGAL_LAST_MOD,
     },
     {
       path: "/privacy-policy",
       priority: 0.4,
       changeFrequency: "yearly",
-      lastModified: REVAMP_LAST_MOD,
+      lastModified: LEGAL_LAST_MOD,
     },
     {
       path: "/terms",
       priority: 0.4,
       changeFrequency: "yearly",
-      lastModified: REVAMP_LAST_MOD,
+      lastModified: LEGAL_LAST_MOD,
     },
   ];
 

@@ -39,7 +39,7 @@ export function Reel() {
         <ol>
           {reel.clips.map((c) => (
             <li key={c.what} data-keep={c.keep ? '' : undefined} data-clip={c.src} data-flip-id={c.what} style={{ '--s': c.s } as React.CSSProperties}>
-              <Image src={`/images/growth/${c.src}.webp`} alt="" width={c.w ?? 1000} height={c.h ?? 1000} sizes={`(min-width: 768px) 28vw, ${c.keep ? 26 : 50}vw`} />
+              <Image src={`/images/growth/${c.src}.webp`} alt="" width={c.w ?? 1000} height={c.h ?? 1000} sizes={`(min-width: 900px) 28vw, ${c.keep ? 26 : 50}vw`} />
               <span className="rl__what">{c.what}</span>
               {c.keep ? <span className="rl__cap">{c.keep}</span> : null}
             </li>

@@ -42,9 +42,17 @@ export function Engine({ setup }: { setup?: () => void }) {
       mode.current = 'push';
       const href = url.pathname + url.search + url.hash;
       router.prefetch(href);
-      await leave();
+      await leave(a as HTMLAnchorElement);
       cleanup();
       router.push(href, { scroll: false });
+    };
+    // Pointing at a link is enough to start fetching its page, so it is ready by the time the colour has opened.
+    let aim: ReturnType<typeof setTimeout> | undefined;
+    const onAim = (e: PointerEvent) => {
+      clearTimeout(aim);
+      const a = (e.target as Element).closest?.('a');
+      if (!a || a.origin !== location.origin || a.pathname === location.pathname || (a.target && a.target !== '_self') || a.hasAttribute('download')) return;
+      aim = setTimeout(() => router.prefetch(a.pathname + a.search), e.type === 'pointerdown' ? 0 : 70);
     };
     const onPop = () => { mode.current = 'pop'; cleanup(); };
     const onShow = (e: PageTransitionEvent) => {
@@ -54,10 +62,15 @@ export function Engine({ setup }: { setup?: () => void }) {
       startScroll();
     };
     document.addEventListener('click', onClick, true);
+    document.addEventListener('pointerover', onAim, { passive: true });
+    document.addEventListener('pointerdown', onAim, { passive: true });
     addEventListener('popstate', onPop);
     addEventListener('pageshow', onShow);
     return () => {
+      clearTimeout(aim);
       document.removeEventListener('click', onClick, true);
+      document.removeEventListener('pointerover', onAim);
+      document.removeEventListener('pointerdown', onAim);
       removeEventListener('popstate', onPop);
       removeEventListener('pageshow', onShow);
     };

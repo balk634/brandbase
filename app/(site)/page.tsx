@@ -96,7 +96,7 @@ export default function Home() {
         description={site.description}
         imageUrl="/images/og/home.png"
         imageCaption="BrandBase: software for clinics, restaurants and growing businesses, built in Mumbai"
-        dateModified="2026-12-23"
+        dateModified="2026-12-24"
         speakableSelectors={['.h-say__line', '.h-say__foot p', '.faq__a']}
         extra={[systemsListNode, portfolioListNode, faqNode]}
       />

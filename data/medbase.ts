@@ -149,9 +149,10 @@ export const medbase = {
     stock: {
       title: 'Your medicine stock counts itself.',
       text: 'Billed medicine comes off the shelf count on its own, starting with the batch that expires first. You see what’s running low while there’s still time to order.',
-      alt: 'A strip of ten red and cream capsules with two already popped out',
+      alt: 'A strip of ten red and cream capsules',
       item: 'Amoxicillin 500 mg',
       left: '12 strips left',
+      then: '11 strips left',
       batch: 'Batch B12 expires next month',
     },
   },
@@ -204,10 +205,10 @@ export const medbase = {
   kinds: {
     title: 'Set up for your kind of clinic.',
     items: [
-      { name: 'General', line: 'Vitals, follow-ups and recalls, for one doctor or many.', src: '/images/medbase/stethoscope.webp', alt: 'A stethoscope with a dark green tube' },
-      { name: 'Skin', line: 'Treatment plans in phases, with signed consent.', src: '/images/medbase/jar.webp', alt: 'An open jar of cream beside its lid' },
-      { name: 'Hair', line: 'Plans session by session, and a message when the next one is due.', src: '/images/medbase/comb.webp', alt: 'A tortoiseshell comb' },
-      { name: 'Dental', line: 'The 32-tooth chart, and lab work you can track.', src: '/images/medbase/mirror.webp', alt: 'A dentist’s mouth mirror' },
+      { name: 'General', line: 'Vitals, follow-ups and recalls, for one doctor or many.', src: '/images/medbase/stethoscope-teal.webp', alt: 'A stethoscope with a dark green tube' },
+      { name: 'Skin', line: 'Treatment plans in phases, with signed consent.', src: '/images/medbase/cream-jar.webp', alt: 'An open jar of cream beside its lid' },
+      { name: 'Hair', line: 'Plans session by session, and a message when the next one is due.', src: '/images/medbase/comb-tortoise.webp', alt: 'A tortoiseshell comb' },
+      { name: 'Dental', line: 'The 32-tooth chart, and lab work you can track.', src: '/images/medbase/mouth-mirror.webp', alt: 'A dentist’s mouth mirror' },
     ],
   },
   rest: {

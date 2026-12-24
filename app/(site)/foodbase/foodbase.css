@@ -39,7 +39,7 @@ html:is([data-tone='fb-red'], [data-tone='fb-night'], [data-tone='fb-green']) .h
 /* ==========================================================================
    HERO: a laid table
    ========================================================================== */
-.fb-hero { position: relative; display: grid; min-height: min(100svh, 72rem); background: var(--red); overflow: clip; }
+.fb-hero { position: relative; display: grid; --hh: min(100svh, 72rem); min-height: var(--hh); background: var(--red); overflow: clip; }
 .fb-hero__table { position: absolute; inset: 0; }
 .fb-hero__copy { position: relative; display: grid; justify-items: center; align-content: center; padding-block: calc(var(--hdr-h) + 1rem) 3rem; text-align: center; pointer-events: none; }
 .fb-hero__copy a { pointer-events: auto; }
@@ -60,10 +60,12 @@ html:is([data-tone='fb-red'], [data-tone='fb-night'], [data-tone='fb-green']) .h
 .motion .plate--sticks img { --p: translate(16%, 96%) rotate(14deg); animation-delay: 0.24s; }
 @keyframes fb-plate { from { transform: var(--p) scale(1.14); } }
 .plate--noodles { width: 36vw; left: -12vw; top: 15%; }
-.plate--gyoza { width: 28vw; right: -5vw; top: calc(var(--hdr-h) + 0.25rem); }
-.plate--chicken { width: 35vw; right: -8vw; bottom: -8vw; }
+.plate--gyoza { width: min(28vw, 0.47 * var(--hh)); right: -5vw; top: calc(var(--hdr-h) + 0.25rem); }
+.plate--chicken { width: min(35vw, 0.62 * var(--hh)); right: -8vw; bottom: max(-8vw, -0.17 * var(--hh)); }
 .plate--edamame { width: 23vw; left: 13vw; bottom: -10vw; }
 .plate--sticks { width: 24vw; left: 41vw; bottom: 0.5vw; rotate: -5deg; }
+/* On a wide, low window there is no room under the buttons */
+@media (min-aspect-ratio: 17/10) { .plate--sticks { display: none; } }
 @media (max-width: 899px) {
   .fb-hero { min-height: 0; }
   .fb-hero__copy { align-content: start; padding-block: calc(var(--hdr-h) + 1.5rem) 108vw; }
@@ -147,7 +149,10 @@ html:is([data-tone='fb-red'], [data-tone='fb-night'], [data-tone='fb-green']) .h
 .waiter__body { padding: 1rem 0.6rem 0.4rem 0.6rem; border-radius: 1.5rem; background: var(--rice); color: var(--c-ink); }
 .waiter__table { padding: 0 0.6rem 0.6rem; font-family: var(--f-display); font-size: clamp(1.75rem, 1.4rem + 1vw, 2.375rem); line-height: 1.1; }
 .mdish { display: grid; grid-template-columns: 4.25rem 1fr auto; align-items: center; gap: 0.75rem; min-height: 5rem; padding: 0.35rem 0.5rem 0.35rem 0.2rem; border-top: 1px solid rgb(107 79 65 / 0.25); }
-.mdish > img, .order__fly, .tbl__on:not(.tbl__on--sticks) img { clip-path: circle(45.5% at 50% 46.5%); }
+.order__trip { position: absolute; left: 0; top: 0; z-index: 4; width: 9.375rem; margin: -4.6875rem 0 0 -4.6875rem; visibility: hidden; pointer-events: none; filter: drop-shadow(0 22px 20px rgb(0 0 0 / 0.45)); }
+.order__trip img { width: 100%; }
+.order [data-line] { --glow: rgb(255 193 94 / var(--lit, 0)); background: linear-gradient(var(--glow) 0 0); box-shadow: -0.6rem 0 0 var(--glow), 0.6rem 0 0 var(--glow); }
+.mdish > img, .order__fly, .order__trip img, .tbl__on:not(.tbl__on--sticks) img { clip-path: circle(45.5% at 50% 46.5%); }
 .mdish > img { width: 100%; transition: rotate 0.6s var(--e-out); }
 .mdish:has(.mdish__add:hover) > img { rotate: 40deg; }
 .mdish__name { font-weight: 600; line-height: 1.25; }
@@ -274,7 +279,7 @@ html:is([data-tone='fb-red'], [data-tone='fb-night'], [data-tone='fb-green']) .h
 @media (min-width: 1024px) {
   .fb-out__top { grid-template-columns: 7fr 5fr; column-gap: var(--gutter); }
   .fb-out__copy { grid-area: 1 / 1; }
-  .fb-out__bag { grid-area: 2 / 1; width: min(32vw, 34rem); margin: -4% 0 -3% 14%; }
+  .fb-out__bag { grid-area: 2 / 1; width: min(27vw, 29rem); margin: 0 0 0 16%; }
   .keep { grid-area: 1 / 2 / span 2; align-self: end; }
 }
 

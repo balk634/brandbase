@@ -30,7 +30,7 @@ export function Clinics() {
           </div>
         </div>
         <ClinicQueue />
-        <div className="hp__register" data-register><Image src="/images/medbase/register.webp" alt={clinics.register} width={1240} height={1440} sizes="(min-width: 900px) 27vw, 53vw" /></div>
+        <div className="hp__register" data-register><Image src="/images/medbase/opd-register.webp" alt={clinics.register} width={1240} height={1440} sizes="(min-width: 900px) 27vw, 53vw" /></div>
       </div>
     </section>
   );

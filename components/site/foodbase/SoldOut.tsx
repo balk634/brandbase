@@ -16,7 +16,7 @@ export function SoldOut() {
       <div className="gyo__tray" role="img" aria-label={soldOut.alt}>
         {Array.from({ length: MADE }, (_, i) => (
           <span key={i} className={turn(i) >= REST ? 'gyo__one is-sold' : 'gyo__one'} data-turn={turn(i)}>
-            <Image src="/images/foodbase/one-gyoza.webp" alt="" width={320} height={320} sizes="(min-width: 900px) 11vw, 22vw" />
+            <Image src="/images/foodbase/gyoza-single.webp" alt="" width={640} height={640} sizes="(min-width: 900px) 11vw, 22vw" />
           </span>
         ))}
       </div>

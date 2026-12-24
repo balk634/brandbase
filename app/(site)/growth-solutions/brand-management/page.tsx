@@ -83,7 +83,7 @@ export default function BrandManagementPage() {
         crumbs={hero.crumb}
         imageUrl="/images/og/brand-management.png"
         imageCaption="BrandBase brand management: Figma kits, reels and pre-approved monthly calendars"
-        dateModified="2026-12-23"
+        dateModified="2026-12-24"
         speakableSelectors={['.h-hero', '.br-top__say .lead', '.faq__a']}
         extra={systemSchema(brand)}
       />

@@ -22,6 +22,10 @@ code. When something new is needed, write it here first, then build it.
    thing you would expect happens.
 4. **Real objects.** A bowl, a parcel, a strip of capsules, a set of keys. Rendered in one light with their own
    shadows. No stock photos, no abstract shapes, no icon rows.
+   **One plain thing per picture.** Few parts, large ones, nothing scattered. If a new version is busier than the old
+   one, the old one stays.
+   **Two in one, only where it is instant.** A noodle bowl whose chopsticks tell the time, a shop sign that is a browser
+   window, a samosa that is a play button. If it has to be read or worked out, use the plain object.
 5. **Nothing hidden, nothing empty.** Everything a page has to say can be read without pressing or hovering. A demo
    adds to the page; it never holds the only copy of a fact. It also starts with something in it: a soap in the box, an
    earlier exchange in the chat. No frame is ever a blank panel with a caption.
@@ -116,8 +120,31 @@ On ink, in three parts.
 - **Moving things:** when something changes place (a patient, a card, a dish) it travels there. Use `useFlip` and
   `flip()` from `engine/flip.ts` (Flip is fetched once the page is quiet; without it the change is instant), and
   reserve the height first so the page below never jumps.
+- **One scroll moment a page.** The scroll does one thing, and it says the same as the words beside it:
+
+  | Page | What the scroll does | What it says |
+  |---|---|---|
+  | Home | "Clinics" grows out of the sentence until it is the MedBase panel | Each coloured word is a way in |
+  | MedBase | Ten capsules leave the strip and 12 strips left becomes 11 | Your medicine stock counts itself |
+  | Foodbase | The noodles go from the waiter's phone to the kitchen's line to the bill's, then the gyoza sell one by one | One order, typed once |
+  | Custom systems | Everything typed into the sheet falls out | Your business has outgrown this sheet |
+  | Custom web design | A line for today passes over the weeks and each step fills its own days | Two to four weeks |
+  | eCommerce | The box fills, closes and gets its tape and label | You pack the box, the store does the rest |
+  | Social media | One stack of posts is dealt out into five shapes | Every channel gets its own plan |
+  | Brand management | Each thing the bakery owns joins the brand as you reach it | One look, everywhere people see you |
+
+  If it needs a caption to be understood, it is the wrong moment. Scrolling back undoes it, unless a button beside it
+  does (the bakery's Before and After).
+- **Holding the page:** only the home sentence and the eCommerce box hold still, with CSS `position: sticky`, for a screen
+  and a half at most. One on a page, never two (the five sheets on About stick too, but the page keeps moving).
+  Without scripts, with reduced motion, and for the box on very short screens, nothing holds and the finished picture
+  is there.
+- **Between pages** the colour of the page you asked for opens from the thing you pressed, fills the screen, then clears
+  from the top down so the headline comes first (`engine/setup.ts`). The studio pages have no colour of their own, so
+  they fade through white. So does every page with reduced motion. Pointing at a link already fetches its page, so
+  nobody waits behind the colour.
 - Three eases, in `engine/env.ts`: `out` for arriving, `inOut` for changing place, `soft` for hovers.
-- No intro screen, no smooth-scroll library, no custom cursor, no pinned sections that hold the page.
+- No intro screen, no smooth-scroll library, no custom cursor.
 - With reduced motion everything is simply there, demos still answer to a press, and nothing plays by itself.
 - `ScrollTrigger.refresh()` runs when the page changes height and strands any `from()` still waiting. For
   something that waits below the fold, set its start state and animate from a trigger's `onEnter`.
@@ -125,12 +152,24 @@ On ink, in three parts.
 ## Pictures
 
 - Objects are path-traced renders with transparent grounds and soft shadows, in `public/images/objects`,
-  `medbase`, `foodbase`, `growth` and `websites`. Check the shadow fades out before the edge of the file.
+  `medbase`, `foodbase`, `growth` and `websites`. The two-in-one pictures are in `public/images/offers`. Check the
+  shadow fades out before the edge of the file.
+- Each object keeps the angle that shows it best: food and flat things from straight above, boxes from a corner, signs
+  from the front. The light is always one large soft window, upper left. The shadow is a deep version of the panel's
+  colour, never plain black.
+- Realism comes from the surface, not from more things: a glaze, brushed steel, a browned edge. Judge
+  a picture at the largest size it is shown, not from a small preview.
+- A picture that changes gets a new file name. Browsers keep the old one for a year.
+- Every render can be redrawn or adjusted: its shapes, materials and light are in `brand/pictures/scenes.json`, and
+  `node brand/pictures/render.mjs noodle-bowl` draws it again (`--draft` for a quick look first).
+- A film is one picture for each step of the scroll, drawn on a canvas (`packing/l`, 54 of them). Phones get every second
+  one, smaller, and nobody downloads any of it until the section is close. Keep a phone's share under 300 KB.
 - Every page a menu can lead to has one object, set in `data/subjects.ts`. The header panels, the phone menu, the
   homepage cards, the band at the foot of each page and the 404 all read it from there. Change it once.
 - An object proves the line beside it: a tape for "fits the business", staff badges for "no fee for every login",
   a stopwatch for "faster than the register". If it only decorates, leave it out.
-- An object that is cut by its frame has to be cut by the edge of a panel, not in the middle of one.
+- Show objects whole, clear of the words beside them. Only a thing that really goes on, like the tube of the
+  stethoscope, may leave through the edge of its panel.
 - Product screens are real captures of the sample clinic, the sample restaurant and tools we built. Client sites
   are captures of the live sites, on a desktop and on a phone.
 - Every image says how wide it is really drawn, in `sizes`, for a phone and for a desktop. Use one answer per picture
@@ -162,9 +201,10 @@ On ink, in three parts.
 
 - **The sentence** is the hero and the menu: "We make the software that runs clinics, restaurants and any other
   business, and the websites and posts that bring people in." Each coloured word is a link in its offer's colour,
-  with its object standing before it.
-- **Systems, about half the page:** MedBase (send the next patient in), Foodbase (table 6, seen from above, with
-  the kitchen screen and the bill), custom systems (pick a business and see its screen), and what it costs to add
+  with its object standing before it. As you scroll, "clinics" opens until it is the panel below
+  (`components/site/home/opening.ts`).
+- **Systems, about half the page:** MedBase (send the next patient in), Foodbase (table 6, seen from above: a plus
+  on each dish turns into a tick and the dish is on the bill), custom systems (pick a business and see its screen), and what it costs to add
   staff (nothing: add ten logins and the bill stays put).
 - **Websites, about a quarter:** a booking made on a site lands in the owner's list, then the live client sites.
 - **Growth, about a quarter:** three posts wait for a yes; approve one and it takes its place in the feed.
@@ -199,7 +239,8 @@ Our work, About, Contact, Pricing, the legal pages and the 404. White or paper t
   five sheets that slide over each other, each with the object that shows it (tape, badges, keys, stopwatch, switch).
 - **Contact:** the form is the page. Say what you run and the whole page takes that offer's colour and object. The
   enquiry still sends without choosing.
-- **Pricing:** four panels, each in its offer's colour with its object in the free corner, price first. `noindex`, but linked from the site.
+- **Pricing:** four panels, each in its offer's colour the price on one line, then what it includes with its
+  object whole beside the list. `noindex`, but linked from the site.
 - **Legal:** plain columns, a short summary on top, the clauses beside the text. The wording is the lawyer's.
 - **404:** says so, and offers the five places people usually want, each with its object.
 - **Error** (`app/(site)/error.tsx`): says it broke, offers another try and WhatsApp. It switches the animations off, so
@@ -242,7 +283,7 @@ Files: `data/foodbase.ts`, `components/site/foodbase/`, `app/(site)/foodbase/foo
 
 - Before is a spreadsheet: black on white, 1px rules, no colour. After is colour. Don't put colour in the sheet or sheet rules in the finished tools.
 - The four tools (stock, CRM, app, B2B portal) are drawn differently on purpose: other shapes, corners and colours. If two start to look alike, change one.
-- The sheet is edited by two people for about five seconds after load, then rests. The six orders sort themselves once when they come into view. The block keeps its finished height from the start, so nothing below it moves.
+- The sheet is edited by two people for about five seconds after load, then rests. Scroll on and everything typed into it falls out; back at the top it is there again. The six orders sort themselves once when they come into view. The block keeps its finished height from the start, so nothing below it moves.
 - The four steps are drawn as one card growing up: a note with the broken step circled, an outline, the built card, the card in use.
 - The two real examples stay unnamed. Say what they do, not who they were for.
 
@@ -255,9 +296,9 @@ included", the fit lists, the questions and the footer. Everything else is their
 
 | Page | What it is built from | Grounds | Signature |
 |---|---|---|---|
-| Premium static websites | A small shop whose site stays right | Mint, chalk, indigo, white, then thread orange | A shop sign that turns from Open to Closed. A WhatsApp message changes the site while you watch |
+| Premium static websites | A small shop whose site stays right | Mint, chalk, indigo, white, then thread orange | A shop sign that arrives saying Closed and turns to Open. A WhatsApp message changes the site while you watch |
 | Custom web design | A guesthouse whose site does the front desk's work | Mint, then sand, deep teal, brass and ink | A desk bell you can ring, and nine room keys that leave their hooks when a room is booked |
-| eCommerce | A soap maker packing orders | Mint and plum, then lather, deep green, white, plum and coral | A working shop: bars drop into the box, paying closes it, and the shelf counts down |
+| eCommerce | A soap maker packing orders | Mint and plum, then lather, mint, deep green, white, plum and coral | A working shop: bars drop into the box, paying closes it, and the shelf counts down. Further down, a box packs itself as you scroll |
 
 - **Kaaj** (tailor), **Nine Rooms** (guesthouse) and **Jhaag** (soap) are made up, and each page says so. The real sites
   (Make My Day Café, Lumen, Baaroq, SunBliss, Muscle Fitness, Caelum) are shown as themselves, with links.
@@ -325,6 +366,7 @@ data/home.ts, medbase.ts, foodbase.ts, custom.ts, websites.ts, growth.ts, brand.
 data/pages.ts                metadata, FAQ, fit and steps of every page; copy of the studio pages
 engine/                      page lifecycle, reveals, transitions, eases, Flip on demand, header tone
 brand/medbase, brand/foodbase   logo kits, originals. Not served; the site's own copies are in public/images
+brand/pictures               the renderer and the scene behind every picture. Not served
 ```
 
 ## Before a page ships
