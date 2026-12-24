@@ -1102,7 +1102,7 @@ export const workPage = {
   },
   custom: {
     title: 'Built from a blank page.',
-    intro: 'One example: a deal tracker we built this way, for teams running mergers and acquisitions. Every deal moves through five gates, the numbers sit beside their source files, and an assistant answers questions about any deal.',
+    intro: 'One of many: a deal tracker we built this way, for teams running mergers and acquisitions. Every deal moves through five gates, the numbers sit beside their source files, and an assistant answers questions about any deal.',
     href: '/custom-systems',
     cta: 'See custom systems',
     host: 'A custom system',

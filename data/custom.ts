@@ -128,8 +128,8 @@ export const custom = {
     ],
   },
   examples: {
-    title: 'Two we’ve built.',
-    intro: 'They look nothing alike, because the people using them work nothing alike.',
+    title: 'Some of what we’ve built.',
+    intro: 'We’ve built many more, each for a different business. No two look alike, because no two businesses work alike.',
     items: [
       { name: 'A recruiting desk', line: 'An assistant drafts the messages to candidates. A recruiter approves each one before it goes.', shots: [0] },
       { name: 'A deal tracker', line: 'The team sees what’s left before a deal can move on, and can ask it questions about any of them.', shots: [1, 2, 3] },

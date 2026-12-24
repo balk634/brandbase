@@ -144,7 +144,7 @@ once, in `site.css`.
 - The main action is **Book a call**, everywhere.
 - Never publish a number, result or quote we can't show. Sample names and prices inside demos are labelled as samples.
 - MedBase is for general, skin, hair and dental clinics. No page leans on dental.
-- Two examples on the custom systems page stay unnamed: say what they do, not who they were for.
+- The custom systems page shows two examples out of many. Never word it as if they were all we have built. They stay unnamed: say what they do, not who they were for.
 
 ## Home
 

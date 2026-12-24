@@ -75,7 +75,7 @@ export const systems = {
       id: 'custom',
       name: 'Custom systems',
       forWho: 'For any business. Management systems, CRMs, apps for customers and staff, and B2B software for the businesses you sell to.',
-      what: 'Built from a blank page around how your team already works. The deal tracker shown here is one example, with an assistant that answers questions about each deal.',
+      what: 'Built from a blank page around how your team already works. The deal tracker shown here is one of many we’ve built, with an assistant that answers questions about each deal.',
       solves: 'Work that lives in spreadsheets, WhatsApp groups and one person’s memory moves into one place. Everyone sees what’s next, what’s stuck and who has it.',
       modules: ['Management systems', 'CRM and sales pipeline', 'Customer and staff apps', 'B2B and dealer portals', 'WhatsApp and email alerts', 'Razorpay or Paytm payments'],
       href: '/custom-systems',
