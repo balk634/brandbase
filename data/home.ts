@@ -22,7 +22,6 @@ export const home = {
       { word: 'posts', href: '#growth', id: 'growth' },
       ' that bring people in.',
     ] as Part[],
-    note: 'BrandBase is a small studio in Mumbai. The code and the data stay yours.',
     whatsapp: 'WhatsApp us',
   },
 

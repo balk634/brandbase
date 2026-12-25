@@ -82,8 +82,6 @@ function renderHomeMarkdown(): string {
     "",
     `## ${heroLine}`,
     "",
-    home.hero.note,
-    "",
     "## Key Facts",
     "",
     "- **Studio location**: Mumbai, Maharashtra, India (serving India and worldwide)",

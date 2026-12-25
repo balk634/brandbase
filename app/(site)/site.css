@@ -309,7 +309,7 @@ html[data-swap] *, html[data-swap] *::before, html[data-swap] *::after { transit
   background: var(--hdr-bg); box-shadow: 0 1px 0 var(--hdr-line);
   opacity: 0; transition: opacity 0.35s var(--e-soft), background-color 0.35s var(--e-soft);
 }
-html.frame-away .hdr:not(:focus-within) { translate: 0 -110%; }
+html.frame-away .hdr:not(:focus-within, :has([data-open])) { translate: 0 -110%; }
 html.frame-solid .hdr::before { opacity: 1; }
 html:not(.js) .hdr { position: absolute; }
 /* The header takes the colour of the section under it. Each page adds its own tones. */
@@ -358,7 +358,7 @@ html:is([data-tone='yellow'], [data-tone='mint'], [data-tone='pink'], [data-tone
   visibility: hidden; clip-path: inset(0 0 100% 0);
   transition: clip-path 0.4s var(--e-out), visibility 0s linear 0.4s;
 }
-[data-open] > .bands { visibility: visible; clip-path: inset(0 0 0% 0); transition: clip-path 0.55s var(--e-out), visibility 0s; }
+[data-open] > .bands { visibility: visible; clip-path: inset(0 0 0% 0); transition: clip-path 0.4s var(--e-out), visibility 0s; }
 .bands > ul { display: flex; height: clamp(14rem, 21vw, 21rem); }
 .bands > ul > li { flex: 1 1 0; min-width: 0; transition: flex-grow 0.6s var(--e-out); }
 @media (hover: hover) { .bands > ul > li:hover { flex-grow: 1.18; } }

@@ -117,16 +117,19 @@ export function Header() {
 }
 
 /** Panels open on hover (after a beat, so crossing the header doesn't trigger them) or on click, and close on
- *  Escape, an outside click or a scroll. Keyed by pathname, so navigating resets them. */
+ *  Escape, an outside click, or a scroll once the pointer is elsewhere. Keyed by pathname, so navigating resets them. */
+let fetched = false; // the panels' pictures, kept from page to page
 function NavBar({ entries, pathname }: { entries: NavEntry[]; pathname: string }) {
   const [open, setOpen] = useState<string | null>(null);
-  const [seen, setSeen] = useState(false); // pictures load the first time a panel opens
+  const [seen, setSeen] = useState(fetched); // pictures load once the page is quiet, so they are there before the first hover
   const root = useRef<HTMLElement>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const over = useRef(false); // the pointer is on an item or its panel, or left it a moment ago: a panel still unrolling can slip from under it
   const baseId = useId();
 
   const cancel = () => { if (timer.current) clearTimeout(timer.current); timer.current = null; };
-  const show = (key: string) => { cancel(); setSeen(true); setOpen(key); };
+  const fetchPictures = () => setSeen(true);
+  const show = (key: string) => { cancel(); fetchPictures(); setOpen(key); };
   const later = (fn: () => void, ms: number) => { cancel(); timer.current = setTimeout(fn, ms); };
   const canHover = () => matchMedia('(hover: hover) and (pointer: fine)').matches;
 
@@ -140,8 +143,9 @@ function NavBar({ entries, pathname }: { entries: NavEntry[]; pathname: string }
       btn?.focus();
     };
     const onFocus = (e: FocusEvent) => { if (!root.current?.contains(e.target as Node)) setOpen(null); };
-    const startY = scrollY;
-    const onScrollAway = () => { if (Math.abs(scrollY - startY) > 40) setOpen(null); };
+    const startY = window.scrollY; // with "window.": the build folds a bare scrollY into the later reads
+    // Under the pointer it stays, however far the page scrolls
+    const onScrollAway = () => { if (Math.abs(scrollY - startY) > 40 && !over.current) setOpen(null); };
     document.addEventListener('pointerdown', onDown);
     document.addEventListener('keydown', onKey);
     document.addEventListener('focusin', onFocus);
@@ -155,9 +159,19 @@ function NavBar({ entries, pathname }: { entries: NavEntry[]; pathname: string }
   }, [open]);
 
   useEffect(() => cancel, []);
+  useEffect(() => { if (seen) fetched = true; }, [seen]);
+
+  useEffect(() => {
+    if (fetched || !matchMedia('(min-width: 900px)').matches) return; // phones have the menu instead
+    let wait: ReturnType<typeof setTimeout> | undefined;
+    const soon = () => { wait = setTimeout(() => setSeen(true), 800); };
+    if (document.readyState === 'complete') soon();
+    else addEventListener('load', soon, { once: true });
+    return () => { removeEventListener('load', soon); clearTimeout(wait); };
+  }, []);
 
   return (
-    <nav className="hdr__nav" aria-label="Main" ref={root}>
+    <nav className="hdr__nav" aria-label="Main" ref={root} onPointerEnter={fetchPictures}>
       <ul>
         {entries.map((e) => {
           if (!e.items) {
@@ -173,8 +187,8 @@ function NavBar({ entries, pathname }: { entries: NavEntry[]; pathname: string }
             <li
               key={e.label}
               data-open={isOpen || undefined}
-              onMouseEnter={() => { if (canHover()) { if (open) show(e.label); else later(() => show(e.label), 90); } }}
-              onMouseLeave={() => { if (canHover()) later(() => setOpen(null), 160); }}
+              onMouseEnter={() => { if (canHover()) { over.current = true; if (open) show(e.label); else later(() => show(e.label), 90); } }}
+              onMouseLeave={() => { if (canHover()) later(() => { over.current = false; setOpen(null); }, 240); }}
             >
               <button
                 type="button"
@@ -209,8 +223,8 @@ function Band({ item, here, pictured, onPick }: { item: NavItem; here: boolean; 
     <Link prefetch={false} className="band" data-subject={s.id} href={item.href} aria-current={here ? 'page' : undefined} onClick={onPick}>
       <span className="band__name">{item.label}</span>
       <span className="band__note">{item.note}</span>
-      {pictured && pic ? <span className="band__pic"><Image src={pic.src} alt="" width={pic.width} height={pic.height} sizes="24vw" /></span> : null}
-      {pictured && s.screen ? <span className="band__pic band__pic--phone phone"><span className="phone__screen"><Image src={s.screen} alt="" width={520} height={3333} sizes="160px" /></span></span> : null}
+      {pictured && pic ? <span className="band__pic"><Image src={pic.src} alt="" width={pic.width} height={pic.height} sizes="24vw" loading="eager" fetchPriority="low" decoding="sync" /></span> : null}
+      {pictured && s.screen ? <span className="band__pic band__pic--phone phone"><span className="phone__screen"><Image src={s.screen} alt="" width={520} height={3333} sizes="160px" loading="eager" fetchPriority="low" decoding="sync" /></span></span> : null}
     </Link>
   );
 }

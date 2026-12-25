@@ -61,7 +61,6 @@
   .thing--custom { width: 1.35em; margin: -0.7em 0 0 -0.72em; }
 }
 .h-say__foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1.1rem 3rem; width: 100%; padding-block: 0.5rem clamp(1.5rem, 4svh, 3rem); }
-.h-say__foot p { max-width: 34ch; font-size: var(--t-body); line-height: 1.4; color: var(--c-muted); }
 @media (prefers-reduced-motion: no-preference) {
   .js .word__ink { animation: word-ink 0.7s var(--e-inout) both; animation-delay: calc(0.1s + var(--i) * 0.075s); }
   .js .thing { animation: thing-in 0.75s cubic-bezier(0.34, 1.5, 0.5, 1) both; animation-delay: calc(0.42s + var(--i) * 0.075s); }

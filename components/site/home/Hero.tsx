@@ -43,7 +43,6 @@ export function Hero({ children }: { children: React.ReactNode }) {
             <Button href={site.cta.href} arrow="→">{site.cta.label}</Button>
             <Button href={site.whatsapp} variant="ghost" arrow="↗" newTab>{hero.whatsapp}</Button>
           </div>
-          <p>{hero.note}</p>
         </div>
         <span className="h-open__fill" data-open-fill aria-hidden="true" />
       </section></div>
