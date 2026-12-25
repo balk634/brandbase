@@ -6,6 +6,7 @@ import { usePathname } from 'next/navigation';
 import { useState } from 'react';
 import { footer } from '@/data/footer';
 import { site } from '@/data/shell';
+import { swap } from '@/engine/swap';
 import { pictures } from '@/data/subjects';
 import { Button } from './Button';
 
@@ -22,7 +23,7 @@ function Message({ start }: { start: [number, number] }) {
   const kind = ask.kinds[k], fix = kind.fixes[f];
   const name = fix.picture ?? kind.picture, picture = pictures[name];
   const lines = [`${ask.hello} ${kind.says}.`, fix.says, ask.end];
-  const set = (next: [number, number]) => { choose(next); setTouched(true); };
+  const set = (next: [number, number]) => swap(() => { choose(next); setTouched(true); });
 
   return (
     <div className="ask" data-subject={fix.subject ?? kind.subject} data-moved={touched || undefined}>

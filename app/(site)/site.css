@@ -245,6 +245,10 @@ html:has(dialog.menu[open]) { overflow: hidden; }
 .btn:active { scale: 0.97; }
 .btn:disabled { cursor: progress; opacity: 0.7; }
 .btns { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+/* A press that turns one block into another (engine/swap.ts): old and new dissolve together, on one clock */
+html[data-swap] *, html[data-swap] *::before, html[data-swap] *::after { transition: none !important; }
+::view-transition { pointer-events: none; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.5s; animation-timing-function: var(--e-soft, ease-in-out); }
 @media (prefers-reduced-motion: reduce) {
   .btn::before, .btn__cell > .arrow { transition: none; }
   .btn__cell > .arrow:first-child { translate: none !important; }

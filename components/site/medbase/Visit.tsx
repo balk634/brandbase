@@ -4,6 +4,7 @@
 import { useEffect, useId, useState } from 'react';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { medbase, type Kind } from '@/data/medbase';
+import { swap } from '@/engine/swap';
 import type { Treatment } from './Teeth';
 import { rupees } from './Queue';
 import { Dental, General, Plan, treatment, type Marks } from './Records';
@@ -40,7 +41,7 @@ export function Visit() {
   // The four records differ in height, so everything below them moves.
   useEffect(() => { if (switched) ScrollTrigger.refresh(); }, [kind, switched]);
 
-  const choose = (k: Kind) => { setKind(k); setSwitched(true); setPaid(false); };
+  const choose = (k: Kind) => swap(() => { setKind(k); setSwitched(true); setPaid(false); });
   const toggle = (item: string) => {
     if (kind === 'dental') return;
     setPicked({ ...picked, [kind]: picked[kind].includes(item) ? picked[kind].filter((x) => x !== item) : [...picked[kind], item] });
@@ -143,7 +144,7 @@ export function Visit() {
                 <div className="bill__paid" role="status">
                   <p className="bill__stamp">{desk.paid}</p>
                   <p>{desk.paidNote[way]}.<br />{desk.receipt}.</p>
-                  <button type="button" onClick={() => setPaid(false)}>{desk.undo}</button>
+                  <button type="button" onClick={() => swap(() => setPaid(false))}>{desk.undo}</button>
                 </div>
               ) : (
                 <div className="bill__pay">
@@ -156,7 +157,7 @@ export function Visit() {
                       </label>
                     ))}
                   </fieldset>
-                  <button type="button" className="bill__go" onClick={() => setPaid(true)}>{desk.collect} {rupees(total)}</button>
+                  <button type="button" className="bill__go" onClick={() => swap(() => setPaid(true))}>{desk.collect} {rupees(total)}</button>
                 </div>
               )}
               <p className="bill__sample">{desk.sample}</p>

@@ -2,6 +2,7 @@
 // What the patient sees: the WhatsApp chat with the clinic, and her visit page, which really changes language.
 import { useId, useState } from 'react';
 import { medbase } from '@/data/medbase';
+import { swap } from '@/engine/swap';
 import { rupees } from './Queue';
 import { useVisit } from './visitStore';
 
@@ -38,7 +39,7 @@ export function Phones() {
           <legend>{home.langTitle}</legend>
           {home.langs.map((l) => (
             <label key={l.id} lang={l.id}>
-              <input type="radio" name={`${id}-lang`} value={l.id} checked={lang === l.id} onChange={() => setLang(l.id)} />
+              <input type="radio" name={`${id}-lang`} value={l.id} checked={lang === l.id} onChange={() => swap(() => setLang(l.id))} />
               <span>{l.name}</span>
             </label>
           ))}

@@ -3,7 +3,7 @@
 // screens, and the whole panel opens the real thing. The filter narrows the list; nothing is hidden before that.
 import Image from 'next/image';
 import { useRef, useState } from 'react';
-import { flushSync } from 'react-dom';
+import { swap } from '@/engine/swap';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { work } from '@/data/site';
@@ -20,10 +20,11 @@ export function WorkList() {
 
   const pick = (k: string) => {
     if (k === kind) return;
-    flushSync(() => setKind(k));
-    ScrollTrigger.refresh(); // the page has a new height
-    if (!root.current || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    gsap.fromTo(root.current.querySelectorAll('.wk__pics'), { yPercent: 24 }, { yPercent: 0, duration: 0.8, stagger: 0.05, ease: 'power4.out', clearProps: 'transform' });
+    swap(() => setKind(k), () => {
+      ScrollTrigger.refresh(); // the page has a new height
+      if (!root.current || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      gsap.fromTo(root.current.querySelectorAll('.wk__pics'), { yPercent: 12 }, { yPercent: 0, duration: 0.9, stagger: 0.05, ease: 'power3.out', clearProps: 'transform' });
+    });
   };
 
   return (

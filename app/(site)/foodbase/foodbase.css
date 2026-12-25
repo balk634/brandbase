@@ -116,6 +116,13 @@ html:is([data-tone='fb-red'], [data-tone='fb-night'], [data-tone='fb-green']) .h
 .tbl__pic > img { width: 100%; }
 .tbl[data-seats='8'] { grid-column: span 2; }
 .tbl[data-seats='8'] .tbl__pic { width: 75%; margin-inline: auto; }
+.tbl__was, .tbl__now { position: absolute; inset: 0; }
+.tbl__was { animation: fb-clear 0.45s var(--e-soft) both; }
+.tbl__was > * { animation: none !important; }
+.room[data-moved] .tbl__now > * { animation-delay: calc(0.3s + var(--i, 0) * 0.06s); }
+.room[data-moved] :is(p.tbl__is, .room__free > span) { animation: fb-label 0.5s var(--e-soft) both; }
+@keyframes fb-clear { to { opacity: 0; visibility: hidden; } }
+@keyframes fb-label { from { opacity: 0; } }
 .tbl__on { position: absolute; width: 16%; translate: -50% -50%; animation: fb-set 0.5s var(--e-out) both; animation-delay: calc(var(--i) * 0.05s); }
 .tbl__on--sticks { width: 14%; }
 .tbl[data-seats='8'] .tbl__on { width: 10.6%; }
@@ -124,11 +131,14 @@ html:is([data-tone='fb-red'], [data-tone='fb-night'], [data-tone='fb-green']) .h
 .tbl__card { position: absolute; left: 50%; top: 49%; translate: -50% -50%; padding: 0.35em 0.75em 0.4em; background: #fff; border-radius: 0.2rem; box-shadow: 0 8px 14px -6px rgb(40 15 5 / 0.7); font-size: clamp(0.75rem, 0.62rem + 0.4vw, 1rem); line-height: 1.2; animation: fb-set 0.5s var(--e-out) both; }
 .tbl__card b { display: block; font-weight: 600; font-size: 1.15em; }
 .tbl__n { margin-top: -0.4rem; font-size: clamp(1.375rem, 1.1rem + 1vw, 2rem); line-height: 1.1; }
+.tbl__says { display: grid; justify-items: center; }
+.tbl__says > * { grid-area: 1 / 1; }
+.tbl__is--was { animation: fb-clear 0.4s var(--e-soft) both; }
 .tbl__is { display: inline-block; margin-top: 0.4rem; padding: 0.3rem 0.8rem 0.35rem; border-radius: 0.5rem; font-size: 1rem; font-weight: 500; line-height: 1.25; }
-.tbl[data-is='free'] .tbl__is { box-shadow: inset 0 0 0 1.5px rgb(14 15 43 / 0.5); }
-.tbl[data-is='booked'] .tbl__is { background: #fff; }
-.tbl[data-is='kitchen'] .tbl__is { background: var(--red); color: #fff; }
-.tbl[data-is='served'] .tbl__is { background: var(--leaf); color: #fff; }
+.tbl__is[data-is='free'] { box-shadow: inset 0 0 0 1.5px rgb(14 15 43 / 0.5); }
+.tbl__is[data-is='booked'] { background: #fff; }
+.tbl__is[data-is='kitchen'] { background: var(--red); color: #fff; }
+.tbl__is[data-is='served'] { background: var(--leaf); color: #fff; }
 @media (min-width: 900px) {
   .room__floor { grid-template-columns: repeat(4, 1fr); gap: 2.5rem 1rem; }
 }
@@ -358,4 +368,5 @@ html:is([data-tone='fb-red'], [data-tone='fb-night'], [data-tone='fb-green']) .h
 
 @media (prefers-reduced-motion: reduce) {
   .fb *, .fb *::before { animation: none !important; transition: none !important; }
+  .tbl__was, .tbl__is--was { display: none; }
 }

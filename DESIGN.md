@@ -120,6 +120,12 @@ On ink, in three parts.
 - **Moving things:** when something changes place (a patient, a card, a dish) it travels there. Use `useFlip` and
   `flip()` from `engine/flip.ts` (Flip is fetched once the page is quiet; without it the change is instant), and
   reserve the height first so the page below never jumps.
+- **Nothing big changes colour by itself.** A section keeps its ground; colour arrives because the page scrolls to it. A
+  whole section may change colour only when someone presses something.
+- **Nothing is cut off in one frame.** What leaves gets a way out, and it overlaps with what arrives, so no box is ever
+  blank. When a press swaps a whole block (work filter, contact page, kind of clinic, footer message, time in the room)
+  use `swap()` from `engine/swap.ts`: old and new dissolve together, colours included. Never use it for what plays by
+  itself: the page may be scrolling.
 - **One scroll moment a page.** The scroll does one thing, and it says the same as the words beside it:
 
   | Page | What the scroll does | What it says |
@@ -127,7 +133,7 @@ On ink, in three parts.
   | Home | "Clinics" goes to the top of the MedBase panel, and its yellow uncovers the rest | Each coloured word is a way in |
   | MedBase | Ten capsules leave the strip and 12 strips left becomes 11 | Your medicine stock counts itself |
   | Foodbase | The noodles go from the waiter's phone to the kitchen's line to the bill's, then the gyoza sell one by one | One order, typed once |
-  | Custom systems | Everything typed into the sheet falls out | Your business has outgrown this sheet |
+  | Custom systems | Everything typed into the sheet falls out, then the scroll sorts six orders from rows into a day | Your business has outgrown this sheet |
   | Custom web design | A line for today passes over the weeks and each step fills its own days | Two to four weeks |
   | eCommerce | The box fills, closes and gets its tape and label | You pack the box, the store does the rest |
   | Social media | One stack of posts is dealt out into five shapes | Every channel gets its own plan |
@@ -282,7 +288,7 @@ Files: `data/foodbase.ts`, `components/site/foodbase/`, `app/(site)/foodbase/foo
 
 - Before is a spreadsheet: black on white, 1px rules, no colour. After is colour. Don't put colour in the sheet or sheet rules in the finished tools.
 - The four tools (stock, CRM, app, B2B portal) are drawn differently on purpose: other shapes, corners and colours. If two start to look alike, change one.
-- The sheet is edited by two people for about five seconds after load, then rests. Scroll on and everything typed into it falls out; back at the top it is there again. The six orders sort themselves once when they come into view. The block keeps its finished height from the start, so nothing below it moves.
+- The sheet is edited by two people for about five seconds after load, then rests. Scroll on and everything typed into it falls out; back at the top it is there again. The six orders lie on the blue as a white sheet, and the scroll itself sorts them (`turn.ts`): each row travels, takes its name along and becomes a card. Scrolling back undoes it until it is finished; after that the switch does it. The blue is there from the start. The block keeps its finished height, so nothing below it moves.
 - The four steps are drawn as one card growing up: a note with the broken step circled, an outline, the built card, the card in use.
 - The two real examples stay unnamed. Say what they do, not who they were for.
 

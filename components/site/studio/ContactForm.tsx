@@ -3,7 +3,7 @@
 // Posts to the existing sendEmail server action (its honeypot and time check included).
 import Image from 'next/image';
 import { useRef, useState } from 'react';
-import { flushSync } from 'react-dom';
+import { swap } from '@/engine/swap';
 import { gsap } from 'gsap';
 import { sendEmail } from '@/app/actions';
 import { contactPage } from '@/data/pages';
@@ -25,13 +25,14 @@ export function ContactForm() {
   const picture = pictures[now?.picture ?? 'bell'];
 
   const pick = (value: string) => {
-    flushSync(() => setKind(value));
-    const el = root.current;
-    const next = f.kinds.find((k) => k.value === value);
-    if (!el || !next) return;
-    setSectionTone(el, next.tone);
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    gsap.fromTo(el.querySelector('[data-thing]'), { yPercent: -36, rotation: -18, scale: 0.8, autoAlpha: 0 }, { yPercent: 0, rotation: 0, scale: 1, autoAlpha: 1, duration: 0.85, ease: 'back.out(1.4)', clearProps: 'all' });
+    swap(() => setKind(value), () => {
+      const el = root.current;
+      const next = f.kinds.find((k) => k.value === value);
+      if (!el || !next) return;
+      setSectionTone(el, next.tone);
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      gsap.fromTo(el.querySelector('[data-thing]'), { yPercent: -14, rotation: -10 }, { yPercent: 0, rotation: 0, duration: 0.8, ease: 'power3.out', clearProps: 'all' });
+    });
   };
 
   // Sent from onSubmit, not from the form's action: React empties a form after its action, even when it failed.
